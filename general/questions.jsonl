@@ -1,0 +1,40 @@
+{"id": "genel-01", "question": "Türkiye'nin başkenti neresidir?", "choices": ["İstanbul", "Ankara", "İzmir", "Bursa"], "answer": "B"}
+{"id": "genel-02", "question": "17 + 26 kaç eder?", "choices": ["33", "41", "43", "53"], "answer": "C"}
+{"id": "genel-03", "question": "Suyun kimyasal formülü hangisidir?", "choices": ["CO2", "O2", "NaCl", "H2O"], "answer": "D"}
+{"id": "genel-04", "question": "Bir haftada kaç gün vardır?", "choices": ["7", "5", "10", "12"], "answer": "A"}
+{"id": "genel-05", "question": "Güneş sisteminde Güneş'e en yakın gezegen hangisidir?", "choices": ["Venüs", "Mars", "Merkür", "Dünya"], "answer": "C"}
+{"id": "genel-06", "question": "'Kitap' kelimesinin çoğul hali hangisidir?", "choices": ["Kitapçı", "Kitaplar", "Kitaplık", "Kitapsız"], "answer": "B"}
+{"id": "genel-07", "question": "9 x 8 kaç eder?", "choices": ["72", "64", "81", "98"], "answer": "A"}
+{"id": "genel-08", "question": "İngilizce 'apple' kelimesinin Türkçesi nedir?", "choices": ["Armut", "Portakal", "Üzüm", "Elma"], "answer": "D"}
+{"id": "genel-09", "question": "Bir üçgenin iç açıları toplamı kaç derecedir?", "choices": ["90", "180", "270", "360"], "answer": "B"}
+{"id": "genel-10", "question": "Hangisi bir memeli hayvandır?", "choices": ["Yunus", "Köpekbalığı", "Timsah", "Kartal"], "answer": "A"}
+{"id": "genel-11", "question": "Türkiye Cumhuriyeti hangi yıl kuruldu?", "choices": ["1919", "1920", "1923", "1938"], "answer": "C"}
+{"id": "genel-12", "question": "144'ün karekökü kaçtır?", "choices": ["11", "12", "14", "24"], "answer": "B"}
+{"id": "genel-13", "question": "Hangisi bir programlama dilidir?", "choices": ["HTML", "HTTP", "Python", "JPEG"], "answer": "C"}
+{"id": "genel-14", "question": "Bir saatte kaç dakika vardır?", "choices": ["30", "100", "24", "60"], "answer": "D"}
+{"id": "genel-15", "question": "'Hızlı' kelimesinin zıt anlamlısı hangisidir?", "choices": ["Yavaş", "Çabuk", "Seri", "Güçlü"], "answer": "A"}
+{"id": "genel-16", "question": "Dünyanın en büyük okyanusu hangisidir?", "choices": ["Atlas Okyanusu", "Hint Okyanusu", "Arktik Okyanusu", "Büyük Okyanus"], "answer": "D"}
+{"id": "genel-17", "question": "Bitkiler fotosentez sırasında hangi gazı alır?", "choices": ["Oksijen", "Karbondioksit", "Azot", "Helyum"], "answer": "B"}
+{"id": "genel-18", "question": "100'ün yüzde 25'i kaçtır?", "choices": ["20", "40", "25", "75"], "answer": "C"}
+{"id": "genel-19", "question": "İstiklal Marşı'nın şairi kimdir?", "choices": ["Mehmet Akif Ersoy", "Namık Kemal", "Yahya Kemal Beyatlı", "Orhan Veli Kanık"], "answer": "A"}
+{"id": "genel-20", "question": "Hangisi bir asal sayıdır?", "choices": ["21", "27", "33", "29"], "answer": "D"}
+{"id": "genel-21", "question": "İngilizce 'Good morning' ne demektir?", "choices": ["İyi geceler", "Günaydın", "Hoşça kal", "Teşekkürler"], "answer": "B"}
+{"id": "genel-22", "question": "Bir yılda kaç ay vardır?", "choices": ["10", "11", "12", "13"], "answer": "C"}
+{"id": "genel-23", "question": "Su deniz seviyesinde kaç santigrat derecede kaynar?", "choices": ["100", "0", "50", "212"], "answer": "A"}
+{"id": "genel-24", "question": "Hangisi Türkiye'nin komşusu değildir?", "choices": ["Yunanistan", "Gürcistan", "İran", "Mısır"], "answer": "D"}
+{"id": "genel-25", "question": "2 üzeri 5 kaçtır?", "choices": ["10", "25", "32", "64"], "answer": "C"}
+{"id": "genel-26", "question": "'Gidiyorum' fiili hangi zamandadır?", "choices": ["Geçmiş zaman", "Şimdiki zaman", "Gelecek zaman", "Geniş zaman"], "answer": "B"}
+{"id": "genel-27", "question": "İnsan vücudunda kanı pompalayan organ hangisidir?", "choices": ["Kalp", "Akciğer", "Karaciğer", "Böbrek"], "answer": "A"}
+{"id": "genel-28", "question": "Hangi renkler karıştırılınca yeşil elde edilir?", "choices": ["Kırmızı ve beyaz", "Kırmızı ve mavi", "Siyah ve beyaz", "Mavi ve sarı"], "answer": "D"}
+{"id": "genel-29", "question": "Fransa'nın başkenti neresidir?", "choices": ["Londra", "Berlin", "Paris", "Roma"], "answer": "C"}
+{"id": "genel-30", "question": "1 kilometre kaç metredir?", "choices": ["10", "1000", "100", "10000"], "answer": "B"}
+{"id": "genel-31", "question": "Ay, Dünya'nın nesidir?", "choices": ["Uydusu", "Yıldızı", "Gezegeni", "Kuyruklu yıldızı"], "answer": "A"}
+{"id": "genel-32", "question": "Hangisi bir işletim sistemidir?", "choices": ["Chrome", "Excel", "Linux", "Google"], "answer": "C"}
+{"id": "genel-33", "question": "56 / 7 kaç eder?", "choices": ["6", "7", "9", "8"], "answer": "D"}
+{"id": "genel-34", "question": "'Ev' kelimesine hangi ek gelirse 'evin içinde' anlamı oluşur?", "choices": ["-ler", "-de", "-siz", "-ci"], "answer": "B"}
+{"id": "genel-35", "question": "Mona Lisa tablosunu kim yapmıştır?", "choices": ["Leonardo da Vinci", "Pablo Picasso", "Vincent van Gogh", "Michelangelo"], "answer": "A"}
+{"id": "genel-36", "question": "Hangisi yenilenebilir enerji kaynağıdır?", "choices": ["Kömür", "Doğal gaz", "Petrol", "Rüzgâr"], "answer": "D"}
+{"id": "genel-37", "question": "Bir düzinede kaç adet vardır?", "choices": ["6", "10", "12", "24"], "answer": "C"}
+{"id": "genel-38", "question": "Türkiye'nin en kalabalık şehri hangisidir?", "choices": ["Ankara", "İstanbul", "İzmir", "Antalya"], "answer": "B"}
+{"id": "genel-39", "question": "İkilik sistemde 101 sayısı onluk sistemde kaçtır?", "choices": ["5", "3", "6", "101"], "answer": "A"}
+{"id": "genel-40", "question": "Atomun çekirdeğinde hangi parçacıklar bulunur?", "choices": ["Yalnızca elektronlar", "Elektron ve proton", "Yalnızca nötronlar", "Proton ve nötron"], "answer": "D"}

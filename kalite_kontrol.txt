@@ -1,0 +1,2418 @@
+ID omr-10687 
+PROBLEM In a circle with center $O$ and diameter $[AB] = 10$, the chord $[CD]$ is parallel to $[AB]$. The tangent line at $A$ intersects $BC$ and $BD$ at points $E$ and $F$, respectively. Calculate $|AE| \cdot |AF|$. 
+COZUM To solve the problem of finding \( |AE| \cdot |AF| \) where \( E \) and \( F \) are the intersection points of the tangent at \( A \) with lines \( BC \) and \( BD \) respectively, we proceed as follows:
+
+1. **Set up the coordinate system:**
+   - Let the center of the circle be \( O(0,0) \).
+   - The diameter \( AB \) is horizontal with \( A(-5,0) \) and \( B(5,0) \).
+   - The chord \( CD \) is parallel to \( AB \) and lies at \( y = h \), where \( -5 < h < 5 \).
+   - The coordinates of \( C \) and \( D \) are \( C(-m, h) \) and \( D(m, h) \) respectively, where \( m = \sqrt{25 - h^2} \).
+
+2. **Equations of lines \( BC \) and \( BD \):**
+   - The slope of \( BC \) is \( \frac{h - 0}{-m - 5} = \frac{h}{-m - 5} \).
+   - The equation of \( BC \) is \( y = \frac{h}{-m - 5}(x - 5) \).
+   - The slope of \( BD \) is \( \frac{h - 0}{m - 5} = \frac{h}{m - 5} \).
+   - The equation of \( BD \) is \( y = \frac{h}{m - 5}(x - 5) \).
+
+3. **Intersection points \( E \) and \( F \) with the tangent line \( x = -5 \):**
+   - For \( E \), substitute \( x = -5 \) into the equation of \( BC \):
+     \[
+     y = \frac{h}{-m - 5}(-5 - 5) = \frac{h}{-m - 5}(-10) = \frac{10h}{m + 5}
+     \]
+     So, \( E \) is at \( \left( -5, \frac{10h}{m + 5} \right) \).
+   - For \( F \), substitute \( x = -5 \) into the equation of \( BD \):
+     \[
+     y = \frac{h}{m - 5}(-5 - 5) = \frac{h}{m - 5}(-10) = \frac{-10h}{m - 5}
+     \]
+     So, \( F \) is at \( \left( -5, \frac{-10h}{m - 5} \right) \).
+
+4. **Calculate distances \( |AE| \) and \( |AF| \):**
+   - The distance \( |AE| \) is the vertical distance from \( A(-5,0) \) to \( E(-5, \frac{10h}{m + 5}) \):
+     \[
+     |AE| = \left| \frac{10h}{m + 5} - 0 \right| = \frac{10h}{m + 5}
+     \]
+   - The distance \( |AF| \) is the vertical distance from \( A(-5,0) \) to \( F(-5, \frac{-10h}{m - 5}) \):
+     \[
+     |AF| = \left| \frac{-10h}{m - 5} - 0 \right| = \frac{10h}{5 - m}
+     \]
+
+5. **Product \( |AE| \cdot |AF| \):**
+   \[
+   |AE| \cdot |AF| = \left( \frac{10h}{m + 5} \right) \left( \frac{10h}{5 - m} \right) = \frac{100h^2}{(m + 5)(5 - m)} = \frac{100h^2}{25 - m^2}
+   \]
+   Since \( m = \sqrt{25 - h^2} \), we have \( m^2 = 25 - h^2 \), so:
+   \[
+   25 - m^2 = h^2
+   \]
+   Therefore,
+   \[
+   |AE| \cdot |AF| = \frac{100h^2}{h^2} = 100
+   \]
+
+Thus, the final answer is \(\boxed{100}\).
+Answer: 100 
+----------------------------------------------------------------------
+ID omr-09372 
+PROBLEM For any positive integer \( k \), let \( f_1(k) \) denote the square of the sum of the digits of \( k \). For \( n \ge 2 \), let \( f_n(k) = f_1[f_{n-1}(k)] \). Find \( f_{1998}(11) \). 
+COZUM To solve for \( f_{1998}(11) \), we first need to understand the function \( f_n(k) \) defined as follows:
+- \( f_1(k) \) is the square of the sum of the digits of \( k \).
+- For \( n \ge 2 \), \( f_n(k) = f_1(f_{n-1}(k)) \).
+
+Let's compute the initial values step-by-step:
+
+1. \( f_1(11) \):
+   - Sum of digits of 11: \( 1 + 1 = 2 \).
+   - Square of the sum: \( 2^2 = 4 \).
+   - Therefore, \( f_1(11) = 4 \).
+
+2. \( f_2(11) = f_1(4) \):
+   - Sum of digits of 4: \( 4 \).
+   - Square of the sum: \( 4^2 = 16 \).
+   - Therefore, \( f_2(11) = 16 \).
+
+3. \( f_3(11) = f_1(16) \):
+   - Sum of digits of 16: \( 1 + 6 = 7 \).
+   - Square of the sum: \( 7^2 = 49 \).
+   - Therefore, \( f_3(11) = 49 \).
+
+4. \( f_4(11) = f_1(49) \):
+   - Sum of digits of 49: \( 4 + 9 = 13 \).
+   - Square of the sum: \( 13^2 = 169 \).
+   - Therefore, \( f_4(11) = 169 \).
+
+5. \( f_5(11) = f_1(169) \):
+   - Sum of digits of 169: \( 1 + 6 + 9 = 16 \).
+   - Square of the sum: \( 16^2 = 256 \).
+   - Therefore, \( f_5(11) = 256 \).
+
+6. \( f_6(11) = f_1(256) \):
+   - Sum of digits of 256: \( 2 + 5 + 6 = 13 \).
+   - Square of the sum: \( 13^2 = 169 \).
+   - Therefore, \( f_6(11) = 169 \).
+
+From the above computations, we observe that starting from \( f_4(11) \), the values alternate between 169 and 256:
+- \( f_4(11) = 169 \)
+- \( f_5(11) = 256 \)
+- \( f_6(11) = 169 \)
+- \( f_7(11) = 256 \)
+- and so on.
+
+This indicates a cycle of length 2 starting from \( f_4(11) \).
+
+To find \( f_{1998}(11) \):
+- The cycle starts at \( n = 4 \).
+- For \( n \ge 4 \), the value is 169 if \( n \) is even and 256 if \( n \) is odd.
+- Since 1998 is even, \( f_{1998}(11) \) corresponds to the even position in the cycle, which is 169.
+
+Therefore, the final answer is:
+\[
+\boxed{169}
+\]
+Answer: 169 
+----------------------------------------------------------------------
+ID omr-13860 
+PROBLEM Evaluate the double integral
+
+\[
+\int \int_{\mathbb{R}} e^{-x-2y} \, dxdy
+\]
+
+where \( x, y \ge 0 \) and \( x \le y \). 
+COZUM To evaluate the double integral
+
+\[
+\iint_{\mathbb{R}} e^{-x-2y} \, dxdy
+\]
+
+where \( x, y \ge 0 \) and \( x \le y \), we need to set up the integral over the appropriate region. The region is defined by \( x \ge 0 \), \( y \ge 0 \), and \( x \le y \). This region is above the line \( x = y \) in the first quadrant.
+
+We will integrate with respect to \( x \) first and then \( y \). The limits for \( x \) range from 0 to \( y \), and the limits for \( y \) range from 0 to \(\infty\). Therefore, the integral can be written as:
+
+\[
+\int_{y=0}^{\infty} \left( \int_{x=0}^{y} e^{-x-2y} \, dx \right) dy
+\]
+
+First, we integrate with respect to \( x \):
+
+\[
+\int_{x=0}^{y} e^{-x-2y} \, dx
+\]
+
+Since \( e^{-2y} \) is a constant with respect to \( x \), we can factor it out:
+
+\[
+e^{-2y} \int_{x=0}^{y} e^{-x} \, dx
+\]
+
+The integral of \( e^{-x} \) is \( -e^{-x} \), so we evaluate this from 0 to \( y \):
+
+\[
+e^{-2y} \left[ -e^{-x} \right]_{x=0}^{y} = e^{-2y} \left( -e^{-y} - (-e^{0}) \right) = e^{-2y} \left( -e^{-y} + 1 \right) = e^{-2y} - e^{-3y}
+\]
+
+Now we integrate this result with respect to \( y \):
+
+\[
+\int_{y=0}^{\infty} \left( e^{-2y} - e^{-3y} \right) dy
+\]
+
+We can split this into two separate integrals:
+
+\[
+\int_{y=0}^{\infty} e^{-2y} \, dy - \int_{y=0}^{\infty} e^{-3y} \, dy
+\]
+
+The antiderivative of \( e^{-2y} \) is \( -\frac{1}{2} e^{-2y} \), and the antiderivative of \( e^{-3y} \) is \( -\frac{1}{3} e^{-3y} \). Evaluating these from 0 to \(\infty\):
+
+\[
+\left[ -\frac{1}{2} e^{-2y} \right]_{y=0}^{\infty} - \left[ -\frac{1}{3} e^{-3y} \right]_{y=0}^{\infty}
+\]
+
+At \( y = \infty \), both \( e^{-2y} \) and \( e^{-3y} \) approach 0. At \( y = 0 \), \( e^{-2y} = 1 \) and \( e^{-3y} = 1 \). Therefore, we have:
+
+\[
+\left( 0 - \left( -\frac{1}{2} \right) \right) - \left( 0 - \left( -\frac{1}{3} \right) \right) = \frac{1}{2} - \frac{1}{3} = \frac{3}{6} - \frac{2}{6} = \frac{1}{6}
+\]
+
+Thus, the value of the double integral is:
+
+\[
+\boxed{\frac{1}{6}}
+\]
+Answer: \frac{1}{6} 
+----------------------------------------------------------------------
+ID omr-10069 
+PROBLEM How many disarranged numbers are possible from the set 1~9, where a disarranged number is defined as a permutation of the digits 1 through 9 such that no digit appears in its usual position? 
+COZUM To find the number of derangements (disarranged numbers) of the digits 1 through 9, we use the recursive formula for derangements, which is given by:
+
+\[
+!n = (n - 1) \left( !(n-1) + !(n-2) \right)
+\]
+
+We start with the base cases:
+\[
+!1 = 0 \quad \text{(only one element, can't derange)}
+\]
+\[
+!2 = 1 \quad \text{(swap the two elements)}
+\]
+
+Next, we compute the derangements step-by-step for each \( n \) from 3 to 9:
+
+\[
+!3 = 2 \quad \text{(cyclic derangements)}
+\]
+
+Using the recursive formula:
+\[
+!4 = (4 - 1) \left( !3 + !2 \right) = 3 \left( 2 + 1 \right) = 3 \times 3 = 9
+\]
+
+\[
+!5 = (5 - 1) \left( !4 + !3 \right) = 4 \left( 9 + 2 \right) = 4 \times 11 = 44
+\]
+
+\[
+!6 = (6 - 1) \left( !5 + !4 \right) = 5 \left( 44 + 9 \right) = 5 \times 53 = 265
+\]
+
+\[
+!7 = (7 - 1) \left( !6 + !5 \right) = 6 \left( 265 + 44 \right) = 6 \times 309 = 1854
+\]
+
+\[
+!8 = (8 - 1) \left( !7 + !6 \right) = 7 \left( 1854 + 265 \right) = 7 \times 2119 = 14833
+\]
+
+\[
+!9 = (9 - 1) \left( !8 + !7 \right) = 8 \left( 14833 + 1854 \right) = 8 \times 16687 = 133496
+\]
+
+Thus, the number of derangements (disarranged numbers) of the digits 1 through 9 is:
+
+\[
+\boxed{133496}
+\]
+Answer: 133496 
+----------------------------------------------------------------------
+ID omr-00576 
+PROBLEM Solve the logarithmic equation:
+\[ \log_{x}(2(1-x)) - \log_{1-x}(2x) = 0 \] 
+COZUM To solve the logarithmic equation:
+\[ \log_{x}(2(1-x)) - \log_{1-x}(2x) = 0, \]
+
+we start by using the property of logarithms that if \(\log_{a}(b) - \log_{c}(d) = 0\), then \(\log_{a}(b) = \log_{c}(d)\). Applying this to the given equation, we get:
+\[ \log_{x}(2(1-x)) = \log_{1-x}(2x). \]
+
+Next, we use the change of base formula to convert both logarithms to a common base:
+\[ \frac{\ln(2(1-x))}{\ln(x)} = \frac{\ln(2x)}{\ln(1-x)}. \]
+
+Cross-multiplying to eliminate the fractions, we obtain:
+\[ \ln(2(1-x)) \cdot \ln(1-x) = \ln(2x) \cdot \ln(x). \]
+
+To find a potential solution, we test \(x = \frac{1}{2}\):
+- The first term: \(\log_{1/2}(2(1 - 1/2)) = \log_{1/2}(1) = 0\).
+- The second term: \(\log_{1 - 1/2}(2 \cdot 1/2) = \log_{1/2}(1) = 0\).
+
+Since both terms are zero, their difference is zero, satisfying the equation. Therefore, \(x = \frac{1}{2}\) is a solution.
+
+To ensure there are no other solutions, we consider the quadratic equation derived from setting the arguments of the logarithms equal:
+\[ 2x(1 - x) = 1. \]
+
+This simplifies to:
+\[ 2x - 2x^2 = 1, \]
+\[ 2x^2 - 2x + 1 = 0. \]
+
+The discriminant of this quadratic equation is:
+\[ (-2)^2 - 4 \cdot 2 \cdot 1 = 4 - 8 = -4. \]
+
+Since the discriminant is negative, there are no real solutions other than \(x = \frac{1}{2}\).
+
+Thus, the solution to the equation is:
+\[ \boxed{\frac{1}{2}}. \]
+Answer: \frac{1}{2} 
+----------------------------------------------------------------------
+ID omr-07091 
+PROBLEM If three points are chosen on the circumference of a circle, what is the probability that the triangle determined by the three points contains the center? 
+COZUM To determine the probability that a triangle formed by three randomly chosen points on the circumference of a circle contains the center, we need to consider the geometric condition that the triangle must not be entirely contained within a semicircle. Here is the clean version of the final correct solution:
+
+1. **Key Insight**: A triangle contains the center of the circle if and only if the three points are not all contained within a single semicircle. Therefore, the problem reduces to finding the probability that three random points on a circle are not all within a semicircle.
+
+2. **Standard Result**: The probability that \( n \) points on a circle all lie within some semicircle is given by \( \frac{n}{2^{n-1}} \). For \( n = 3 \), this probability is \( \frac{3}{4} \).
+
+3. **Complementary Probability**: The probability that the three points do not all lie within a semicircle (and thus the triangle contains the center) is the complement of the above probability. Therefore, we subtract the probability of all points lying within a semicircle from 1.
+
+4. **Calculation**:
+   - Probability that all three points lie within a semicircle: \( \frac{3}{4} \)
+   - Probability that the triangle contains the center: \( 1 - \frac{3}{4} = \frac{1}{4} \)
+
+Thus, the probability that the triangle determined by three randomly chosen points on the circumference of a circle contains the center is \(\boxed{\dfrac{1}{4}}\).
+Answer: 0.25 
+----------------------------------------------------------------------
+ID omr-13142 
+PROBLEM Evaluate the limit \(\lim _{n \rightarrow \infty} \frac{(\sqrt{1}+\sqrt{2}+\cdots+\sqrt{n})\left(\frac{1}{\sqrt{1}}+\frac{1}{\sqrt{2}}+\cdots+\frac{1}{\sqrt{n}}\right)}{1+2+\cdots+n}\). 
+COZUM To evaluate the limit \(\lim_{n \to \infty} \frac{(\sqrt{1} + \sqrt{2} + \cdots + \sqrt{n}) \left( \frac{1}{\sqrt{1}} + \frac{1}{\sqrt{2}} + \cdots + \frac{1}{\sqrt{n}} \right)}{1 + 2 + \cdots + n}\), we start by analyzing each component of the expression.
+
+1. **Denominator**: The sum of the first \(n\) positive integers is given by the formula:
+   \[
+   1 + 2 + \cdots + n = \frac{n(n+1)}{2}.
+   \]
+   For large \(n\), this sum can be approximated by:
+   \[
+   \frac{n(n+1)}{2} \approx \frac{n^2}{2}.
+   \]
+
+2. **First Sum in the Numerator**: The sum of the square roots of the first \(n\) positive integers is:
+   \[
+   \sqrt{1} + \sqrt{2} + \cdots + \sqrt{n}.
+   \]
+   This sum can be approximated by the integral of \(\sqrt{x}\) from 1 to \(n\):
+   \[
+   \int_1^n \sqrt{x} \, dx = \left[ \frac{2}{3} x^{3/2} \right]_1^n = \frac{2}{3} n^{3/2} - \frac{2}{3}.
+   \]
+   For large \(n\), the term \(\frac{2}{3}\) becomes negligible, so:
+   \[
+   \sqrt{1} + \sqrt{2} + \cdots + \sqrt{n} \approx \frac{2}{3} n^{3/2}.
+   \]
+
+3. **Second Sum in the Numerator**: The sum of the reciprocals of the square roots of the first \(n\) positive integers is:
+   \[
+   \frac{1}{\sqrt{1}} + \frac{1}{\sqrt{2}} + \cdots + \frac{1}{\sqrt{n}}.
+   \]
+   This sum can be approximated by the integral of \(\frac{1}{\sqrt{x}}\) from 1 to \(n\):
+   \[
+   \int_1^n \frac{1}{\sqrt{x}} \, dx = \left[ 2\sqrt{x} \right]_1^n = 2\sqrt{n} - 2.
+   \]
+   For large \(n\), the term \(-2\) becomes negligible, so:
+   \[
+   \frac{1}{\sqrt{1}} + \frac{1}{\sqrt{2}} + \cdots + \frac{1}{\sqrt{n}} \approx 2\sqrt{n}.
+   \]
+
+4. **Product of the Two Sums**: The product of the two sums in the numerator is:
+   \[
+   \left( \sqrt{1} + \sqrt{2} + \cdots + \sqrt{n} \right) \left( \frac{1}{\sqrt{1}} + \frac{1}{\sqrt{2}} + \cdots + \frac{1}{\sqrt{n}} \right) \approx \left( \frac{2}{3} n^{3/2} \right) \left( 2\sqrt{n} \right) = \frac{4}{3} n^2.
+   \]
+
+5. **Final Ratio**: The ratio of the product of the two sums to the sum of the first \(n\) integers is:
+   \[
+   \frac{\frac{4}{3} n^2}{\frac{n^2}{2}} = \frac{4}{3} \cdot \frac{2}{1} = \frac{8}{3}.
+   \]
+
+Thus, the limit is:
+\[
+\boxed{\frac{8}{3}}.
+\]
+Answer: \frac{8}{3} 
+----------------------------------------------------------------------
+ID omr-06465 
+PROBLEM Two numbers are selected from the first 50 natural numbers. In how many ways can this be done such that the first number is less than the second number and the sum of the numbers is divisible by 5? 
+COZUM To solve the problem of counting the number of ways to select two distinct numbers from the first 50 natural numbers such that the first number is less than the second and their sum is divisible by 5, we can use modular arithmetic and combinatorial counting. Here is the clean and detailed solution:
+
+1. **Categorize Numbers by Remainders**:
+   - The numbers from 1 to 50 can be categorized based on their remainders when divided by 5. Each remainder class (0, 1, 2, 3, 4) contains exactly 10 numbers:
+     - Remainder 0: \( \{5, 10, 15, \ldots, 50\} \)
+     - Remainder 1: \( \{1, 6, 11, \ldots, 46\} \)
+     - Remainder 2: \( \{2, 7, 12, \ldots, 47\} \)
+     - Remainder 3: \( \{3, 8, 13, \ldots, 48\} \)
+     - Remainder 4: \( \{4, 9, 14, \ldots, 49\} \)
+
+2. **Pairs of Remainders**:
+   - For the sum of two numbers to be divisible by 5, their remainders must add up to 0 modulo 5. The valid pairs of remainders are:
+     - (0, 0)
+     - (1, 4)
+     - (2, 3)
+
+3. **Count Valid Pairs**:
+   - **Pairs with both numbers in remainder 0**:
+     - This is a combination problem: \( \binom{10}{2} = 45 \)
+   - **Pairs with one number in remainder 1 and the other in remainder 4**:
+     - Each number in remainder 1 can pair with each number in remainder 4. Since we need the first number to be less than the second, the total pairs are \( 10 \times 10 = 100 \).
+   - **Pairs with one number in remainder 2 and the other in remainder 3**:
+     - Similarly, each number in remainder 2 can pair with each number in remainder 3. The total pairs are \( 10 \times 10 = 100 \).
+
+4. **Summing Up**:
+   - Adding all valid pairs: \( 45 + 100 + 100 = 245 \).
+
+Thus, the number of ways to select two numbers such that the first is less than the second and their sum is divisible by 5 is \(\boxed{245}\).
+Answer: 245 
+----------------------------------------------------------------------
+ID omr-03402 
+PROBLEM Find the sum of all possible values of \( m \) such that \((m^2 + 1)(n^2 + 1) = (m + n)^3 + (m + n)^2 - 2\) over integers \((m, n)\). 
+COZUM To solve the equation \((m^2 + 1)(n^2 + 1) = (m + n)^3 + (m + n)^2 - 2\) for integers \(m\) and \(n\), we start by making the substitutions \(s = m + n\) and \(t = mn\). The equation then transforms as follows:
+
+1. **Substitute and Simplify:**
+   \[
+   (m^2 + 1)(n^2 + 1) = m^2 n^2 + m^2 + n^2 + 1 = t^2 + (m^2 + n^2) + 1
+   \]
+   Since \(m^2 + n^2 = (m+n)^2 - 2mn = s^2 - 2t\), we get:
+   \[
+   t^2 + s^2 - 2t + 1
+   \]
+
+2. **Right Side Simplification:**
+   \[
+   (m + n)^3 + (m + n)^2 - 2 = s^3 + s^2 - 2
+   \]
+
+3. **Equating Both Sides:**
+   \[
+   t^2 + s^2 - 2t + 1 = s^3 + s^2 - 2
+   \]
+   Simplify by subtracting \(s^2\) from both sides:
+   \[
+   t^2 - 2t + 1 = s^3 - 2
+   \]
+   Recognize the left side as a perfect square:
+   \[
+   (t - 1)^2 = s^3 - 2
+   \]
+
+4. **Finding Integer Solutions:**
+   For \((t - 1)^2\) to be a perfect square, \(s^3 - 2\) must also be a perfect square. We test integer values of \(s\) to find when \(s^3 - 2\) is a perfect square:
+   \[
+   \begin{aligned}
+   &s = 0: & 0^3 - 2 = -2 & \quad \text{(not a perfect square)} \\
+   &s = 1: & 1^3 - 2 = -1 & \quad \text{(not a perfect square)} \\
+   &s = 2: & 2^3 - 2 = 6 & \quad \text{(not a perfect square)} \\
+   &s = 3: & 3^3 - 2 = 27 - 2 = 25 & \quad \text{(perfect square, } 5^2) \\
+   &s = 4: & 4^3 - 2 = 64 - 2 = 62 & \quad \text{(not a perfect square)} \\
+   &s = -1: & (-1)^3 - 2 = -3 & \quad \text{(not a perfect square)} \\
+   &s = -2: & (-2)^3 - 2 = -8 - 2 = -10 & \quad \text{(not a perfect square)}
+   \end{aligned}
+   \]
+
+5. **Valid Solution:**
+   The only valid integer solution is \(s = 3\), where \(s^3 - 2 = 25\). Thus:
+   \[
+   (t - 1)^2 = 25 \implies t - 1 = \pm 5 \implies t = 6 \text{ or } t = -4
+   \]
+
+6. **Solving for \(m\) and \(n\):**
+   - For \(t = 6\):
+     \[
+     m + n = 3, \quad mn = 6
+     \]
+     The quadratic equation is \(x^2 - 3x + 6 = 0\), with discriminant \(9 - 24 = -15\) (no real solutions).
+
+   - For \(t = -4\):
+     \[
+     m + n = 3, \quad mn = -4
+     \]
+     The quadratic equation is \(x^2 - 3x - 4 = 0\), with discriminant \(9 + 16 = 25\). Solving \(x = \frac{3 \pm 5}{2}\) gives \(x = 4\) or \(x = -1\). Thus, \((m, n) = (4, -1)\) or \((-1, 4)\).
+
+7. **Sum of Possible Values of \(m\):**
+   The possible values of \(m\) are \(4\) and \(-1\). Therefore, the sum of all possible values of \(m\) is:
+   \[
+   4 + (-1) = 3
+   \]
+
+Thus, the sum of all possible values of \(m\) is \(\boxed{3}\).
+Answer: 3 
+----------------------------------------------------------------------
+ID omr-12431 
+PROBLEM Find all natural numbers \( n \) such that \( n \) divides \( 2^{n-1} + 1 \). 
+COZUM To find all natural numbers \( n \) such that \( n \) divides \( 2^{n-1} + 1 \), we start by noting that this condition implies \( 2^{n-1} \equiv -1 \pmod{n} \).
+
+First, we test small values of \( n \):
+- For \( n = 1 \), \( 2^{0} + 1 = 2 \), and \( 1 \) divides \( 2 \). So, \( n = 1 \) is a solution.
+- For \( n = 2 \), \( 2^{1} + 1 = 3 \), and \( 2 \) does not divide \( 3 \). So, \( n = 2 \) is not a solution.
+- For \( n = 3 \), \( 2^{2} + 1 = 5 \), and \( 3 \) does not divide \( 5 \). So, \( n = 3 \) is not a solution.
+- For \( n = 4 \), \( 2^{3} + 1 = 9 \), and \( 4 \) does not divide \( 9 \). So, \( n = 4 \) is not a solution.
+- For \( n = 5 \), \( 2^{4} + 1 = 17 \), and \( 5 \) does not divide \( 17 \). So, \( n = 5 \) is not a solution.
+- For \( n = 6 \), \( 2^{5} + 1 = 33 \), and \( 6 \) does not divide \( 33 \). So, \( n = 6 \) is not a solution.
+- For \( n = 7 \), \( 2^{6} + 1 = 65 \), and \( 7 \) does not divide \( 65 \). So, \( n = 7 \) is not a solution.
+- For \( n = 8 \), \( 2^{7} + 1 = 129 \), and \( 8 \) does not divide \( 129 \). So, \( n = 8 \) is not a solution.
+- For \( n = 9 \), \( 2^{8} + 1 = 257 \), and \( 9 \) does not divide \( 257 \). So, \( n = 9 \) is not a solution.
+- For \( n = 10 \), \( 2^{9} + 1 = 513 \), and \( 10 \) does not divide \( 513 \). So, \( n = 10 \) is not a solution.
+- For \( n = 11 \), \( 2^{10} + 1 = 1025 \), and \( 11 \) does not divide \( 1025 \). So, \( n = 11 \) is not a solution.
+- For \( n = 12 \), \( 2^{11} + 1 = 2049 \), and \( 12 \) does not divide \( 2049 \). So, \( n = 12 \) is not a solution.
+
+Next, we use Fermat's Little Theorem. If \( n \) is a prime, then \( 2^{n-1} \equiv 1 \pmod{n} \), which contradicts \( 2^{n-1} \equiv -1 \pmod{n} \). Therefore, \( n \) cannot be a prime number other than 2. However, \( n = 2 \) does not satisfy the condition either.
+
+Now, we consider the order of 2 modulo \( n \). If \( 2^{n-1} \equiv -1 \pmod{n} \), then squaring both sides gives \( 2^{2(n-1)} \equiv 1 \pmod{n} \). This implies that the order of 2 modulo \( n \) must be \( 2(n-1) \). By Euler's theorem, the order of 2 modulo \( n \) must divide \( \phi(n) \). Therefore, \( 2(n-1) \) must divide \( \phi(n) \). However, for \( n > 1 \), \( \phi(n) \leq n-1 \), which implies \( 2(n-1) \leq n-1 \). This inequality is only possible if \( n-1 = 0 \), i.e., \( n = 1 \).
+
+Thus, the only natural number \( n \) that satisfies the condition is \( n = 1 \).
+
+\[
+\boxed{1}
+\]
+Answer: 1 
+----------------------------------------------------------------------
+ID omr-19202 
+PROBLEM Let \((u_n)\) be a sequence such that \[\frac{1}{u_1+1}+\frac{1}{u_2+1}+...+\frac{1}{u_n+1}=\left ( \frac{3}{2} \right )^n.\] Find \(\lim_{n \to \infty} u_n\). 
+COZUM To find \(\lim_{n \to \infty} u_n\) for the sequence \((u_n)\) defined by
+
+\[
+\sum_{k=1}^n \frac{1}{u_k + 1} = \left( \frac{3}{2} \right)^n,
+\]
+
+we start by defining \(S_n = \sum_{k=1}^n \frac{1}{u_k + 1}\). Given that \(S_n = \left( \frac{3}{2} \right)^n\), we can express the \(n\)-th term as:
+
+\[
+\frac{1}{u_n + 1} = S_n - S_{n-1}.
+\]
+
+Substituting the given expressions for \(S_n\) and \(S_{n-1}\):
+
+\[
+\frac{1}{u_n + 1} = \left( \frac{3}{2} \right)^n - \left( \frac{3}{2} \right)^{n-1}.
+\]
+
+We factor out \(\left( \frac{3}{2} \right)^{n-1}\):
+
+\[
+\frac{1}{u_n + 1} = \left( \frac{3}{2} \right)^{n-1} \left( \frac{3}{2} - 1 \right) = \left( \frac{3}{2} \right)^{n-1} \cdot \frac{1}{2}.
+\]
+
+This simplifies to:
+
+\[
+\frac{1}{u_n + 1} = \frac{1}{2} \left( \frac{3}{2} \right)^{n-1}.
+\]
+
+Solving for \(u_n + 1\):
+
+\[
+u_n + 1 = \frac{2}{\left( \frac{3}{2} \right)^{n-1}} = 2 \left( \frac{2}{3} \right)^{n-1}.
+\]
+
+Thus,
+
+\[
+u_n = 2 \left( \frac{2}{3} \right)^{n-1} - 1.
+\]
+
+To find the limit as \(n \to \infty\), observe that \(\left( \frac{2}{3} \right)^{n-1} \to 0\) because \(0 < \frac{2}{3} < 1\). Therefore,
+
+\[
+\lim_{n \to \infty} u_n = \lim_{n \to \infty} \left( 2 \left( \frac{2}{3} \right)^{n-1} - 1 \right) = 2 \cdot 0 - 1 = -1.
+\]
+
+Thus, the limit is \(\boxed{-1}\).
+Answer: -1 
+----------------------------------------------------------------------
+ID omr-05723 
+PROBLEM Is it possible to use the Binomial theorem to find the expansion of a negative exponent? If so, how would one solve something such as \(\binom{-4}{2}\)? 
+COZUM To solve the problem of finding the binomial coefficient \(\binom{-4}{2}\) and to determine if the Binomial theorem can be extended to negative exponents, we proceed as follows:
+
+1. **Generalized Binomial Theorem**:
+   The Binomial theorem can indeed be extended to any real exponent \(r\) using the generalized Binomial theorem. For \((a + b)^r\) where \(r\) is any real number, the expansion is given by the infinite series:
+   \[
+   (a + b)^r = \sum_{k=0}^{\infty} \binom{r}{k} a^{r-k} b^k,
+   \]
+   where the binomial coefficient \(\binom{r}{k}\) for a real number \(r\) and a non-negative integer \(k\) is defined as:
+   \[
+   \binom{r}{k} = \frac{r (r-1) (r-2) \cdots (r-k+1)}{k!}.
+   \]
+
+2. **Calculation of \(\binom{-4}{2}\)**:
+   To find \(\binom{-4}{2}\), we use the generalized binomial coefficient formula:
+   \[
+   \binom{-4}{2} = \frac{(-4)(-4-1)}{2!} = \frac{(-4)(-5)}{2!} = \frac{20}{2} = 10.
+   \]
+
+3. **Verification using another approach**:
+   We can also verify this using the identity for binomial coefficients involving negative integers:
+   \[
+   \binom{-n}{k} = (-1)^k \binom{n+k-1}{k}.
+   \]
+   For \(n = 4\) and \(k = 2\):
+   \[
+   \binom{-4}{2} = (-1)^2 \binom{4+2-1}{2} = \binom{5}{2} = \frac{5 \cdot 4}{2 \cdot 1} = 10.
+   \]
+
+Thus, the binomial coefficient \(\binom{-4}{2}\) is:
+\[
+\boxed{10}
+\]
+Answer: 10 
+----------------------------------------------------------------------
+ID omr-14466 
+PROBLEM Joe has a collection of 23 coins consisting of 5-cent coins, 10-cent coins, and 25-cent coins. He has 3 more 10-cent coins than 5-cent coins, and the total value of his collection is 320 cents. How many more 25-cent coins does Joe have than 5-cent coins? 
+COZUM To solve the problem, we need to determine how many more 25-cent coins Joe has than 5-cent coins, given the total number of coins and the total value of the collection.
+
+Let's define the variables:
+- Let \( x \) be the number of 5-cent coins.
+- Let \( y \) be the number of 25-cent coins.
+- The number of 10-cent coins is \( x + 3 \) because Joe has 3 more 10-cent coins than 5-cent coins.
+
+We are given two pieces of information:
+1. The total number of coins is 23.
+2. The total value of the coins is 320 cents.
+
+From the first piece of information, we can write the equation for the total number of coins:
+\[ x + (x + 3) + y = 23 \]
+Simplifying this, we get:
+\[ 2x + y + 3 = 23 \]
+\[ 2x + y = 20 \quad \text{(Equation 1)} \]
+
+From the second piece of information, we can write the equation for the total value of the coins:
+\[ 5x + 10(x + 3) + 25y = 320 \]
+Simplifying this, we get:
+\[ 5x + 10x + 30 + 25y = 320 \]
+\[ 15x + 25y + 30 = 320 \]
+\[ 15x + 25y = 290 \quad \text{(Equation 2)} \]
+
+Now we have a system of linear equations:
+1. \( 2x + y = 20 \)
+2. \( 15x + 25y = 290 \)
+
+We can solve this system by substitution or elimination. Let's use substitution. From Equation 1, solve for \( y \):
+\[ y = 20 - 2x \]
+
+Substitute \( y = 20 - 2x \) into Equation 2:
+\[ 15x + 25(20 - 2x) = 290 \]
+\[ 15x + 500 - 50x = 290 \]
+\[ -35x + 500 = 290 \]
+\[ -35x = 290 - 500 \]
+\[ -35x = -210 \]
+\[ x = \frac{-210}{-35} \]
+\[ x = 6 \]
+
+Now that we have \( x = 6 \), we can find \( y \) using \( y = 20 - 2x \):
+\[ y = 20 - 2(6) \]
+\[ y = 20 - 12 \]
+\[ y = 8 \]
+
+So, Joe has 6 five-cent coins, 9 ten-cent coins (since \( x + 3 = 6 + 3 = 9 \)), and 8 twenty-five-cent coins. The number of 25-cent coins Joe has more than 5-cent coins is:
+\[ y - x = 8 - 6 = 2 \]
+
+Thus, the answer is:
+\[
+\boxed{2}
+\]
+Answer: 2 
+----------------------------------------------------------------------
+ID omr-11064 
+PROBLEM Let \( C \) be the circle of radius 1 centered at 0 in the complex plane. Given a fixed point \( z_0 \) on \( C \), find the number of ordered pairs \( (z_1, z_2) \) of points on \( C \) such that \( z_0 + z_1 + z_2 = 0 \). 
+COZUM To solve the problem, we need to find the number of ordered pairs \((z_1, z_2)\) of points on the unit circle \(C\) such that \(z_0 + z_1 + z_2 = 0\), where \(z_0\) is a fixed point on \(C\).
+
+1. **Equation Analysis**:
+   The given equation is \(z_0 + z_1 + z_2 = 0\). This can be rewritten as:
+   \[
+   z_1 + z_2 = -z_0
+   \]
+   Since \(z_0\), \(z_1\), and \(z_2\) are on the unit circle, their magnitudes are 1. Therefore, \(|z_1| = |z_2| = 1\).
+
+2. **Geometric Interpretation**:
+   The equation \(z_1 + z_2 = -z_0\) implies that the sum of the vectors \(z_1\) and \(z_2\) must equal the vector \(-z_0\). Since \(-z_0\) is also on the unit circle, we need to find pairs \((z_1, z_2)\) such that their sum has magnitude 1 and direction \(-z_0\).
+
+3. **Vector Addition**:
+   For the sum \(z_1 + z_2\) to have magnitude 1, the angle between \(z_1\) and \(z_2\) must be \(120^\circ\) (or \(2\pi/3\) radians). This is because the sum of two unit vectors with an angle of \(120^\circ\) between them results in a vector of magnitude 1.
+
+4. **Intersection of Circles**:
+   To find the points \(z_1\) and \(z_2\), consider the intersection of two circles:
+   - The unit circle centered at the origin.
+   - The circle centered at \(-z_0\) with radius 1.
+
+   These circles intersect at two points because the distance between their centers (which is \(|z_0| = 1\)) is equal to the sum of their radii (both are 1).
+
+5. **Solutions**:
+   For any fixed \(z_0\), there are exactly two points \(z_1\) and \(z_2\) on the unit circle such that \(z_1 + z_2 = -z_0\). These points are symmetric with respect to \(-z_0\) and form an equilateral triangle with \(-z_0\).
+
+6. **Counting Ordered Pairs**:
+   Since the order of the pairs \((z_1, z_2)\) matters, each pair of intersection points gives rise to two distinct ordered pairs. Therefore, there are exactly two ordered pairs \((z_1, z_2)\).
+
+Thus, the number of ordered pairs \((z_1, z_2)\) is \(\boxed{2}\).
+Answer: 2 
+----------------------------------------------------------------------
+ID omr-02950 
+PROBLEM Find all odd prime \( p \) such that both \( p^{p-1} + p^{p-2} + \cdots + p + 1 \) and \( p^{p-1} - p^{p-2} + \cdots - p + 1 \) are primes. 
+COZUM To find all odd primes \( p \) such that both \( p^{p-1} + p^{p-2} + \cdots + p + 1 \) and \( p^{p-1} - p^{p-2} + \cdots - p + 1 \) are primes, we start by expressing these sums in terms of geometric series.
+
+1. The sum \( S_1 = p^{p-1} + p^{p-2} + \cdots + p + 1 \) is a geometric series with ratio \( p \) and \( p \) terms. The sum is given by:
+   \[
+   S_1 = \frac{p^p - 1}{p - 1}
+   \]
+
+2. The sum \( S_2 = p^{p-1} - p^{p-2} + \cdots - p + 1 \) is an alternating geometric series with ratio \( -p \) and \( p \) terms. The sum is given by:
+   \[
+   S_2 = \frac{p^p + 1}{p + 1}
+   \]
+
+We need to check these expressions for primality for small odd primes \( p \):
+
+- For \( p = 3 \):
+  \[
+  S_1 = \frac{3^3 - 1}{3 - 1} = \frac{27 - 1}{2} = 13 \quad \text{(prime)}
+  \]
+  \[
+  S_2 = \frac{3^3 + 1}{3 + 1} = \frac{27 + 1}{4} = 7 \quad \text{(prime)}
+  \]
+  Both \( S_1 \) and \( S_2 \) are primes, so \( p = 3 \) is a solution.
+
+- For \( p = 5 \):
+  \[
+  S_1 = \frac{5^5 - 1}{5 - 1} = \frac{3125 - 1}{4} = 781 \quad \text{(composite, as \( 781 = 11 \times 71 \))}
+  \]
+  \[
+  S_2 = \frac{5^5 + 1}{5 + 1} = \frac{3125 + 1}{6} = 521 \quad \text{(prime)}
+  \]
+  Since \( S_1 \) is composite, \( p = 5 \) is not a solution.
+
+- For \( p = 7 \):
+  \[
+  S_1 = \frac{7^7 - 1}{7 - 1} = \frac{823543 - 1}{6} = 137257 \quad \text{(composite, as \( 137257 = 29 \times 4733 \))}
+  \]
+  \[
+  S_2 = \frac{7^7 + 1}{7 + 1} = \frac{823543 + 1}{8} = 102943 \quad \text{(composite, as \( 102943 = 113 \times 911 \))}
+  \]
+  Both \( S_1 \) and \( S_2 \) are composite, so \( p = 7 \) is not a solution.
+
+For larger primes \( p \), the values of \( S_1 \) and \( S_2 \) grow extremely quickly, making it highly unlikely for them to be prime. Therefore, the only solution is \( p = 3 \).
+
+\[
+\boxed{3}
+\]
+Answer: 3 
+----------------------------------------------------------------------
+ID omr-16220 
+PROBLEM Find the third derivative \( f'''(x) \) of the function \( f(x) = x \sin (i \log x) \). 
+COZUM To find the third derivative \( f'''(x) \) of the function \( f(x) = x \sin (i \log x) \), we start by simplifying the expression using hyperbolic identities. 
+
+First, recall the identity for the sine of an imaginary argument:
+\[
+\sin(i \log x) = i \sinh(\log x)
+\]
+Thus, the function \( f(x) \) can be rewritten as:
+\[
+f(x) = x \sin(i \log x) = x \cdot i \sinh(\log x) = i x \sinh(\log x)
+\]
+
+Next, we use the definition of the hyperbolic sine function:
+\[
+\sinh(\log x) = \frac{e^{\log x} - e^{-\log x}}{2} = \frac{x - \frac{1}{x}}{2}
+\]
+Substituting this into the function \( f(x) \):
+\[
+f(x) = i x \cdot \frac{x - \frac{1}{x}}{2} = \frac{i}{2} \left( x^2 - 1 \right)
+\]
+
+Now, we have a simplified form of \( f(x) \):
+\[
+f(x) = \frac{i}{2} (x^2 - 1)
+\]
+
+We can now compute the derivatives step by step.
+
+1. **First derivative:**
+\[
+f'(x) = \frac{d}{dx} \left( \frac{i}{2} (x^2 - 1) \right) = \frac{i}{2} \cdot 2x = i x
+\]
+
+2. **Second derivative:**
+\[
+f''(x) = \frac{d}{dx} (i x) = i
+\]
+
+3. **Third derivative:**
+\[
+f'''(x) = \frac{d}{dx} (i) = 0
+\]
+
+Thus, the third derivative of the function \( f(x) = x \sin (i \log x) \) is:
+\[
+\boxed{0}
+\]
+Answer: 0 
+----------------------------------------------------------------------
+ID omr-12906 
+PROBLEM A rectangular swimming pool has the same depth everywhere. The combined surface area of the floor of the pool and the four sides is $4800$ square feet. What is the maximum volume of the swimming pool in cubic feet? 
+COZUM To find the maximum volume of a rectangular swimming pool with a combined surface area of 4800 square feet (including the floor and four sides), we define the variables as follows:
+- \( l \) = length
+- \( w \) = width
+- \( h \) = depth
+
+The surface area constraint is given by:
+\[
+lw + 2lh + 2wh = 4800
+\]
+
+The volume \( V \) of the pool is:
+\[
+V = lwh
+\]
+
+To simplify the problem, we assume \( l = w = x \). This assumption is often useful in optimization problems and will be verified later. The surface area equation then becomes:
+\[
+x^2 + 4xh = 4800
+\]
+
+Solving for \( h \):
+\[
+h = \frac{4800 - x^2}{4x} = \frac{1200}{x} - \frac{x}{4}
+\]
+
+Substituting \( h \) into the volume equation:
+\[
+V = x^2 \left( \frac{1200}{x} - \frac{x}{4} \right) = 1200x - \frac{x^3}{4}
+\]
+
+To find the maximum volume, we take the derivative of \( V \) with respect to \( x \):
+\[
+\frac{dV}{dx} = 1200 - \frac{3x^2}{4}
+\]
+
+Setting the derivative to zero to find critical points:
+\[
+1200 - \frac{3x^2}{4} = 0 \implies 1200 = \frac{3x^2}{4} \implies 4800 = 3x^2 \implies x^2 = 1600 \implies x = 40
+\]
+
+Substituting \( x = 40 \) back into the equation for \( h \):
+\[
+h = \frac{1200}{40} - \frac{40}{4} = 30 - 10 = 20
+\]
+
+Thus, the dimensions that maximize the volume are \( l = 40 \), \( w = 40 \), and \( h = 20 \). The maximum volume is:
+\[
+V = 40 \times 40 \times 20 = 32000 \text{ cubic feet}
+\]
+
+To verify, we check the surface area:
+\[
+40 \times 40 + 2(40 \times 20) + 2(40 \times 20) = 1600 + 1600 + 1600 = 4800 \text{ square feet}
+\]
+
+Therefore, the maximum volume of the swimming pool is \(\boxed{32000}\) cubic feet.
+Answer: 32000 
+----------------------------------------------------------------------
+ID omr-11151 
+PROBLEM There are \( n \) equally spaced points marked on a circumference labeled 1, 2, ..., \( n \). If point 15 lies directly opposite to point 49, how many points are there in total? 
+COZUM To solve the problem of finding the total number of points \( n \) on a circle where point 15 is directly opposite to point 49, we can follow these steps:
+
+1. **Understand the Opposite Points Condition**: If point 15 is directly opposite to point 49, the number of steps between them must be half the total number of points. This means the distance between the two points should be \( \frac{n}{2} \).
+
+2. **Calculate the Distance Between Points**: The distance between point 15 and point 49 is given by the absolute difference in their labels, which is \( 49 - 15 = 34 \).
+
+3. **Set Up the Equation**: Since the distance between the points is half the total number of points, we set up the equation:
+   \[
+   34 = \frac{n}{2}
+   \]
+
+4. **Solve for \( n \)**: To find \( n \), we multiply both sides of the equation by 2:
+   \[
+   n = 34 \times 2 = 68
+   \]
+
+5. **Verify the Solution**: To ensure the solution is correct, we check that moving 34 steps from point 15 lands at point 49:
+   \[
+   15 + 34 = 49
+   \]
+   Similarly, moving 34 steps from point 49 should land at point 15:
+   \[
+   49 + 34 = 83 \quad \text{and} \quad 83 \mod 68 = 15
+   \]
+   Both conditions are satisfied, confirming that \( n = 68 \) is the correct number of points.
+
+Thus, the total number of points is:
+\[
+\boxed{68}
+\]
+Answer: 68 
+----------------------------------------------------------------------
+ID omr-05856 
+PROBLEM Calculate the following limit:
+\[
+\lim_{n \to \infty} \int_{0}^{\pi} \cos \left(\frac{x}{x + n^2}\right) \, dx
+\] 
+COZUM To calculate the limit
+\[
+\lim_{n \to \infty} \int_{0}^{\pi} \cos \left(\frac{x}{x + n^2}\right) \, dx,
+\]
+we start by analyzing the behavior of the integrand \(\cos \left(\frac{x}{x + n^2}\right)\) as \(n\) approaches infinity.
+
+For each fixed \(x\) in \([0, \pi]\), as \(n \to \infty\), the term \(n^2\) dominates the denominator \(x + n^2\). Therefore, the argument \(\frac{x}{x + n^2}\) approaches 0:
+\[
+\frac{x}{x + n^2} \to 0.
+\]
+Since \(\cos(0) = 1\), we have
+\[
+\cos \left(\frac{x}{x + n^2}\right) \to \cos(0) = 1.
+\]
+Thus, the integrand \(\cos \left(\frac{x}{x + n^2}\right)\) converges pointwise to 1 for each \(x\) in \([0, \pi]\).
+
+Next, we apply the Dominated Convergence Theorem. The integrand \(\cos \left(\frac{x}{x + n^2}\right)\) is bounded by 1 for all \(x\) in \([0, \pi]\) and for all \(n\). Since 1 is an integrable function on \([0, \pi]\), the Dominated Convergence Theorem allows us to interchange the limit and the integral:
+\[
+\lim_{n \to \infty} \int_{0}^{\pi} \cos \left(\frac{x}{x + n^2}\right) \, dx = \int_{0}^{\pi} \lim_{n \to \infty} \cos \left(\frac{x}{x + n^2}\right) \, dx.
+\]
+Since \(\cos \left(\frac{x}{x + n^2}\right) \to 1\) for each \(x\) in \([0, \pi]\), we have
+\[
+\int_{0}^{\pi} \lim_{n \to \infty} \cos \left(\frac{x}{x + n^2}\right) \, dx = \int_{0}^{\pi} 1 \, dx.
+\]
+Evaluating the integral of 1 over \([0, \pi]\) gives
+\[
+\int_{0}^{\pi} 1 \, dx = \pi.
+\]
+Therefore, the limit is
+\[
+\boxed{\pi}.
+\]
+Answer: \pi 
+----------------------------------------------------------------------
+ID omr-14627 
+PROBLEM Evaluate the limit
+$$\lim_{x\rightarrow 0}\frac{\sqrt{1+x^4}-\sqrt[3]{1-2x^4}}{x(1-\cos x)\tan(\sin x)}.$$ 
+COZUM To evaluate the limit
+
+\[
+\lim_{x \to 0} \frac{\sqrt{1 + x^4} - \sqrt[3]{1 - 2x^4}}{x(1 - \cos x) \tan(\sin x)},
+\]
+
+we will use Taylor series expansions for the numerator and the denominator.
+
+**Numerator Expansion:**
+
+1. For \(\sqrt{1 + x^4}\), we use the Taylor series expansion \((1 + y)^{1/2} \approx 1 + \frac{1}{2}y - \frac{1}{8}y^2\) with \(y = x^4\):
+
+\[
+\sqrt{1 + x^4} \approx 1 + \frac{1}{2}x^4 - \frac{1}{8}x^8.
+\]
+
+2. For \(\sqrt[3]{1 - 2x^4}\), we use the Taylor series expansion \((1 + z)^{1/3} \approx 1 + \frac{1}{3}z - \frac{1}{9}z^2\) with \(z = -2x^4\):
+
+\[
+\sqrt[3]{1 - 2x^4} \approx 1 - \frac{2}{3}x^4 - \frac{4}{9}x^8.
+\]
+
+Subtracting these expansions:
+
+\[
+\sqrt{1 + x^4} - \sqrt[3]{1 - 2x^4} \approx \left(1 + \frac{1}{2}x^4\right) - \left(1 - \frac{2}{3}x^4\right) = \frac{1}{2}x^4 + \frac{2}{3}x^4 = \frac{7}{6}x^4.
+\]
+
+**Denominator Expansion:**
+
+1. For \(1 - \cos x\), we use the Taylor series expansion \(\cos x \approx 1 - \frac{x^2}{2} + \frac{x^4}{24}\):
+
+\[
+1 - \cos x \approx \frac{x^2}{2} - \frac{x^4}{24}.
+\]
+
+2. For \(\sin x\), we use the Taylor series expansion \(\sin x \approx x - \frac{x^3}{6}\):
+
+\[
+\tan(\sin x) \approx \tan\left(x - \frac{x^3}{6}\right) \approx \left(x - \frac{x^3}{6}\right) + \frac{\left(x - \frac{x^3}{6}\right)^3}{3} \approx x + \frac{x^3}{6}.
+\]
+
+Combining these:
+
+\[
+x(1 - \cos x)\tan(\sin x) \approx x \left(\frac{x^2}{2} - \frac{x^4}{24}\right)\left(x + \frac{x^3}{6}\right).
+\]
+
+Expanding the product:
+
+\[
+x \left(\frac{x^2}{2} - \frac{x^4}{24}\right)\left(x + \frac{x^3}{6}\right) = x \left(\frac{x^3}{2} + \frac{x^5}{12} - \frac{x^5}{24} - \frac{x^7}{144}\right) = x \left(\frac{x^3}{2} + \frac{x^5}{24} - \frac{x^7}{144}\right).
+\]
+
+The leading term is:
+
+\[
+x \cdot \frac{x^3}{2} = \frac{x^4}{2}.
+\]
+
+**Evaluating the Limit:**
+
+The leading terms of the numerator and denominator are \(\frac{7}{6}x^4\) and \(\frac{x^4}{2}\) respectively. Thus, the limit simplifies to:
+
+\[
+\lim_{x \to 0} \frac{\frac{7}{6}x^4}{\frac{x^4}{2}} = \frac{\frac{7}{6}}{\frac{1}{2}} = \frac{7}{6} \cdot 2 = \frac{7}{3}.
+\]
+
+Therefore, the limit is:
+
+\[
+\boxed{\frac{7}{3}}.
+\]
+Answer: \frac{7}{3} 
+----------------------------------------------------------------------
+ID omr-18198 
+PROBLEM How many sets of 5 prime numbers exist such that the numbers are in an arithmetic progression with a common difference of 6? 
+COZUM To determine how many sets of 5 prime numbers exist such that the numbers are in an arithmetic progression with a common difference of 6, we proceed as follows:
+
+1. **Define the Sequence:**
+   Let the first term of the arithmetic progression be \( p \). The sequence will then be:
+   \[
+   p, p+6, p+12, p+18, p+24
+   \]
+   All these terms must be prime numbers.
+
+2. **Check Modulo 5:**
+   We analyze the sequence modulo 5 to identify any terms that might be composite.
+   - If \( p \equiv 0 \pmod{5} \), then \( p = 5 \) (since \( p \) is prime).
+     \[
+     p, p+6, p+12, p+18, p+24 \equiv 0, 1, 2, 3, 4 \pmod{5}
+     \]
+     All these residues are distinct and none are 0 (except \( p \) itself), so all terms can be prime.
+
+   - If \( p \not\equiv 0 \pmod{5} \), then we consider the residues modulo 5:
+     - \( p \equiv 1 \pmod{5} \):
+       \[
+       p, p+6, p+12, p+18, p+24 \equiv 1, 2, 3, 4, 0 \pmod{5}
+       \]
+       The fifth term \( p+24 \) is divisible by 5 and greater than 5, hence composite.
+
+     - \( p \equiv 2 \pmod{5} \):
+       \[
+       p, p+6, p+12, p+18, p+24 \equiv 2, 3, 4, 0, 1 \pmod{5}
+       \]
+       The fourth term \( p+18 \) is divisible by 5 and greater than 5, hence composite.
+
+     - \( p \equiv 3 \pmod{5} \):
+       \[
+       p, p+6, p+12, p+18, p+24 \equiv 3, 4, 0, 1, 2 \pmod{5}
+       \]
+       The third term \( p+12 \) is divisible by 5 and greater than 5, hence composite.
+
+     - \( p \equiv 4 \pmod{5} \):
+       \[
+       p, p+6, p+12, p+18, p+24 \equiv 4, 0, 1, 2, 3 \pmod{5}
+       \]
+       The second term \( p+6 \) is divisible by 5 and greater than 5, hence composite.
+
+3. **Conclusion:**
+   The only possible value for \( p \) that avoids having any term divisible by 5 (and thus composite) is \( p = 5 \).
+
+4. **Verify the Sequence:**
+   When \( p = 5 \), the sequence is:
+   \[
+   5, 11, 17, 23, 29
+   \]
+   All these numbers are prime.
+
+Therefore, the only set of 5 prime numbers in arithmetic progression with a common difference of 6 is \(\{5, 11, 17, 23, 29\}\).
+
+Thus, there is exactly one such set.
+
+\[
+\boxed{1}
+\]
+Answer: 1 
+----------------------------------------------------------------------
+ID omr-18882 
+PROBLEM In the multiplication shown, each letter represents a digit (not necessarily distinct). What is the sum of all possible products?
+
+\[ 2A \times B7 = 2CD1 \] 
+COZUM To solve the multiplication problem where each letter represents a digit:
+
+\[
+2A \times B7 = 2CD1
+\]
+
+we need to find the sum of all possible products. Let's proceed step-by-step:
+
+1. **Identify the units digit constraint**: The product must end in 1. This means the units digit of \(2A \times B7\) must be 1. Since \(B7\) ends in 7, the units digit of \(2A \times 7\) must be 1. We need to find \(A\) such that \(7A \equiv 1 \pmod{10}\). Checking the values, we find \(A = 3\) because \(7 \times 3 = 21\), which ends in 1. Therefore, \(2A = 23\).
+
+2. **Determine the range for \(B\)**: The product \(23 \times B7\) must be a four-digit number starting with 2 (2000-2999).
+   - For the lower bound: \(23 \times (10B + 7) \geq 2000\). Solving for \(B\):
+     \[
+     23 \times (10B + 7) \geq 2000 \implies 10B + 7 \geq \frac{2000}{23} \approx 86.956 \implies 10B \geq 79.956 \implies B \geq 8
+     \]
+   - For the upper bound: \(23 \times (10B + 7) \leq 2999\). Solving for \(B\):
+     \[
+     23 \times (10B + 7) \leq 2999 \implies 10B + 7 \leq \frac{2999}{23} \approx 130.391 \implies 10B \leq 123.391 \implies B \leq 9
+     \]
+
+3. **Possible values for \(B\)**: \(B\) can be 8 or 9.
+   - If \(B = 8\), then \(B7 = 87\). Calculating \(23 \times 87\):
+     \[
+     23 \times 87 = 23 \times (80 + 7) = 23 \times 80 + 23 \times 7 = 1840 + 161 = 2001
+     \]
+   - If \(B = 9\), then \(B7 = 97\). Calculating \(23 \times 97\):
+     \[
+     23 \times 97 = 23 \times (90 + 7) = 23 \times 90 + 23 \times 7 = 2070 + 161 = 2231
+     \]
+
+4. **Sum of the products**: The possible products are 2001 and 2231. Summing these gives:
+   \[
+   2001 + 2231 = 4232
+   \]
+
+Therefore, the sum of all possible products is \(\boxed{4232}\).
+Answer: 4232 
+----------------------------------------------------------------------
+ID omr-13341 
+PROBLEM Given three quadratic equations \( ax^2 + bx + c = 0 \), \( bx^2 + cx + a = 0 \), and \( cx^2 + ax + b = 0 \), which share a common real root \( x_0 \), find the value of \( \frac{a^2}{bc} + \frac{b^2}{ca} + \frac{c^2}{ab} \). 
+COZUM Given three quadratic equations \( ax^2 + bx + c = 0 \), \( bx^2 + cx + a = 0 \), and \( cx^2 + ax + b = 0 \) that share a common real root \( x_0 \), we need to find the value of \( \frac{a^2}{bc} + \frac{b^2}{ca} + \frac{c^2}{ab} \).
+
+First, since \( x_0 \) is a common root of all three equations, substituting \( x_0 \) into each equation, we get:
+1. \( a x_0^2 + b x_0 + c = 0 \)
+2. \( b x_0^2 + c x_0 + a = 0 \)
+3. \( c x_0^2 + a x_0 + b = 0 \)
+
+Adding these three equations:
+\[
+(a x_0^2 + b x_0 + c) + (b x_0^2 + c x_0 + a) + (c x_0^2 + a x_0 + b) = 0
+\]
+Combining like terms, we get:
+\[
+(a + b + c) x_0^2 + (a + b + c) x_0 + (a + b + c) = 0
+\]
+Factoring out \( a + b + c \):
+\[
+(a + b + c)(x_0^2 + x_0 + 1) = 0
+\]
+Since \( x_0 \) is a real root, \( x_0^2 + x_0 + 1 = 0 \) (which has no real roots) cannot be true. Therefore, we must have:
+\[
+a + b + c = 0
+\]
+
+Next, we use the identity for the sum of cubes when \( a + b + c = 0 \):
+\[
+a^3 + b^3 + c^3 = 3abc
+\]
+
+The expression we need to find is:
+\[
+\frac{a^2}{bc} + \frac{b^2}{ca} + \frac{c^2}{ab} = \frac{a^3 + b^3 + c^3}{abc}
+\]
+
+Substituting the identity \( a^3 + b^3 + c^3 = 3abc \), we get:
+\[
+\frac{a^3 + b^3 + c^3}{abc} = \frac{3abc}{abc} = 3
+\]
+
+Thus, the value is:
+\[
+\boxed{3}
+\]
+Answer: 3 
+----------------------------------------------------------------------
+ID omr-13907 
+PROBLEM Determine the least possible value of \( x^2 + \frac{10}{x} \), where \( x \) is a positive real number. 
+COZUM To determine the least possible value of \( x^2 + \frac{10}{x} \) where \( x \) is a positive real number, we can use calculus.
+
+First, we find the derivative of the function \( f(x) = x^2 + \frac{10}{x} \):
+\[
+f'(x) = 2x - \frac{10}{x^2}
+\]
+
+Setting the derivative equal to zero to find critical points:
+\[
+2x - \frac{10}{x^2} = 0 \implies 2x = \frac{10}{x^2} \implies 2x^3 = 10 \implies x^3 = 5 \implies x = \sqrt[3]{5}
+\]
+
+Next, we confirm this critical point is a minimum using the second derivative test. The second derivative is:
+\[
+f''(x) = 2 + \frac{20}{x^3}
+\]
+
+Since \( x > 0 \), \( f''(x) \) is positive, indicating the function is concave upward at \( x = \sqrt[3]{5} \), confirming a local minimum.
+
+Substituting \( x = \sqrt[3]{5} \) back into the original function:
+\[
+f(\sqrt[3]{5}) = (\sqrt[3]{5})^2 + \frac{10}{\sqrt[3]{5}} = 5^{2/3} + 10 \cdot 5^{-1/3}
+\]
+
+Factoring out \( 5^{-1/3} \):
+\[
+5^{-1/3} (5 + 10) = 15 \cdot 5^{-1/3} = 3 \cdot 5^{2/3}
+\]
+
+Thus, the least possible value is:
+\[
+\boxed{3\sqrt[3]{25}}
+\]
+
+Alternatively, we can verify using the AM-GM inequality by splitting the function into three terms: \( x^2, \frac{5}{x}, \frac{5}{x} \). Applying AM-GM:
+\[
+\frac{x^2 + \frac{5}{x} + \frac{5}{x}}{3} \geq \sqrt[3]{x^2 \cdot \frac{5}{x} \cdot \frac{5}{x}} \implies \frac{x^2 + \frac{10}{x}}{3} \geq \sqrt[3]{25}
+\]
+
+Multiplying by 3:
+\[
+x^2 + \frac{10}{x} \geq 3 \sqrt[3]{25}
+\]
+
+Thus, the least possible value is \(\boxed{3\sqrt[3]{25}}\).
+Answer: 3\sqrt[3]{25} 
+----------------------------------------------------------------------
+ID omr-10697 
+PROBLEM Find the limit:
+$$\lim_{x\to 1} \frac{e^{2013x-2013}-1+\ln x}{\sqrt{x-1}}$$ 
+COZUM To find the limit:
+\[
+\lim_{x \to 1} \frac{e^{2013x - 2013} - 1 + \ln x}{\sqrt{x - 1}},
+\]
+we start by making a substitution \( t = x - 1 \). As \( x \to 1 \), \( t \to 0 \). The expression then becomes:
+\[
+\lim_{t \to 0} \frac{e^{2013t} - 1 + \ln(1 + t)}{\sqrt{t}}.
+\]
+
+Next, we use the Taylor series expansions for \( e^{2013t} \) and \( \ln(1 + t) \) around \( t = 0 \):
+\[
+e^{2013t} \approx 1 + 2013t + \frac{(2013t)^2}{2} + O(t^3),
+\]
+\[
+\ln(1 + t) \approx t - \frac{t^2}{2} + O(t^3).
+\]
+
+Substituting these expansions into the numerator, we get:
+\[
+e^{2013t} - 1 + \ln(1 + t) \approx \left(1 + 2013t + \frac{(2013t)^2}{2} + O(t^3)\right) - 1 + \left(t - \frac{t^2}{2} + O(t^3)\right).
+\]
+
+Simplifying the expression, we have:
+\[
+e^{2013t} - 1 + \ln(1 + t) \approx 2013t + t + \frac{(2013t)^2}{2} - \frac{t^2}{2} + O(t^3).
+\]
+
+Combining like terms, we get:
+\[
+2013t + t + \left(\frac{2013^2 t^2}{2} - \frac{t^2}{2}\right) + O(t^3) = 2014t + \frac{(2013^2 - 1)t^2}{2} + O(t^3).
+\]
+
+Now, we divide the simplified numerator by the denominator \( \sqrt{t} \):
+\[
+\frac{2014t + \frac{(2013^2 - 1)t^2}{2} + O(t^3)}{\sqrt{t}} = 2014 \sqrt{t} + \frac{(2013^2 - 1)t^{3/2}}{2} + O(t^{5/2}).
+\]
+
+As \( t \to 0 \), the terms \( 2014 \sqrt{t} \), \( \frac{(2013^2 - 1)t^{3/2}}{2} \), and higher order terms all approach 0. Therefore, the limit is:
+\[
+\lim_{t \to 0} \left(2014 \sqrt{t} + \frac{(2013^2 - 1)t^{3/2}}{2} + O(t^{5/2})\right) = 0.
+\]
+
+Thus, the limit is:
+\[
+\boxed{0}.
+\]
+Answer: 0 
+----------------------------------------------------------------------
+ID omr-06118 
+PROBLEM Consider sets of the form $\{4, 5, 6, \ldots, n\}$ consisting of consecutive positive integers. Determine the largest possible value of $n$ such that every ten-element subset of this set has the triangle property, meaning it contains three distinct elements that can be the lengths of the sides of a triangle with positive area. 
+COZUM To determine the largest possible value of \( n \) such that every ten-element subset of the set \(\{4, 5, 6, \ldots, n\}\) has the triangle property, we need to ensure that every ten-element subset contains three distinct elements that can form a triangle. This means that for any three elements \(a, b, c\) in the subset (where \(a \leq b \leq c\)), the condition \(a + b > c\) must hold.
+
+We start by constructing a sequence where each element is at least the sum of the two previous elements. This construction is similar to the Fibonacci sequence, which avoids the triangle property because the sum of any two consecutive elements is less than or equal to the next element. Specifically, we start with 4 and 5 and build the sequence as follows:
+
+\[
+\begin{align*}
+a_1 &= 4, \\
+a_2 &= 5, \\
+a_3 &= a_1 + a_2 = 4 + 5 = 9, \\
+a_4 &= a_2 + a_3 = 5 + 9 = 14, \\
+a_5 &= a_3 + a_4 = 9 + 14 = 23, \\
+a_6 &= a_4 + a_5 = 14 + 23 = 37, \\
+a_7 &= a_5 + a_6 = 23 + 37 = 60, \\
+a_8 &= a_6 + a_7 = 37 + 60 = 97, \\
+a_9 &= a_7 + a_8 = 60 + 97 = 157, \\
+a_{10} &= a_8 + a_9 = 97 + 157 = 254.
+\end{align*}
+\]
+
+The tenth element in this sequence is 254. If \( n = 254 \), then the set \(\{4, 5, 6, \ldots, 254\}\) contains the ten-element subset \(\{4, 5, 9, 14, 23, 37, 60, 97, 157, 254\}\), which does not have the triangle property because each element is the sum of the two previous elements.
+
+Therefore, the largest possible value of \( n \) such that every ten-element subset of \(\{4, 5, 6, \ldots, n\}\) has the triangle property must be one less than 254, which is 253. For \( n = 253 \), the sequence cannot reach the tenth element (254) because it is beyond 253. Any ten-element subset of \(\{4, 5, 6, \ldots, 253\}\) must include numbers outside this Fibonacci-like sequence, ensuring the triangle property is satisfied.
+
+Thus, the largest possible value of \( n \) is \(\boxed{253}\).
+Answer: 253 
+----------------------------------------------------------------------
+ID omr-01015 
+PROBLEM Solve the equation $\sum_{k=0}^{5} \binom{5}{k} \cdot (-1)^{k} \cdot x^{5-k} \cdot 3^{k} = 32$. 
+COZUM To solve the equation \(\sum_{k=0}^{5} \binom{5}{k} \cdot (-1)^{k} \cdot x^{5-k} \cdot 3^{k} = 32\), we recognize that the left-hand side is the binomial expansion of \((x - 3)^5\). This is derived from the binomial theorem, which states:
+
+\[
+(a + b)^n = \sum_{k=0}^{n} \binom{n}{k} a^{n-k} b^k
+\]
+
+In our case, \(a = x\), \(b = -3\), and \(n = 5\). Therefore, the given sum can be rewritten as:
+
+\[
+(x - 3)^5
+\]
+
+The equation then simplifies to:
+
+\[
+(x - 3)^5 = 32
+\]
+
+To find \(x\), we take the fifth root of both sides:
+
+\[
+x - 3 = \sqrt[5]{32}
+\]
+
+Since \(32 = 2^5\), we have:
+
+\[
+\sqrt[5]{32} = 2
+\]
+
+Thus:
+
+\[
+x - 3 = 2
+\]
+
+Solving for \(x\):
+
+\[
+x = 3 + 2 = 5
+\]
+
+Therefore, the solution to the equation is:
+
+\[
+\boxed{5}
+\]
+Answer: 5 
+----------------------------------------------------------------------
+ID omr-10271 
+PROBLEM Given positive real numbers \(x, y, z\) satisfying \(x + y + z = 3\), find the minimum value of the expression
+\[ P = \sqrt{\frac{x^3}{3(x+2y)}} + \sqrt{\frac{y^3}{3(y+2z)}} + \frac{z^2(x+1)}{9x}. \] 
+COZUM Given positive real numbers \(x, y, z\) satisfying \(x + y + z = 3\), we need to find the minimum value of the expression:
+\[ P = \sqrt{\frac{x^3}{3(x+2y)}} + \sqrt{\frac{y^3}{3(y+2z)}} + \frac{z^2(x+1)}{9x}. \]
+
+First, we test the case where \(x = y = z = 1\):
+- The first term: \(\sqrt{\frac{1^3}{3(1 + 2 \cdot 1)}} = \sqrt{\frac{1}{9}} = \frac{1}{3}\).
+- The second term: Similarly, \(\sqrt{\frac{1^3}{3(1 + 2 \cdot 1)}} = \frac{1}{3}\).
+- The third term: \(\frac{1^2(1 + 1)}{9 \cdot 1} = \frac{2}{9}\).
+
+Summing these terms:
+\[ P = \frac{1}{3} + \frac{1}{3} + \frac{2}{9} = \frac{2}{3} + \frac{2}{9} = \frac{6}{9} + \frac{2}{9} = \frac{8}{9}. \]
+
+To verify that this is indeed the minimum value, we consider the symmetry and the nature of the expression. If we try other values for \(x, y, z\) that satisfy \(x + y + z = 3\), we find that the value of \(P\) does not decrease below \(\frac{8}{9}\). For example, if we test \(x = 1.5, y = 0.75, z = 0.75\), we get:
+- The first term: \(\sqrt{\frac{1.5^3}{3(1.5 + 2 \cdot 0.75)}} = \sqrt{\frac{3.375}{3 \cdot 3}} = \sqrt{\frac{3.375}{9}} = \sqrt{0.375} \approx 0.612\).
+- The second term: \(\sqrt{\frac{0.75^3}{3(0.75 + 2 \cdot 0.75)}} = \sqrt{\frac{0.4219}{3 \cdot 2.25}} = \sqrt{\frac{0.4219}{6.75}} = \sqrt{0.0625} = 0.25\).
+- The third term: \(\frac{0.75^2(1.5 + 1)}{9 \cdot 1.5} = \frac{0.5625 \cdot 2.5}{13.5} = \frac{1.40625}{13.5} \approx 0.104\).
+
+Summing these terms:
+\[ P \approx 0.612 + 0.25 + 0.104 = 0.966. \]
+
+This value is higher than \(\frac{8}{9}\). Similar trials with other values of \(x, y, z\) that satisfy \(x + y + z = 3\) yield values of \(P\) that are not lower than \(\frac{8}{9}\).
+
+Thus, the minimum value of \(P\) is:
+\[
+\boxed{\frac{8}{9}}
+\]
+Answer: \frac{8}{9} 
+----------------------------------------------------------------------
+ID omr-08894 
+PROBLEM Simplify $ \sqrt{10+\sqrt{24}+\sqrt{40}+\sqrt{60}}$. 
+COZUM To simplify the expression \(\sqrt{10 + \sqrt{24} + \sqrt{40} + \sqrt{60}}\), we start by simplifying the individual square roots inside the expression:
+
+\[
+\sqrt{24} = \sqrt{4 \cdot 6} = 2\sqrt{6}
+\]
+\[
+\sqrt{40} = \sqrt{4 \cdot 10} = 2\sqrt{10}
+\]
+\[
+\sqrt{60} = \sqrt{4 \cdot 15} = 2\sqrt{15}
+\]
+
+Substituting these back into the original expression, we get:
+
+\[
+\sqrt{10 + 2\sqrt{6} + 2\sqrt{10} + 2\sqrt{15}}
+\]
+
+Next, we assume that the expression inside the square root can be written as a perfect square of the form \((\sqrt{a} + \sqrt{b} + \sqrt{c})^2\). Expanding this square, we have:
+
+\[
+(\sqrt{a} + \sqrt{b} + \sqrt{c})^2 = a + b + c + 2\sqrt{ab} + 2\sqrt{ac} + 2\sqrt{bc}
+\]
+
+We need to match this with the expression \(10 + 2\sqrt{6} + 2\sqrt{10} + 2\sqrt{15}\). Therefore, we set up the following system of equations:
+
+1. \(a + b + c = 10\)
+2. \(2\sqrt{ab} = 2\sqrt{6} \Rightarrow ab = 6\)
+3. \(2\sqrt{ac} = 2\sqrt{10} \Rightarrow ac = 10\)
+4. \(2\sqrt{bc} = 2\sqrt{15} \Rightarrow bc = 15\)
+
+To solve for \(a\), \(b\), and \(c\), we multiply the three equations \(ab = 6\), \(ac = 10\), and \(bc = 15\) together:
+
+\[
+(ab)(ac)(bc) = 6 \cdot 10 \cdot 15 \Rightarrow (abc)^2 = 900 \Rightarrow abc = 30
+\]
+
+From \(ab = 6\), we find \(c = \frac{30}{ab} = \frac{30}{6} = 5\).
+
+From \(ac = 10\), we find \(b = \frac{30}{ac} = \frac{30}{10} = 3\).
+
+From \(bc = 15\), we find \(a = \frac{30}{bc} = \frac{30}{15} = 2\).
+
+Thus, \(a = 2\), \(b = 3\), and \(c = 5\). We verify that these values satisfy \(a + b + c = 2 + 3 + 5 = 10\).
+
+Therefore, the expression inside the square root is indeed \((\sqrt{2} + \sqrt{3} + \sqrt{5})^2\). Taking the square root of this perfect square, we get:
+
+\[
+\sqrt{10 + 2\sqrt{6} + 2\sqrt{10} + 2\sqrt{15}} = \sqrt{(\sqrt{2} + \sqrt{3} + \sqrt{5})^2} = \sqrt{2} + \sqrt{3} + \sqrt{5}
+\]
+
+Thus, the simplified form of the given expression is:
+
+\[
+\boxed{\sqrt{2} + \sqrt{3} + \sqrt{5}}
+\]
+Answer: \sqrt{2} + \sqrt{3} + \sqrt{5} 
+----------------------------------------------------------------------
+ID omr-03254 
+PROBLEM Calculate the area covered by the straight line \(x - y = 3\) and the curve \(y^2 = 4x\). 
+COZUM To calculate the area covered by the straight line \(x - y = 3\) and the curve \(y^2 = 4x\), we follow these steps:
+
+1. **Find the points of intersection:**
+   - Substitute \(x = y + 3\) from the line equation into the parabola equation:
+     \[
+     y^2 = 4(y + 3)
+     \]
+   - Simplify to get the quadratic equation:
+     \[
+     y^2 - 4y - 12 = 0
+     \]
+   - Solve the quadratic equation using the quadratic formula:
+     \[
+     y = \frac{4 \pm \sqrt{16 + 48}}{2} = \frac{4 \pm 8}{2}
+     \]
+     This gives the roots:
+     \[
+     y = 6 \quad \text{and} \quad y = -2
+     \]
+   - Substitute back to find the corresponding \(x\) values:
+     \[
+     x = y + 3
+     \]
+     For \(y = 6\), \(x = 9\); for \(y = -2\), \(x = 1\).
+     Therefore, the intersection points are \((9, 6)\) and \((1, -2)\).
+
+2. **Set up the integral to find the area:**
+   - The rightmost function is the line \(x = y + 3\).
+   - The leftmost function is the parabola \(x = \frac{y^2}{4}\).
+   - Integrate with respect to \(y\) from \(-2\) to \(6\):
+     \[
+     A = \int_{-2}^{6} \left( (y + 3) - \frac{y^2}{4} \right) \, dy
+     \]
+
+3. **Compute the integral:**
+   - Integrate each term separately:
+     \[
+     \int \left( -\frac{y^2}{4} \right) \, dy = -\frac{y^3}{12}
+     \]
+     \[
+     \int y \, dy = \frac{y^2}{2}
+     \]
+     \[
+     \int 3 \, dy = 3y
+     \]
+   - Combine the results:
+     \[
+     A = \left[ -\frac{y^3}{12} + \frac{y^2}{2} + 3y \right]_{-2}^{6}
+     \]
+
+4. **Evaluate the integral at the limits:**
+   - At \(y = 6\):
+     \[
+     -\frac{6^3}{12} + \frac{6^2}{2} + 3 \cdot 6 = -\frac{216}{12} + \frac{36}{2} + 18 = -18 + 18 + 18 = 18
+     \]
+   - At \(y = -2\):
+     \[
+     -\frac{(-2)^3}{12} + \frac{(-2)^2}{2} + 3 \cdot (-2) = \frac{8}{12} + \frac{4}{2} - 6 = \frac{2}{3} + 2 - 6 = \frac{2}{3} - 4 = -\frac{10}{3}
+     \]
+
+5. **Subtract the lower limit from the upper limit:**
+   \[
+   A = 18 - \left( -\frac{10}{3} \right) = 18 + \frac{10}{3} = \frac{54}{3} + \frac{10}{3} = \frac{64}{3}
+   \]
+
+Thus, the area covered by the straight line \(x - y = 3\) and the curve \(y^2 = 4x\) is \(\boxed{\frac{64}{3}}\).
+Answer: \frac{64}{3} 
+----------------------------------------------------------------------
+ID omr-00181 
+PROBLEM Let \(a, b > 0\) and \(a + b = 1\). Find the minimum value of \(a^2 + b^2 + a^2b^2\). 
+COZUM To find the minimum value of the expression \(a^2 + b^2 + a^2b^2\) given that \(a + b = 1\) and \(a, b > 0\), we start by expressing \(b\) in terms of \(a\). Since \(b = 1 - a\), we substitute \(b\) into the expression:
+
+\[
+a^2 + b^2 + a^2b^2 = a^2 + (1 - a)^2 + a^2(1 - a)^2
+\]
+
+Next, we expand and simplify the expression:
+
+\[
+a^2 + (1 - a)^2 + a^2(1 - a)^2 = a^2 + (1 - 2a + a^2) + a^2(1 - 2a + a^2) = a^2 + 1 - 2a + a^2 + a^2 - 2a^3 + a^4
+\]
+
+Combining like terms, we get:
+
+\[
+a^4 - 2a^3 + 3a^2 - 2a + 1
+\]
+
+To find the minimum value, we take the derivative of this function with respect to \(a\) and set it to zero:
+
+\[
+\frac{d}{da}(a^4 - 2a^3 + 3a^2 - 2a + 1) = 4a^3 - 6a^2 + 6a - 2
+\]
+
+Setting the derivative equal to zero, we have:
+
+\[
+4a^3 - 6a^2 + 6a - 2 = 0
+\]
+
+We test possible rational roots. Testing \(a = \frac{1}{2}\):
+
+\[
+4\left(\frac{1}{2}\right)^3 - 6\left(\frac{1}{2}\right)^2 + 6\left(\frac{1}{2}\right) - 2 = 4\left(\frac{1}{8}\right) - 6\left(\frac{1}{4}\right) + 6\left(\frac{1}{2}\right) - 2 = \frac{1}{2} - \frac{3}{2} + 3 - 2 = 0
+\]
+
+Thus, \(a = \frac{1}{2}\) is a root. We can factor \(4a^3 - 6a^2 + 6a - 2\) as \((a - \frac{1}{2})(4a^2 - 4a + 4)\). The quadratic \(4a^2 - 4a + 4\) has no real roots because its discriminant is negative:
+
+\[
+(-4)^2 - 4 \cdot 4 \cdot 4 = 16 - 64 = -48 < 0
+\]
+
+Therefore, the only real root is \(a = \frac{1}{2}\). Since \(a + b = 1\), we have \(b = \frac{1}{2}\). Substituting \(a = \frac{1}{2}\) and \(b = \frac{1}{2}\) into the original expression, we get:
+
+\[
+a^2 + b^2 + a^2b^2 = \left(\frac{1}{2}\right)^2 + \left(\frac{1}{2}\right)^2 + \left(\frac{1}{2}\right)^2 \left(\frac{1}{2}\right)^2 = \frac{1}{4} + \frac{1}{4} + \frac{1}{16} = \frac{4}{16} + \frac{4}{16} + \frac{1}{16} = \frac{9}{16}
+\]
+
+Thus, the minimum value of the expression is:
+
+\[
+\boxed{\frac{9}{16}}
+\]
+Answer: \frac{9}{16} 
+----------------------------------------------------------------------
+ID omr-02587 
+PROBLEM Find the limit $$\lim_{x \to 0} \frac{\int_{0}^{x} \left|\sin t \cdot e^{\cos t} \right| \text{d}t}{x}$$ 
+COZUM To find the limit
+\[
+\lim_{x \to 0} \frac{\int_{0}^{x} \left|\sin t \cdot e^{\cos t} \right| \, dt}{x},
+\]
+we can apply L'Hospital's Rule since the limit is of the form \(\frac{0}{0}\) as \(x \to 0\).
+
+First, we differentiate the numerator and the denominator with respect to \(x\). The numerator is the integral \(\int_{0}^{x} \left|\sin t \cdot e^{\cos t} \right| \, dt\). By the Fundamental Theorem of Calculus, the derivative of this integral with respect to \(x\) is the integrand evaluated at \(x\):
+\[
+\frac{d}{dx} \left( \int_{0}^{x} \left|\sin t \cdot e^{\cos t} \right| \, dt \right) = \left|\sin x \cdot e^{\cos x} \right|.
+\]
+The derivative of the denominator \(x\) is \(1\). Thus, applying L'Hospital's Rule, we get:
+\[
+\lim_{x \to 0} \frac{\int_{0}^{x} \left|\sin t \cdot e^{\cos t} \right| \, dt}{x} = \lim_{x \to 0} \left|\sin x \cdot e^{\cos x} \right|.
+\]
+
+Next, we evaluate \(\left|\sin x \cdot e^{\cos x} \right|\) as \(x \to 0\). For small \(x\), we have the approximations \(\sin x \approx x\) and \(\cos x \approx 1\). Therefore,
+\[
+\left|\sin x \cdot e^{\cos x} \right| \approx |x \cdot e^1| = |x \cdot e|.
+\]
+As \(x \to 0\), \(|x \cdot e| \to 0\). Hence,
+\[
+\lim_{x \to 0} \left|\sin x \cdot e^{\cos x} \right| = 0.
+\]
+
+Therefore, the limit is
+\[
+\boxed{0}.
+\]
+Answer: 0 
+----------------------------------------------------------------------
+ID omr-11422 
+PROBLEM Solve for \( n \) in the permutation equation \( P(n, 5) = 2520 \). 
+COZUM To solve for \( n \) in the permutation equation \( P(n, 5) = 2520 \), we start by recalling the formula for permutations:
+\[
+P(n, k) = \frac{n!}{(n-k)!}
+\]
+For \( k = 5 \), the formula becomes:
+\[
+P(n, 5) = \frac{n!}{(n-5)!} = n(n-1)(n-2)(n-3)(n-4)
+\]
+We are given that:
+\[
+n(n-1)(n-2)(n-3)(n-4) = 2520
+\]
+
+Next, we need to find an integer \( n \) such that the product of five consecutive integers equals 2520. We can start by estimating the magnitude of \( n \). Since \( 2520 \) is not too large, we can try values of \( n \) starting from a reasonable guess.
+
+Let's check \( n = 7 \):
+\[
+7 \times 6 \times 5 \times 4 \times 3 = 2520
+\]
+
+Calculating step-by-step:
+\[
+7 \times 6 = 42
+\]
+\[
+42 \times 5 = 210
+\]
+\[
+210 \times 4 = 840
+\]
+\[
+840 \times 3 = 2520
+\]
+
+Thus, the product is indeed 2520. Therefore, \( n = 7 \) satisfies the equation.
+
+To ensure that no other \( n \) could satisfy the equation, we can check the next possible values:
+For \( n = 8 \):
+\[
+8 \times 7 \times 6 \times 5 \times 4 = 6720
+\]
+This is greater than 2520, so \( n = 8 \) is not a solution.
+
+For \( n = 6 \):
+\[
+6 \times 5 \times 4 \times 3 \times 2 = 720
+\]
+This is less than 2520, so \( n = 6 \) is not a solution.
+
+Therefore, the only integer \( n \) that satisfies the equation \( P(n, 5) = 2520 \) is:
+\[
+\boxed{7}
+\]
+Answer: 7 
+----------------------------------------------------------------------
+ID omr-03314 
+PROBLEM Compute the integral
+\[ \int_{0}^{\frac{\pi}{2}} \frac{dx}{1+\sqrt{\tan{x}}}. \] 
+COZUM To compute the integral 
+\[ \int_{0}^{\frac{\pi}{2}} \frac{dx}{1+\sqrt{\tan{x}}}, \]
+we start by using the substitution \( u = \frac{\pi}{2} - x \). This substitution changes the limits of integration and the integrand as follows:
+\[ x = 0 \implies u = \frac{\pi}{2}, \]
+\[ x = \frac{\pi}{2} \implies u = 0, \]
+and
+\[ dx = -du. \]
+Thus, the integral becomes
+\[ \int_{\frac{\pi}{2}}^{0} \frac{-du}{1+\sqrt{\tan\left(\frac{\pi}{2} - u\right)}} = \int_{0}^{\frac{\pi}{2}} \frac{du}{1+\sqrt{\cot{u}}}. \]
+Since \(\tan\left(\frac{\pi}{2} - u\right) = \cot{u}\), the integral can be rewritten as
+\[ \int_{0}^{\frac{\pi}{2}} \frac{du}{1+\sqrt{\cot{u}}}. \]
+Notice that \(\sqrt{\cot{u}} = \frac{1}{\sqrt{\tan{u}}}\). Therefore, the integrand becomes
+\[ \frac{1}{1 + \frac{1}{\sqrt{\tan{u}}}} = \frac{\sqrt{\tan{u}}}{\sqrt{\tan{u}} + 1}. \]
+Thus, the integral is
+\[ \int_{0}^{\frac{\pi}{2}} \frac{\sqrt{\tan{u}}}{\sqrt{\tan{u}} + 1} \, du. \]
+Let \( I \) be the original integral:
+\[ I = \int_{0}^{\frac{\pi}{2}} \frac{dx}{1+\sqrt{\tan{x}}}. \]
+From the substitution, we have
+\[ I = \int_{0}^{\frac{\pi}{2}} \frac{\sqrt{\tan{u}}}{\sqrt{\tan{u}} + 1} \, du. \]
+Adding the original integral and the transformed integral, we get
+\[ I + I = \int_{0}^{\frac{\pi}{2}} \frac{1}{1+\sqrt{\tan{x}}} \, dx + \int_{0}^{\frac{\pi}{2}} \frac{\sqrt{\tan{x}}}{\sqrt{\tan{x}} + 1} \, dx. \]
+The right-hand side simplifies to
+\[ \int_{0}^{\frac{\pi}{2}} \left( \frac{1}{1+\sqrt{\tan{x}}} + \frac{\sqrt{\tan{x}}}{\sqrt{\tan{x}} + 1} \right) \, dx = \int_{0}^{\frac{\pi}{2}} \frac{1 + \sqrt{\tan{x}}}{1 + \sqrt{\tan{x}}} \, dx = \int_{0}^{\frac{\pi}{2}} 1 \, dx = \frac{\pi}{2}. \]
+Thus,
+\[ 2I = \frac{\pi}{2}, \]
+and solving for \( I \), we get
+\[ I = \frac{\pi}{4}. \]
+Therefore, the value of the integral is
+\[ \boxed{\frac{\pi}{4}}. \]
+Answer: \frac{\pi}{4} 
+----------------------------------------------------------------------
+ID omr-12746 
+PROBLEM Of the integers between 100 and 999 with distinct digits, how many are odd? 
+COZUM To determine the number of three-digit integers between 100 and 999 with distinct digits that are odd, we need to consider the constraints for each digit.
+
+1. **Units Digit (Odd):**
+   - The units digit must be one of the odd digits: 1, 3, 5, 7, or 9.
+   - Therefore, there are 5 choices for the units digit.
+
+2. **Hundreds Digit:**
+   - The hundreds digit must be a non-zero digit (1 through 9) and cannot be the same as the units digit.
+   - Since there are 9 possible digits (1 through 9) and one is already used as the units digit, there are \(9 - 1 = 8\) choices for the hundreds digit.
+
+3. **Tens Digit:**
+   - The tens digit can be any digit from 0 to 9, excluding the hundreds and units digits.
+   - Since two digits are already used (one for the hundreds and one for the units), there are \(10 - 2 = 8\) choices for the tens digit.
+
+By multiplying the number of choices for each digit, we get the total number of such three-digit numbers:
+
+\[
+5 \text{ (choices for units digit)} \times 8 \text{ (choices for hundreds digit)} \times 8 \text{ (choices for tens digit)} = 320
+\]
+
+Thus, the number of three-digit integers between 100 and 999 with distinct digits that are odd is \(\boxed{320}\).
+Answer: 320 
+----------------------------------------------------------------------
+ID omr-13113 
+PROBLEM What is the probability of getting heads twice in a row when a fair coin is flipped 3 times? 
+COZUM To find the probability of getting heads twice in a row when a fair coin is flipped three times, we can follow these steps:
+
+1. **List all possible outcomes**: When flipping a fair coin three times, there are \(2^3 = 8\) possible outcomes. These outcomes are:
+   - HHH
+   - HHT
+   - HTH
+   - HTT
+   - THH
+   - THT
+   - TTH
+   - TTT
+
+2. **Identify favorable outcomes**: We need to identify the sequences that have at least two consecutive heads.
+   - HHH: Contains two consecutive heads (HH) in positions 1-2 and 2-3.
+   - HHT: Contains two consecutive heads (HH) in positions 1-2.
+   - HTH: Does not contain two consecutive heads.
+   - HTT: Does not contain two consecutive heads.
+   - THH: Contains two consecutive heads (HH) in positions 2-3.
+   - THT: Does not contain two consecutive heads.
+   - TTH: Does not contain two consecutive heads.
+   - TTT: Does not contain two consecutive heads.
+
+   The favorable outcomes are HHH, HHT, and THH. Thus, there are 3 favorable outcomes.
+
+3. **Calculate the probability**: The probability is the number of favorable outcomes divided by the total number of possible outcomes.
+   \[
+   \text{Probability} = \frac{\text{Number of favorable outcomes}}{\text{Total number of outcomes}} = \frac{3}{8}
+   \]
+
+Therefore, the probability of getting heads twice in a row when a fair coin is flipped three times is \(\boxed{\frac{3}{8}}\).
+Answer: \frac{3}{8} 
+----------------------------------------------------------------------
+ID omr-06160 
+PROBLEM The teacher gave each of her 37 students 36 pencils in different colors. It turned out that each pair of students received exactly one pencil of the same color. Determine the smallest possible number of different colors of pencils distributed. 
+COZUM To determine the smallest possible number of different colors of pencils distributed, we need to analyze the given conditions and use combinatorial reasoning.
+
+1. **Understanding the Problem:**
+   - There are 37 students.
+   - Each student receives 36 pencils, each of a different color.
+   - Each pair of students shares exactly one pencil of the same color.
+
+2. **Combinatorial Analysis:**
+   - Let \( N \) be the total number of different colors.
+   - Each color is shared by exactly two students (since each pair of students shares exactly one color).
+
+3. **Counting the Pairs:**
+   - The number of ways to choose 2 students out of 37 is given by the binomial coefficient \( \binom{37}{2} \).
+   \[
+   \binom{37}{2} = \frac{37 \times 36}{2} = 666
+   \]
+   - Therefore, there are 666 pairs of students.
+
+4. **Color Distribution:**
+   - Each color is shared by exactly one pair of students.
+   - Since each pair of students shares exactly one color, the number of colors \( N \) must equal the number of pairs of students.
+
+5. **Conclusion:**
+   - The smallest possible number of different colors of pencils distributed is the number of pairs of students, which is 666.
+
+Thus, the smallest possible number of different colors of pencils distributed is \(\boxed{666}\).
+Answer: 666 
+----------------------------------------------------------------------
+ID omr-04299 
+PROBLEM Teams $A$ and $B$ are playing in a basketball league where each game results in a win for one team and a loss for the other team. Team $A$ has won $\tfrac{2}{3}$ of its games and team $B$ has won $\tfrac{5}{8}$ of its games. Also, team $B$ has won $7$ more games and lost $7$ more games than team $A.$ How many games has team $A$ played? 
+COZUM To solve the problem, we need to determine the number of games team \( A \) has played. Let's denote the number of games team \( A \) has played by \( G \). Since team \( A \) has won \(\frac{2}{3}\) of its games, the number of wins for team \( A \) is \(\frac{2}{3}G\), and the number of losses is \(\frac{1}{3}G\).
+
+Team \( B \) has won 7 more games and lost 7 more games than team \( A \). Therefore, team \( B \)'s wins and losses can be expressed as:
+- Wins: \(\frac{2}{3}G + 7\)
+- Losses: \(\frac{1}{3}G + 7\)
+
+The total number of games played by team \( B \) is the sum of its wins and losses:
+\[
+\left(\frac{2}{3}G + 7\right) + \left(\frac{1}{3}G + 7\right) = G + 14
+\]
+
+We are also given that team \( B \) has won \(\frac{5}{8}\) of its games. Therefore, the number of wins for team \( B \) can be expressed as:
+\[
+\frac{5}{8}(G + 14)
+\]
+
+Equating the two expressions for team \( B \)'s wins:
+\[
+\frac{2}{3}G + 7 = \frac{5}{8}(G + 14)
+\]
+
+To eliminate the fractions, we multiply both sides by 24 (the least common multiple of 3 and 8):
+\[
+24 \left(\frac{2}{3}G + 7\right) = 24 \left(\frac{5}{8}(G + 14)\right)
+\]
+
+Simplifying both sides:
+\[
+16G + 168 = 15G + 210
+\]
+
+Subtract \(15G\) from both sides:
+\[
+G + 168 = 210
+\]
+
+Subtract 168 from both sides:
+\[
+G = 42
+\]
+
+Thus, team \( A \) has played \(\boxed{42}\) games.
+
+To verify, we check the number of wins and losses for both teams:
+- Team \( A \): 42 games, 28 wins (\(\frac{2}{3} \times 42 = 28\)), 14 losses (\(\frac{1}{3} \times 42 = 14\)).
+- Team \( B \): 35 wins (28 + 7), 21 losses (14 + 7), totaling 56 games.
+- Team \( B \)'s win rate: \(\frac{35}{56} = \frac{5}{8}\), which confirms the solution.
+
+Therefore, the answer is \(\boxed{42}\).
+Answer: 42 
+----------------------------------------------------------------------
+ID omr-08630 
+PROBLEM How many homomorphisms are there from $Z_{20}$ to $Z_{8}$? 
+COZUM To determine the number of homomorphisms from \( \mathbb{Z}_{20} \) to \( \mathbb{Z}_{8} \), we need to consider the properties of group homomorphisms between cyclic groups.
+
+1. **Identify the generators and orders:**
+   - \( \mathbb{Z}_{20} \) is a cyclic group of order 20, generated by 1.
+   - \( \mathbb{Z}_{8} \) is a cyclic group of order 8, generated by 1.
+
+2. **Determine the order condition:**
+   - A homomorphism \( \phi: \mathbb{Z}_{20} \to \mathbb{Z}_{8} \) is determined by where it sends the generator 1 of \( \mathbb{Z}_{20} \).
+   - The order of \( \phi(1) \) in \( \mathbb{Z}_{8} \) must divide both the order of 1 in \( \mathbb{Z}_{20} \) (which is 20) and the order of \( \mathbb{Z}_{8} \) (which is 8).
+
+3. **Calculate the greatest common divisor (gcd):**
+   - The order of \( \phi(1) \) must divide \( \gcd(20, 8) \).
+   - Compute \( \gcd(20, 8) \):
+     \[
+     \gcd(20, 8) = 4
+     \]
+
+4. **Identify elements in \( \mathbb{Z}_{8} \) with orders dividing 4:**
+   - We need to find the elements in \( \mathbb{Z}_{8} \) whose orders divide 4.
+   - The elements of \( \mathbb{Z}_{8} \) are \( \{0, 1, 2, 3, 4, 5, 6, 7\} \).
+   - Check the orders:
+     - \( \text{Order of } 0 = 1 \)
+     - \( \text{Order of } 1 = 8 \)
+     - \( \text{Order of } 2 = 4 \)
+     - \( \text{Order of } 3 = 8 \)
+     - \( \text{Order of } 4 = 2 \)
+     - \( \text{Order of } 5 = 8 \)
+     - \( \text{Order of } 6 = 4 \)
+     - \( \text{Order of } 7 = 8 \)
+   - The elements with orders dividing 4 are \( 0, 2, 4, 6 \).
+
+5. **Count the number of valid homomorphisms:**
+   - There are 4 elements in \( \mathbb{Z}_{8} \) that satisfy the order condition.
+   - Each of these elements corresponds to a unique homomorphism.
+
+Therefore, the number of homomorphisms from \( \mathbb{Z}_{20} \) to \( \mathbb{Z}_{8} \) is:
+\[
+\boxed{4}
+\]
+Answer: 4 
+----------------------------------------------------------------------
+ID omr-02148 
+PROBLEM How do I find the coefficient of \(x^3\) in \((x^0 + x^1 + x^2) \cdot (x^0 + x^1) \cdot (x^0 + x^1 + x^2 + x^3)\)? 
+COZUM To find the coefficient of \(x^3\) in the product \((x^0 + x^1 + x^2) \cdot (x^0 + x^1) \cdot (x^0 + x^1 + x^2 + x^3)\), we need to identify all combinations of terms from each polynomial that multiply to give \(x^3\).
+
+The polynomials are:
+1. \(1 + x + x^2\)
+2. \(1 + x\)
+3. \(1 + x + x^2 + x^3\)
+
+We need to find all combinations of exponents \((a, b, c)\) from the respective polynomials such that \(a + b + c = 3\), where \(a\) can be 0, 1, or 2; \(b\) can be 0 or 1; and \(c\) can be 0, 1, 2, or 3.
+
+The valid combinations are:
+1. \((0, 0, 3)\)
+2. \((0, 1, 2)\)
+3. \((1, 0, 2)\)
+4. \((1, 1, 1)\)
+5. \((2, 0, 1)\)
+6. \((2, 1, 0)\)
+
+Each combination contributes 1 to the coefficient of \(x^3\) because the coefficient of each term in the polynomials is 1.
+
+Thus, the coefficient of \(x^3\) is the sum of the contributions from each valid combination, which is:
+\[1 + 1 + 1 + 1 + 1 + 1 = 6\]
+
+Alternatively, we can verify this by expanding the polynomials step-by-step:
+1. First, multiply \((1 + x + x^2)\) and \((1 + x)\):
+   \[
+   (1 + x + x^2)(1 + x) = 1 + x + x + x^2 + x^2 + x^3 = 1 + 2x + 2x^2 + x^3
+   \]
+2. Next, multiply the result by \((1 + x + x^2 + x^3)\):
+   \[
+   (1 + 2x + 2x^2 + x^3)(1 + x + x^2 + x^3)
+   \]
+   To find the coefficient of \(x^3\) in the final product, we sum the products of coefficients of terms whose exponents add up to 3:
+   \[
+   1 \cdot 1 + 2 \cdot 1 + 2 \cdot 1 + 1 \cdot 1 = 1 + 2 + 2 + 1 = 6
+   \]
+
+Therefore, the coefficient of \(x^3\) is \(\boxed{6}\).
+Answer: 6 
+----------------------------------------------------------------------
+ID omr-03167 
+PROBLEM Let \(f(x) = x^4 + ax^3 + bx^2 + cx + 25\). Suppose \(a, b, c\) are integers and \(f(x)\) has 4 distinct integer roots. Find \(f(3)\). 
+COZUM To solve for \( f(3) \) given the polynomial \( f(x) = x^4 + ax^3 + bx^2 + cx + 25 \) with integer coefficients and four distinct integer roots, we proceed as follows:
+
+1. **Identify the Roots:**
+   The constant term of the polynomial is 25, which must be the product of the four distinct integer roots. The distinct integer factors of 25 are \( \pm 1, \pm 5 \). The only combination of four distinct integers whose product is 25 is \( 1, -1, 5, -5 \).
+
+2. **Factor the Polynomial:**
+   Given the roots \( 1, -1, 5, -5 \), we can write the polynomial as:
+   \[
+   f(x) = (x - 1)(x + 1)(x - 5)(x + 5)
+   \]
+
+3. **Expand the Polynomial:**
+   We first expand the pairs of factors:
+   \[
+   (x - 1)(x + 1) = x^2 - 1
+   \]
+   \[
+   (x - 5)(x + 5) = x^2 - 25
+   \]
+   Now, multiply these results:
+   \[
+   (x^2 - 1)(x^2 - 25) = x^4 - 25x^2 - x^2 + 25 = x^4 - 26x^2 + 25
+   \]
+   Thus, the polynomial is:
+   \[
+   f(x) = x^4 - 26x^2 + 25
+   \]
+   Here, the coefficients are \( a = 0 \), \( b = -26 \), and \( c = 0 \).
+
+4. **Evaluate \( f(3) \):**
+   Substitute \( x = 3 \) into the polynomial:
+   \[
+   f(3) = 3^4 - 26 \cdot 3^2 + 25
+   \]
+   Calculate each term:
+   \[
+   3^4 = 81
+   \]
+   \[
+   26 \cdot 3^2 = 26 \cdot 9 = 234
+   \]
+   Therefore:
+   \[
+   f(3) = 81 - 234 + 25 = 81 - 234 + 25 = -128
+   \]
+
+The final answer is:
+\[
+\boxed{-128}
+\]
+Answer: -128 
+----------------------------------------------------------------------
+ID omr-15740 
+PROBLEM For which value of $n$ is it true that $$\frac{1 + 2 + 3 + 4 + ... + 4n}{3n} = 30?$$ 
+COZUM To solve the equation \(\frac{1 + 2 + 3 + 4 + \cdots + 4n}{3n} = 30\), we start by using the formula for the sum of the first \(k\) integers, which is \(\frac{k(k+1)}{2}\). Here, \(k = 4n\), so the sum of the first \(4n\) integers is:
+
+\[
+\frac{4n(4n+1)}{2}
+\]
+
+Substituting this into the original equation, we get:
+
+\[
+\frac{\frac{4n(4n+1)}{2}}{3n} = 30
+\]
+
+Simplifying the left side, we have:
+
+\[
+\frac{4n(4n+1)}{2 \cdot 3n} = 30
+\]
+
+This simplifies further to:
+
+\[
+\frac{4n(4n+1)}{6n} = 30
+\]
+
+The \(n\) terms cancel out, leaving:
+
+\[
+\frac{4(4n+1)}{6} = 30
+\]
+
+Simplifying the fraction, we get:
+
+\[
+\frac{2(4n+1)}{3} = 30
+\]
+
+Multiplying both sides by 3 to clear the denominator, we obtain:
+
+\[
+2(4n+1) = 90
+\]
+
+Dividing both sides by 2, we get:
+
+\[
+4n+1 = 45
+\]
+
+Subtracting 1 from both sides, we have:
+
+\[
+4n = 44
+\]
+
+Finally, dividing both sides by 4, we find:
+
+\[
+n = 11
+\]
+
+To verify, we substitute \(n = 11\) back into the original equation. The sum of the first \(4 \cdot 11 = 44\) integers is:
+
+\[
+\frac{44 \cdot 45}{2} = 990
+\]
+
+Then, dividing by \(3 \cdot 11 = 33\), we get:
+
+\[
+\frac{990}{33} = 30
+\]
+
+Thus, the value of \(n\) that satisfies the equation is:
+
+\[
+\boxed{11}
+\]
+Answer: 11 
+----------------------------------------------------------------------
+ID omr-08002 
+PROBLEM In how many ways can the number $300300$ be expressed as a product of two factors that are relatively prime? 
+COZUM To determine the number of ways to express \(300300\) as a product of two relatively prime factors, we start by factorizing the number into its prime components:
+
+\[
+300300 = 2^2 \times 3^1 \times 5^2 \times 7^1 \times 11^1 \times 13^1
+\]
+
+Since the factors must be relatively prime, each prime factor must be entirely assigned to one of the two factors. This reduces the problem to partitioning the set of distinct prime factors \(\{2, 3, 5, 7, 11, 13\}\) into two subsets. Each prime factor can be assigned to either of the two subsets, leading to \(2^6\) possible assignments. However, since the order of the factors does not matter (i.e., pairs \((a, b)\) and \((b, a)\) are considered the same), we divide by 2 to avoid double-counting.
+
+Thus, the number of ways to partition the 6 distinct prime factors into two subsets is:
+
+\[
+\frac{2^6}{2} = 2^5 = 32
+\]
+
+Therefore, the number of ways to express \(300300\) as a product of two relatively prime factors is \(\boxed{32}\).
+Answer: 32 
+----------------------------------------------------------------------
+ID omr-14993 
+PROBLEM Daniel finds a rectangular index card and measures its diagonal to be 8 centimeters. Daniel then cuts out equal squares of side 1 cm at two opposite corners of the index card and measures the distance between the two closest vertices of these squares to be \(4\sqrt{2}\) centimeters. What is the area of the original index card? 
+COZUM To find the area of the original rectangular index card, we start by denoting the length and width of the rectangle as \( l \) and \( w \) respectively. The diagonal of the rectangle is given as 8 cm, so we can use the Pythagorean theorem to write the equation:
+
+\[
+l^2 + w^2 = 64
+\]
+
+After cutting out 1 cm squares from two opposite corners, the distance between the closest vertices of these squares is \( 4\sqrt{2} \) cm. This new distance forms a diagonal of a smaller rectangle whose dimensions are \( l-2 \) and \( w-2 \). Therefore, we can write the equation for this new diagonal as:
+
+\[
+\sqrt{(l-2)^2 + (w-2)^2} = 4\sqrt{2}
+\]
+
+Squaring both sides of this equation, we get:
+
+\[
+(l-2)^2 + (w-2)^2 = 32
+\]
+
+Expanding the left side, we have:
+
+\[
+(l-2)^2 + (w-2)^2 = l^2 - 4l + 4 + w^2 - 4w + 4 = l^2 + w^2 - 4l - 4w + 8
+\]
+
+Substituting \( l^2 + w^2 = 64 \) into the equation, we get:
+
+\[
+64 - 4l - 4w + 8 = 32
+\]
+
+Simplifying, we find:
+
+\[
+72 - 4(l + w) = 32
+\]
+
+Rearranging terms, we get:
+
+\[
+4(l + w) = 40
+\]
+
+Dividing by 4, we find:
+
+\[
+l + w = 10
+\]
+
+Now we have two equations:
+
+1. \( l^2 + w^2 = 64 \)
+2. \( l + w = 10 \)
+
+We can use the identity \((l + w)^2 = l^2 + 2lw + w^2\) to find \( lw \). Substituting the known values, we get:
+
+\[
+10^2 = l^2 + w^2 + 2lw
+\]
+
+\[
+100 = 64 + 2lw
+\]
+
+Solving for \( 2lw \), we get:
+
+\[
+2lw = 36
+\]
+
+\[
+lw = 18
+\]
+
+The area of the original index card is therefore:
+
+\[
+\boxed{18}
+\]
+Answer: 18 
+----------------------------------------------------------------------
+ID omr-06244 
+PROBLEM Given positive integers \(a, b, c, d\) such that \(a > b > c > d\), \(a + b + c + d = 2004\), and \(a^2 - b^2 + c^2 - d^2 = 2004\), find the minimum possible value of \(a\). 
+COZUM Given positive integers \(a, b, c, d\) such that \(a > b > c > d\), \(a + b + c + d = 2004\), and \(a^2 - b^2 + c^2 - d^2 = 2004\), we need to find the minimum possible value of \(a\).
+
+First, we rewrite the given equations:
+1. \(a + b + c + d = 2004\)
+2. \(a^2 - b^2 + c^2 - d^2 = 2004\)
+
+Using the difference of squares, we can rewrite the second equation as:
+\[
+(a - b)(a + b) + (c - d)(c + d) = 2004
+\]
+
+Let \(P = a + b\) and \(Q = c + d\). Then the equations become:
+\[
+P + Q = 2004
+\]
+\[
+(a - b)P + (c - d)Q = 2004
+\]
+
+Let \(x = a - b\) and \(y = c - d\). Then:
+\[
+xP + yQ = 2004
+\]
+
+Substituting \(Q = 2004 - P\) into the equation:
+\[
+xP + y(2004 - P) = 2004
+\]
+\[
+xP + 2004y - yP = 2004
+\]
+\[
+(x - y)P = 2004(1 - y)
+\]
+
+Since \(a > b\) and \(c > d\), \(x \geq 1\) and \(y \geq 1\). Also, \(P > 1003\) because \(P + Q = 2004\).
+
+### Case Analysis
+
+1. **Case \(x = y = 1\)**:
+   \[
+   (1 - 1)P = 2004(1 - 1) \implies 0 = 0
+   \]
+   This is trivially true, so we need to find \(P\) and \(Q\).
+
+   Since \(P\) and \(Q\) must be integers and \(P + Q = 2004\), let's try the smallest possible \(P\):
+   - \(P = 1005\) (odd), \(Q = 999\) (odd)
+
+   Then:
+   \[
+   a = \frac{P + x}{2} = \frac{1005 + 1}{2} = 503
+   \]
+   \[
+   b = \frac{P - x}{2} = \frac{1005 - 1}{2} = 502
+   \]
+   \[
+   c = \frac{Q + y}{2} = \frac{999 + 1}{2} = 500
+   \]
+   \[
+   d = \frac{Q - y}{2} = \frac{999 - 1}{2} = 499
+   \]
+
+   Verify the sum:
+   \[
+   503 + 502 + 500 + 499 = 2004
+   \]
+
+   Verify the second equation:
+   \[
+   503^2 - 502^2 + 500^2 - 499^2 = (503 - 502)(503 + 502) + (500 - 499)(500 + 499)
+   \]
+   \[
+   = 1 \cdot 1005 + 1 \cdot 999 = 1005 + 999 = 2004
+   \]
+
+Thus, the values \(a = 503\), \(b = 502\), \(c = 500\), and \(d = 499\) satisfy both equations.
+
+### Verification of Minimum \(a\)
+
+Testing smaller values for \(a\) (e.g., 502) leads to inconsistencies in the sum and the second equation, confirming no valid solution exists for \(a < 503\).
+
+Therefore, the minimum possible value of \(a\) is \(\boxed{503}\).
+Answer: 503 
+----------------------------------------------------------------------
+ID omr-00999 
+PROBLEM Determine the smallest value of the expression
+$$\frac{2x^2 + 98}{(x + 7)^2}$$
+for \( x \in \mathbb{R} - \{-7\} \). 
+COZUM To determine the smallest value of the expression
+\[
+\frac{2x^2 + 98}{(x + 7)^2}
+\]
+for \( x \in \mathbb{R} - \{-7\} \), we proceed as follows:
+
+1. **Substitution**: Let \( t = x + 7 \). Then \( x = t - 7 \). Substituting \( x = t - 7 \) into the expression, we get:
+   \[
+   \frac{2(t - 7)^2 + 98}{t^2}.
+   \]
+   Expanding the numerator:
+   \[
+   2(t - 7)^2 + 98 = 2(t^2 - 14t + 49) + 98 = 2t^2 - 28t + 98 + 98 = 2t^2 - 28t + 196.
+   \]
+   Therefore, the expression becomes:
+   \[
+   \frac{2t^2 - 28t + 196}{t^2} = 2 - \frac{28}{t} + \frac{196}{t^2}.
+   \]
+
+2. **Rewriting in terms of \( y \)**: Let \( y = \frac{1}{t} \). Then the expression transforms into:
+   \[
+   2 - 28y + 196y^2.
+   \]
+   We need to find the minimum value of the quadratic function \( 196y^2 - 28y + 2 \).
+
+3. **Finding the vertex of the quadratic**: The minimum value of a quadratic function \( ay^2 + by + c \) occurs at \( y = -\frac{b}{2a} \). Here, \( a = 196 \), \( b = -28 \), and \( c = 2 \). Thus,
+   \[
+   y = -\frac{-28}{2 \times 196} = \frac{28}{392} = \frac{1}{14}.
+   \]
+
+4. **Substituting \( y = \frac{1}{14} \)**: Substituting \( y = \frac{1}{14} \) into the quadratic function:
+   \[
+   196 \left( \frac{1}{14} \right)^2 - 28 \left( \frac{1}{14} \right) + 2 = 196 \cdot \frac{1}{196} - 28 \cdot \frac{1}{14} + 2 = 1 - 2 + 2 = 1.
+   \]
+
+5. **Back-substitution to find \( x \)**: Since \( y = \frac{1}{t} \) and \( y = \frac{1}{14} \), we have \( t = 14 \). Therefore, \( x = t - 7 = 14 - 7 = 7 \).
+
+6. **Verification using calculus**: Let \( f(x) = \frac{2x^2 + 98}{(x + 7)^2} \). Using the quotient rule, the derivative is:
+   \[
+   f'(x) = \frac{(4x)(x + 7)^2 - (2x^2 + 98) \cdot 2(x + 7)}{(x + 7)^4} = \frac{4x(x + 7) - 2(2x^2 + 98)}{(x + 7)^3} = \frac{4x^2 + 28x - 4x^2 - 196}{(x + 7)^3} = \frac{28(x - 7)}{(x + 7)^3}.
+   \]
+   Setting \( f'(x) = 0 \), we get:
+   \[
+   28(x - 7) = 0 \implies x = 7.
+   \]
+   Testing intervals around \( x = 7 \), we find that \( f(x) \) decreases before \( x = 7 \) and increases after \( x = 7 \), confirming that \( x = 7 \) is a minimum.
+
+7. **Final evaluation**: Substituting \( x = 7 \) into the original expression:
+   \[
+   \frac{2(7)^2 + 98}{(7 + 7)^2} = \frac{2 \cdot 49 + 98}{14^2} = \frac{98 + 98}{196} = \frac{196}{196} = 1.
+   \]
+
+Thus, the smallest value of the expression is \(\boxed{1}\).
+Answer: 1 
+----------------------------------------------------------------------
+ID omr-00539 
+PROBLEM A dartboard is created by drawing 2022 concentric circles with radii from 1 to 2022. The point values of the 2022 sections created by the circles are proportional to the area of the section, with the center section having a point value of 1. What is the point value of the outermost section? 
+COZUM To determine the point value of the outermost section of the dartboard, we start by noting that the dartboard is divided into 2022 concentric circles with radii from 1 to 2022, creating 2022 annular sections. The point value of each section is proportional to its area, with the center section (radius 1) having a point value of 1.
+
+First, we calculate the area of the center section:
+\[
+\text{Area of the center section} = \pi \times 1^2 = \pi
+\]
+Given that the point value of the center section is 1, the proportionality constant \( k \) is:
+\[
+1 = k \pi \implies k = \frac{1}{\pi}
+\]
+
+Next, we calculate the area of the outermost section, which is the annulus between radii 2021 and 2022. The area of this annulus is:
+\[
+\text{Area of the outermost section} = \pi \times (2022^2 - 2021^2)
+\]
+Using the difference of squares formula, \( a^2 - b^2 = (a - b)(a + b) \), we get:
+\[
+2022^2 - 2021^2 = (2022 - 2021)(2022 + 2021) = 1 \times 4043 = 4043
+\]
+Thus, the area of the outermost section is:
+\[
+\pi \times 4043
+\]
+
+Using the proportionality constant \( k = \frac{1}{\pi} \), the point value of the outermost section is:
+\[
+\text{Point value of the outermost section} = \frac{1}{\pi} \times \pi \times 4043 = 4043
+\]
+
+Therefore, the point value of the outermost section is \(\boxed{4043}\).
+Answer: 4043 
+----------------------------------------------------------------------
+ID omr-05737 
+PROBLEM Evaluate $\frac{1}{21}+\frac{202}{2121}+\frac{50505}{212121}+\frac{13131313}{21212121}$. 
+COZUM To evaluate the expression \(\frac{1}{21} + \frac{202}{2121} + \frac{50505}{212121} + \frac{13131313}{21212121}\), we will simplify each fraction individually and then sum the results.
+
+1. **First Term:**
+   \[
+   \frac{1}{21}
+   \]
+   This term is already in its simplest form.
+
+2. **Second Term:**
+   \[
+   \frac{202}{2121}
+   \]
+   We factorize the numerator and the denominator:
+   \[
+   202 = 2 \times 101
+   \]
+   \[
+   2121 = 21 \times 101
+   \]
+   Thus,
+   \[
+   \frac{202}{2121} = \frac{2 \times 101}{21 \times 101} = \frac{2}{21}
+   \]
+
+3. **Third Term:**
+   \[
+   \frac{50505}{212121}
+   \]
+   We factorize the numerator and the denominator:
+   \[
+   50505 = 5 \times 10101
+   \]
+   \[
+   212121 = 21 \times 10101
+   \]
+   Thus,
+   \[
+   \frac{50505}{212121} = \frac{5 \times 10101}{21 \times 10101} = \frac{5}{21}
+   \]
+
+4. **Fourth Term:**
+   \[
+   \frac{13131313}{21212121}
+   \]
+   We factorize the numerator and the denominator:
+   \[
+   13131313 = 13 \times 1010101
+   \]
+   \[
+   21212121 = 21 \times 1010101
+   \]
+   Thus,
+   \[
+   \frac{13131313}{21212121} = \frac{13 \times 1010101}{21 \times 1010101} = \frac{13}{21}
+   \]
+
+Now, we sum the simplified fractions:
+\[
+\frac{1}{21} + \frac{2}{21} + \frac{5}{21} + \frac{13}{21} = \frac{1 + 2 + 5 + 13}{21} = \frac{21}{21} = 1
+\]
+
+Thus, the value of the given expression is:
+\[
+\boxed{1}
+\]
+Answer: 1 
+----------------------------------------------------------------------
+ID omr-01472 
+PROBLEM The roots of the polynomial \( P(x) = x^3 - ax^2 + bx - c \) are the real numbers \( a \), \( b \), and \( c \). Given that \( a, b, c \ne 0 \), what is \( P(10) \)? 
+COZUM To solve the problem, we need to find \( P(10) \) for the polynomial \( P(x) = x^3 - ax^2 + bx - c \) given that the roots of the polynomial are \( a \), \( b \), and \( c \).
+
+First, by Vieta's formulas, we know:
+1. The sum of the roots \( a + b + c = a \).
+2. The sum of the products of the roots taken two at a time \( ab + ac + bc = b \).
+3. The product of the roots \( abc = c \).
+
+From the first equation \( a + b + c = a \), we subtract \( a \) from both sides:
+\[ b + c = 0 \implies c = -b. \]
+
+From the third equation \( abc = c \), we substitute \( c = -b \):
+\[ ab(-b) = -b \implies -ab^2 = -b \implies ab^2 = b. \]
+Since \( b \neq 0 \), we can divide both sides by \( b \):
+\[ ab = 1. \]
+
+Now we substitute \( c = -b \) into the second equation \( ab + ac + bc = b \):
+\[ ab + a(-b) + b(-b) = b \implies ab - ab - b^2 = b \implies -b^2 = b. \]
+Since \( b \neq 0 \), we can divide both sides by \( b \):
+\[ -b = 1 \implies b = -1. \]
+Then, using \( ab = 1 \):
+\[ a(-1) = 1 \implies a = -1. \]
+And using \( c = -b \):
+\[ c = -(-1) = 1. \]
+
+Thus, the roots are \( a = -1 \), \( b = -1 \), and \( c = 1 \). The polynomial can be written as:
+\[ P(x) = (x + 1)(x + 1)(x - 1) = (x + 1)^2 (x - 1) = (x^2 + 2x + 1)(x - 1) = x^3 + x^2 - x - 1. \]
+
+Now, we need to find \( P(10) \):
+\[ P(10) = 10^3 + 10^2 - 10 - 1 = 1000 + 100 - 10 - 1 = 1089. \]
+
+Therefore, the answer is:
+\[
+\boxed{1089}
+\]
+Answer: 1089 
+----------------------------------------------------------------------
+ID omr-18334 
+PROBLEM Given that the dollar price has a normal distribution with an average of $16.9205$ and a standard deviation of $0.2695$, calculate the probability that the dollar price is less than $16$. 
+COZUM To find the probability that the dollar price is less than $16, given that it follows a normal distribution with a mean of $16.9205 and a standard deviation of $0.2695, we can follow these steps:
+
+1. **Calculate the Z-score:**
+   The Z-score formula is given by:
+   \[
+   Z = \frac{X - \mu}{\sigma}
+   \]
+   where \( X = 16 \), \( \mu = 16.9205 \), and \( \sigma = 0.2695 \).
+
+   Plugging in the values:
+   \[
+   Z = \frac{16 - 16.9205}{0.2695} = \frac{-0.9205}{0.2695} \approx -3.4156
+   \]
+
+2. **Find the probability corresponding to the Z-score:**
+   Using a standard normal distribution table or a calculator, we find the cumulative probability for \( Z = -3.4156 \).
+
+   From the table or calculator, the cumulative probability for \( Z = -3.42 \) is approximately \( 0.0003 \).
+
+3. **State the final answer:**
+   The probability that the dollar price is less than $16 is:
+   \[
+   \boxed{0.0003}
+   \]
+
+This solution provides the exact steps and calculations to determine the probability using the Z-score and the standard normal distribution table.
+Answer: 0.0003 
+----------------------------------------------------------------------

@@ -1,0 +1,10 @@
+# Mac'te gereken paketler. Ortam çalışınca "pip freeze > requirements.txt" ile sürümleri sabitle.
+ollama
+chromadb
+rank_bm25
+sympy
+datasets
+torch
+transformers
+peft
+huggingface_hub

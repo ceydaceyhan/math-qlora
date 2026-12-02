@@ -1,0 +1,50 @@
+{"id": "fresh-linear-1", "source": "fresh_template", "template": "linear", "problem": "Solve for $x$: $3x + (1) = 2$.", "answer": "1/3"}
+{"id": "fresh-linear-2", "source": "fresh_template", "template": "linear", "problem": "Solve for $x$: $3x + (-6) = 27$.", "answer": "11"}
+{"id": "fresh-vieta_sum-1", "source": "fresh_template", "template": "vieta_sum", "problem": "Find the sum of the roots of $x^{2} - 12 x + 32 = 0$.", "answer": "12"}
+{"id": "fresh-vieta_sum-2", "source": "fresh_template", "template": "vieta_sum", "problem": "Find the sum of the roots of $x^{2} - 17 x + 72 = 0$.", "answer": "17"}
+{"id": "fresh-vieta_squares-1", "source": "fresh_template", "template": "vieta_squares", "problem": "If $a$ and $b$ are the roots of $x^{2} - 13 x + 42 = 0$, find $a^2 + b^2$.", "answer": "85"}
+{"id": "fresh-vieta_squares-2", "source": "fresh_template", "template": "vieta_squares", "problem": "If $a$ and $b$ are the roots of $x^{2} + 9 x + 8 = 0$, find $a^2 + b^2$.", "answer": "65"}
+{"id": "fresh-gcd-1", "source": "fresh_template", "template": "gcd", "problem": "Find the greatest common divisor of 55 and 121.", "answer": "11"}
+{"id": "fresh-gcd-2", "source": "fresh_template", "template": "gcd", "problem": "Find the greatest common divisor of 192 and 24.", "answer": "24"}
+{"id": "fresh-lcm-1", "source": "fresh_template", "template": "lcm", "problem": "Find the least common multiple of 74 and 52.", "answer": "1924"}
+{"id": "fresh-lcm-2", "source": "fresh_template", "template": "lcm", "problem": "Find the least common multiple of 38 and 62.", "answer": "1178"}
+{"id": "fresh-powmod-1", "source": "fresh_template", "template": "powmod", "problem": "Find the remainder when $6^{64}$ is divided by 13.", "answer": "9"}
+{"id": "fresh-powmod-2", "source": "fresh_template", "template": "powmod", "problem": "Find the remainder when $8^{85}$ is divided by 7.", "answer": "1"}
+{"id": "fresh-divisors-1", "source": "fresh_template", "template": "divisors", "problem": "How many positive divisors does 43875 have?", "answer": "32"}
+{"id": "fresh-divisors-2", "source": "fresh_template", "template": "divisors", "problem": "How many positive divisors does 2457 have?", "answer": "16"}
+{"id": "fresh-binom-1", "source": "fresh_template", "template": "binom", "problem": "In how many ways can a committee of 2 people be chosen from 12 people?", "answer": "66"}
+{"id": "fresh-binom-2", "source": "fresh_template", "template": "binom", "problem": "In how many ways can a committee of 4 people be chosen from 13 people?", "answer": "715"}
+{"id": "fresh-arith-1", "source": "fresh_template", "template": "arith", "problem": "An arithmetic sequence has first term 4 and common difference 8. Find the sum of its first 14 terms.", "answer": "784"}
+{"id": "fresh-arith-2", "source": "fresh_template", "template": "arith", "problem": "An arithmetic sequence has first term 2 and common difference 9. Find the sum of its first 39 terms.", "answer": "6747"}
+{"id": "fresh-geom-1", "source": "fresh_template", "template": "geom", "problem": "A geometric sequence has first term 1 and common ratio $\\frac{1}{3}$. Find the sum of its first 6 terms as a fraction.", "answer": "364/243"}
+{"id": "fresh-geom-2", "source": "fresh_template", "template": "geom", "problem": "A geometric sequence has first term 5 and common ratio $\\frac{1}{3}$. Find the sum of its first 5 terms as a fraction.", "answer": "605/81"}
+{"id": "fresh-derivative-1", "source": "fresh_template", "template": "derivative", "problem": "Let $f(x) = 5 x^{3} + 2 x^{2} - x + 4$. Find $f'(0)$.", "answer": "-1"}
+{"id": "fresh-derivative-2", "source": "fresh_template", "template": "derivative", "problem": "Let $f(x) = 5 x^{3} - 5 x^{2} + 4 x + 4$. Find $f'(-2)$.", "answer": "84"}
+{"id": "fresh-integral-1", "source": "fresh_template", "template": "integral", "problem": "Evaluate $\\int_{-2}^{1} \\left(4 x^{2} - 5 x - 3\\right) dx$.", "answer": "21/2"}
+{"id": "fresh-integral-2", "source": "fresh_template", "template": "integral", "problem": "Evaluate $\\int_{-1}^{1} \\left(3 x^{2} + 2 x + 5\\right) dx$.", "answer": "12"}
+{"id": "fresh-det-1", "source": "fresh_template", "template": "det", "problem": "Find the determinant of the matrix $\\left[\\begin{matrix}-1 & -3 & 3\\\\3 & 4 & 0\\\\4 & 2 & 0\\end{matrix}\\right]$.", "answer": "-30"}
+{"id": "fresh-det-2", "source": "fresh_template", "template": "det", "problem": "Find the determinant of the matrix $\\left[\\begin{matrix}4 & 4 & 3\\\\2 & 2 & -1\\\\0 & 0 & -4\\end{matrix}\\right]$.", "answer": "0"}
+{"id": "fresh-dice-1", "source": "fresh_template", "template": "dice", "problem": "Two fair dice are rolled. What is the probability that the sum is 4?", "answer": "1/12"}
+{"id": "fresh-dice-2", "source": "fresh_template", "template": "dice", "problem": "Two fair dice are rolled. What is the probability that the sum is 5?", "answer": "1/9"}
+{"id": "fresh-distance-1", "source": "fresh_template", "template": "distance", "problem": "Find the distance between the points $(5, 7)$ and $(6, 2)$.", "answer": "sqrt(26)"}
+{"id": "fresh-distance-2", "source": "fresh_template", "template": "distance", "problem": "Find the distance between the points $(-3, -1)$ and $(6, 5)$.", "answer": "3*sqrt(13)"}
+{"id": "fresh-triangle-1", "source": "fresh_template", "template": "triangle", "problem": "Find the area of the triangle with vertices $(8, 7)$, $(5, -7)$ and $(1, 2)$.", "answer": "83/2"}
+{"id": "fresh-triangle-2", "source": "fresh_template", "template": "triangle", "problem": "Find the area of the triangle with vertices $(6, -5)$, $(6, 8)$ and $(0, 6)$.", "answer": "39"}
+{"id": "fresh-system-1", "source": "fresh_template", "template": "system", "problem": "If $6x + 4y = -8$ and $1x - 6y = -28$, find the value of $x \\cdot y$.", "answer": "-16"}
+{"id": "fresh-system-2", "source": "fresh_template", "template": "system", "problem": "If $3x + 1y = 3$ and $2x - 6y = -38$, find the value of $x \\cdot y$.", "answer": "-6"}
+{"id": "fresh-remainder-1", "source": "fresh_template", "template": "remainder", "problem": "Find the remainder when $- 4 x^{4} - 5 x^{3} + 3 x^{2} - 3 x + 2$ is divided by $x - (-3)$.", "answer": "-151"}
+{"id": "fresh-remainder-2", "source": "fresh_template", "template": "remainder", "problem": "Find the remainder when $5 x^{4} - 4 x^{3} + 4 x^{2} + 5 x + 3$ is divided by $x - (3)$.", "answer": "351"}
+{"id": "fresh-zeros-1", "source": "fresh_template", "template": "zeros", "problem": "How many zeros are at the end of $161!$?", "answer": "39"}
+{"id": "fresh-zeros-2", "source": "fresh_template", "template": "zeros", "problem": "How many zeros are at the end of $186!$?", "answer": "45"}
+{"id": "fresh-diagonals-1", "source": "fresh_template", "template": "diagonals", "problem": "How many diagonals does a convex polygon with 12 sides have?", "answer": "54"}
+{"id": "fresh-diagonals-2", "source": "fresh_template", "template": "diagonals", "problem": "How many diagonals does a convex polygon with 28 sides have?", "answer": "350"}
+{"id": "fresh-digitsum-1", "source": "fresh_template", "template": "digitsum", "problem": "Find the sum of the digits of $2^{16}$.", "answer": "25"}
+{"id": "fresh-digitsum-2", "source": "fresh_template", "template": "digitsum", "problem": "Find the sum of the digits of $2^{39}$.", "answer": "71"}
+{"id": "fresh-totient-1", "source": "fresh_template", "template": "totient", "problem": "How many integers from 1 to 126 are relatively prime to 126?", "answer": "36"}
+{"id": "fresh-totient-2", "source": "fresh_template", "template": "totient", "problem": "How many integers from 1 to 84 are relatively prime to 84?", "answer": "24"}
+{"id": "fresh-arrangements-1", "source": "fresh_template", "template": "arrangements", "problem": "How many distinct arrangements of the letters of the word PEPPER are there?", "answer": "60"}
+{"id": "fresh-arrangements-2", "source": "fresh_template", "template": "arrangements", "problem": "How many distinct arrangements of the letters of the word COFFEE are there?", "answer": "180"}
+{"id": "fresh-inclusion-1", "source": "fresh_template", "template": "inclusion", "problem": "How many integers from 1 to 205 are divisible by 4 or by 10?", "answer": "61"}
+{"id": "fresh-inclusion-2", "source": "fresh_template", "template": "inclusion", "problem": "How many integers from 1 to 797 are divisible by 6 or by 7?", "answer": "227"}
+{"id": "fresh-circle-1", "source": "fresh_template", "template": "circle", "problem": "Find the area of the circle $x^{2} - 10 x + y^{2} - 10 y + 44 = 0$.", "answer": "6*pi"}
+{"id": "fresh-circle-2", "source": "fresh_template", "template": "circle", "problem": "Find the area of the circle $x^{2} - 4 x + y^{2} + 6 y - 4 = 0$.", "answer": "17*pi"}

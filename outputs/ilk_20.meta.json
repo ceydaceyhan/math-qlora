@@ -1,0 +1,9 @@
+{
+ "model": "qwen3:4b-instruct-2507-q4_K_M",
+ "cond": "zero",
+ "split": "val",
+ "max_tokens": 900,
+ "name": "ilk_20",
+ "minutes": 15.2,
+ "legacy": true
+}

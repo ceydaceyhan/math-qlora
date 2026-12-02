@@ -1,0 +1,8 @@
+# Eğitim makinesinde (laboratuvar ya da Colab) gereken paketler. torch, CUDA sürümüyle önceden kurulu olmalı.
+transformers
+datasets
+accelerate
+peft
+bitsandbytes
+trl
+matplotlib

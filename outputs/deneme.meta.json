@@ -1,0 +1,9 @@
+{
+ "model": "gold",
+ "cond": "zero",
+ "split": "fresh",
+ "max_tokens": 900,
+ "name": "deneme",
+ "minutes": 0.0,
+ "legacy": true
+}
