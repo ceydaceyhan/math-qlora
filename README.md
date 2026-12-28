@@ -131,6 +131,26 @@ python src/generate_figures.py                 # every table, figure and number 
 cd paper && pdflatex main && bibtex main && pdflatex main && pdflatex main
 ```
 
+## Model card (`mathci`)
+
+| | |
+| --- | --- |
+| Base model | Qwen/Qwen3-4B-Instruct-2507 (4.0B parameters, 36 layers, Apache 2.0) |
+| Method | QLoRA. NF4 base with double quantization, LoRA r=16, alpha=32, dropout 0.05 on all seven linear projections of every layer (33,030,144 trainable parameters, 0.82%) |
+| Training data | 1,027 problems with short solutions from OpenMathReasoning-mini (CC BY 4.0), template-based split, examples over 1,024 tokens dropped, 132 validation examples |
+| Training setup | 2 epochs, learning rate 2e-4 with cosine schedule and 3% warmup, effective batch 16, paged 8-bit AdamW, seed 42 |
+| Compute | Google Colab T4 in fp16, 78 minutes, peak GPU memory 3.91 GB |
+| Released formats | LoRA adapter, GGUF Q4_K_M (2.5 GB, used in all main runs) and Q8_0, Ollama `Modelfile` and `Modelfile.q8` |
+| Prompt | System prompt `Solve the problem in short steps. End with one line: 'Answer: <result>'.` and the problem as the user turn, temperature 0 |
+| Test results (200 problems, 900 tokens) | 65.5% accuracy (95% CI 59.0 to 72.0) against 35.0% for the base model, 25.0% truncated, 20 of 150 finished answers wrong. Q8_0 build 56.0%, merged fp16 model in transformers 58.0% |
+| Other evaluations | Validation 60.7% (base 44.0%), 50 fresh template problems 94.0% (base 92.0%), 40 out-of-domain questions 30 correct (base 34), see the paper for why this is a format change |
+| Intended use | English competition-style math problems with a numeric final answer, for study and research |
+| Out of scope | Proofs, symbolic or set-valued answers, other languages, any use where a wrong answer is not checked |
+| Known limitations | Writes confident wrong answers more often than the base model with a larger budget, still truncates on long case enumerations, explains instead of answering with a single letter outside mathematics |
+
+All numbers in this table come from `logs/` and appear in the paper. Seeds are 13 for the data split, 2026 for
+the fresh problems, 42 for training and 0 for evaluation and the bootstrap intervals.
+
 ## Licenses
 
 Code: MIT (see `LICENSE`). The data files in `data/` and the problem texts inside `logs/eval/` come from
