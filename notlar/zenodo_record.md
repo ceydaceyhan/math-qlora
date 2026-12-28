@@ -17,8 +17,9 @@ Sivas University of Science and Technology, 2026). Code: https://github.com/ceyd
 - adapter.zip: LoRA adapter (rank 16, alpha 32, all linear layers) for Qwen/Qwen3-4B-Instruct-2507, trained
   with QLoRA on 1,027 solutions from unsloth/OpenMathReasoning-mini, 2 epochs, seed 42.
 - mathci-Q4_K_M.gguf and mathci-Q8_0.gguf: the adapter merged into the bf16 base model and quantized with
-  llama.cpp. Use with the included Modelfile: ollama create mathci -f Modelfile
-- Modelfile, Modelfile.q8: Ollama Modelfiles (chat template of the base model, temperature 0, num_ctx 8192).
+  llama.cpp. Use with the Modelfile in modelfiles.zip: ollama create mathci -f Modelfile
+- modelfiles.zip: the two Ollama Modelfiles, Modelfile for the Q4_K_M build and Modelfile.q8 for the Q8_0 build
+  (chat template of the base model, temperature 0, num_ctx 8192).
 - logs.zip: every evaluation run (one JSON line per problem with the raw model output and its grade),
   the training logs of all three fine-tuning runs, the retrieval benchmark and the error annotations.
   python src/generate_figures.py in the code repository rebuilds all tables and figures of the paper from it.

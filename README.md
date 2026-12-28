@@ -8,7 +8,7 @@ retrieval. Answers are graded by SymPy symbolic equivalence. The model runs in O
 - Paper: `paper/main.pdf` (IEEE two-column, built from `paper/main.tex`)
 - Base model: [Qwen/Qwen3-4B-Instruct-2507](https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507), Apache 2.0
 - Data: [unsloth/OpenMathReasoning-mini](https://huggingface.co/datasets/unsloth/OpenMathReasoning-mini), a subset of nvidia/OpenMathReasoning, CC BY 4.0, downloaded 2 December 2026
-- Archived adapter, GGUF files and logs: Zenodo (see `CITATION.cff`)
+- Archived adapter, GGUF files and logs: Zenodo, [doi:10.5281/zenodo.25729085](https://doi.org/10.5281/zenodo.25729085)
 
 ## Main result
 
@@ -106,7 +106,7 @@ shasum -a 256 mathci-Q4_K_M.gguf mathci-Q8_0.gguf > logs/model/gguf_sha256.txt
 ```
 The Modelfile is the base model's own (`ollama show --modelfile qwen3:4b-instruct-2507-q4_K_M`) with only
 the FROM line changed and temperature 0, num_ctx 8192 and the system prompt added, so the chat template and
-stop tokens match training. The GGUF files and the adapter are on Zenodo.
+stop tokens match training. The GGUF files and the adapter are on Zenodo ([doi:10.5281/zenodo.25729085](https://doi.org/10.5281/zenodo.25729085)).
 
 ### 6. Fine-tuned model runs
 
