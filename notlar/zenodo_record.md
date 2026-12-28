@@ -1,6 +1,7 @@
 # Zenodo record for the model and the logs (manual upload)
 
 Resource type: Dataset
+Creators: Ceyhan, Ceyda and Keklik, Fulya (both Sivas University of Science and Technology)
 License: Creative Commons Attribution 4.0 (the fine-tuned weights are additionally under Apache 2.0, see description)
 
 ## Title
@@ -10,8 +11,8 @@ Qwen3-4B math QLoRA adapter, GGUF builds and evaluation logs
 ## Description
 
 Files accompanying the course project "QLoRA Fine-Tuning versus Few-Shot Prompting and Retrieval for
-Mathematical Problem Solving with Qwen3-4B under a Fixed Token Budget" (Ceyda Ceyhan, Sivas University of
-Science and Technology, 2026). Code: https://github.com/ceydaceyhan/math-qlora
+Mathematical Problem Solving with Qwen3-4B under a Fixed Token Budget" (Ceyda Ceyhan and Fulya Keklik,
+Sivas University of Science and Technology, 2026). Code: https://github.com/ceydaceyhan/math-qlora
 
 - adapter.zip: LoRA adapter (rank 16, alpha 32, all linear layers) for Qwen/Qwen3-4B-Instruct-2507, trained
   with QLoRA on 1,027 solutions from unsloth/OpenMathReasoning-mini, 2 epochs, seed 42.

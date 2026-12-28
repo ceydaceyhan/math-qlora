@@ -5,6 +5,9 @@ authors:
   - family-names: Ceyhan
     given-names: Ceyda
     affiliation: "Sivas University of Science and Technology"
+  - family-names: Keklik
+    given-names: Fulya
+    affiliation: "Sivas University of Science and Technology"
 version: 1.0.0
 date-released: 2026-12-29
 license: MIT

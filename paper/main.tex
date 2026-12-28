@@ -16,14 +16,20 @@
 \title{QLoRA Fine-Tuning versus Few-Shot Prompting and Retrieval for Mathematical Problem Solving with Qwen3-4B under a Fixed Token Budget}
 
 \author{\IEEEauthorblockN{Ceyda Ceyhan}
-\IEEEauthorblockA{Department of Computer Engineering, Sivas University of Science and Technology\\
-Student no.\ 250110006\AuthorEmail\\
-Code and logs at \url{\RepoURL}}}
+\IEEEauthorblockA{Department of Computer Engineering\\
+Sivas University of Science and Technology\\
+Sivas, T\"urkiye}
+\and
+\IEEEauthorblockN{Fulya Keklik}
+\IEEEauthorblockA{Department of Computer Engineering\\
+Sivas University of Science and Technology\\
+Sivas, T\"urkiye}
+}
 
 \maketitle
 
 \begin{abstract}
-Small language models often know how to solve a competition-style math problem but run out of tokens before they write the answer. We compare ways of adapting Qwen3-4B-Instruct-2507 to such problems under a fixed budget of 900 generated tokens. The conditions are zero-shot prompting, three-example prompting, retrieval of three similar solved problems, and QLoRA fine-tuning on \TrainExamples{} short solutions from OpenMathReasoning-mini. Every condition runs in Ollama on a 16 GB laptop and is scored with SymPy on a \TestN-problem test set built with a template-based split. Prompting and retrieval move accuracy from \AccZero\% to at most \AccRag\% (\PRag). The QLoRA model reaches \AccQlora\% (95\% CI \CIloQlora--\CIhiQlora), a gain of \GainQlora{} points with \OnlyQloraB{} problems gained and \OnlyQloraA{} lost (\PQlora). Most of this gain comes from finishing on time. Truncated answers fall from \TruncZero\% to \TruncQlora\%, and the base model had been cut off on \GainedWereTrunc{} of the \OnlyQloraB{} gained problems. With 2,048 tokens the base model reaches \AccTwok\%, not significantly above the QLoRA model at 900 tokens (\PQloraVsTwok), and the QLoRA model writes \TokSaving\% fewer tokens on average. Retrieval adds nothing on top of fine-tuning. The price of shorter solutions is a higher share of confident wrong answers. The deployed 4-bit build also scores above both the 8-bit build and the merged fp16 model in transformers (\AccQeight\% and \AccHf\%), so quantization cost no accuracy. Training used at most \PeakVram{} GB of GPU memory.
+Small language models often know how to solve a competition-style math problem but run out of tokens before they write the answer. We compare ways of adapting Qwen3-4B-Instruct-2507 to such problems under a fixed budget of 900 generated tokens. The conditions are zero-shot prompting, three-example prompting, retrieval of three similar solved problems, and QLoRA fine-tuning on \TrainExamples{} short solutions from OpenMathReasoning-mini. Every condition runs in Ollama on a 16 GB laptop and is scored with SymPy on a \TestN-problem test set built with a template-based split. Prompting and retrieval move accuracy from \AccZero\% to at most \AccRag\% (\PRag). The QLoRA model reaches \AccQlora\% (95\% CI \CIloQlora--\CIhiQlora), a gain of \GainQlora{} points with \OnlyQloraB{} problems gained and \OnlyQloraA{} lost (\PQlora). Most of this gain comes from finishing on time. Truncated answers fall from \TruncZero\% to \TruncQlora\%, and the base model had been cut off on \GainedWereTrunc{} of the \OnlyQloraB{} gained problems. With 2,048 tokens the base model reaches \AccTwok\%, not significantly above the QLoRA model at 900 tokens (\PQloraVsTwok), and the QLoRA model writes \TokSaving\% fewer tokens on average. Retrieval adds nothing on top of fine-tuning. The price of shorter solutions is a higher share of confident wrong answers. The deployed 4-bit build also scores above both the 8-bit build and the merged fp16 model in transformers (\AccQeight\% and \AccHf\%), so quantization cost no accuracy. Training used at most \PeakVram{} GB of GPU memory. Code, data splits and logs are available at \url{\RepoURL}.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -280,7 +286,7 @@ For a 4-billion-parameter model on competition mathematics under a fixed 900-tok
 The repository at \url{\RepoURL} contains all code, the data splits, the Modelfile, pinned requirements for the Mac and the training machine, and the raw logs. \texttt{logs/eval/} holds one JSON line per test problem with the raw model output and its grade for every run, \texttt{logs/train/} the loss history and settings of every fine-tuning run, \texttt{logs/retrieval/} the retrieval benchmark and \texttt{logs/error\_analysis/} the error categories. \texttt{python src/generate\_figures.py} regenerates every table, figure and number in this paper from these logs. Training used seed 42 and evaluation temperature 0 with seed 0. The SHA-256 of the Q4\_K\_M GGUF file begins with \ShaQfour. The adapter, the GGUF files and the logs are archived on Zenodo\ZenodoDOI.
 
 \section*{Use of AI Tools}
-An AI assistant (Claude) was used to help write and debug the code, to draft the 60 retrieval queries and to help edit this report. The author checked the code, ran every experiment and is responsible for the content.
+An AI assistant (Claude) was used to help write and debug the code, to draft the 60 retrieval queries and to help edit this report. The authors checked the code, ran every experiment and are responsible for the content.
 
 \bibliographystyle{IEEEtran}
 \bibliography{refs}
