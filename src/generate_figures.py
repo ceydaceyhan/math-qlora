@@ -405,6 +405,12 @@ oa, ob, p = mcnemar(g0, g1)
 macro("GenN", str(len(g0))); macro("GenBase", str(sum(r["ok"] for r in g0.values())))
 macro("GenQlora", str(sum(r["ok"] for r in g1.values())))
 macro("GenLost", str(len(oa))); macro("GenGained", str(len(ob))); macro("PGen", p_text(p))
+# A wrong answer in this test is either a wrong letter or no letter at all (an explanation cut at 20 tokens).
+import re as _re
+for key, rows in (("Base", g0), ("Qlora", g1)):
+    wrong = [r for r in rows.values() if not r["ok"]]
+    macro(f"GenWrong{key}", str(len(wrong)))
+    macro(f"GenNoLetter{key}", str(sum(not _re.search(r"\b([ABCD])\b", r["raw"].upper()) for r in wrong)))
 
 # ---------- Table 8: validation split and fresh problems ----------
 lines = []
