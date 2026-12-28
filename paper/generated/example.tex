@@ -1,0 +1,90 @@
+\begin{minipage}[t]{0.49\textwidth}
+\textbf{Base model, zero-shot} (900 tokens, truncated)
+\begin{lstlisting}[basicstyle=\scriptsize\ttfamily,breaklines=true,columns=fullflexible,frame=single,framesep=2pt,aboveskip=2pt,belowskip=2pt]
+We are given the word **"angered"** and asked to find how many **distinct arrangements** of its letters there are, considering that the letter **"e"** appears **twice**.
+
+---
+
+### Step 1: Count total letters
+The word "angered" has 7 letters.
+
+---
+
+### Step 2: Identify repeated letters
+Break down the letters:
+
+- a, n, g, r, e, n, d, e
+
+Wait -- let's write it clearly:
+
+"angered" -> letters: **a, n, g, r, e, n, d, e**
+
+So the letters are: a, n, g, r, e, n, d, e
+
+Now list them:
+
+- a -> 1 time  
+- n -> 2 times  
+- g ->
+
+[... middle of the output omitted ...]
+
+, g, e, r, e, d
+
+So letters: a, n, g, e, r, e, d
+
+So letters:
+
+- a: 1  
+- n: 1  
+- g: 1  
+- e:  2  
+- r: 1  
+- d: 1
+
+So total letters: 7
+
+Repeated letter: **e** appears **twice**
+
+So we have 7 letters
+
+[cut at the 900-token budget, no Answer line]
+\end{lstlisting}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\textwidth}
+\textbf{QLoRA model} (280 tokens, correct)
+\begin{lstlisting}[basicstyle=\scriptsize\ttfamily,breaklines=true,columns=fullflexible,frame=single,framesep=2pt,aboveskip=2pt,belowskip=2pt]
+To determine the number of distinct arrangements of the letters in the word "angered," we start by noting that the word has 7 letters, with the letter "e" appearing twice. The formula for the number of distinct permutations of a word with repeated letters is given by:
+
+\[
+\frac{n!}{k!}
+\]
+
+where \( n \) is the total number of letters, and \( k \) is the number of times the repeated letter appears. Here, \( n = 7 \) and \( k = 2 \) (since "e" appears twice).
+
+First, we calculate \( 7! \):
+
+\[
+7! = 7 \times 6 \times 5 \times 4 \times 3 \times 2 \times 1 = 5040
+\]
+
+Next, we calculate \( 2! \):
+
+\[
+2! = 2 \times 1 = 2
+\]
+
+Now, we divide \( 7! \) by \( 2! \):
+
+\[
+\frac{7!}{2!} = \frac{5040}{2} = 2520
+\]
+
+Thus, the number of distinct arrangements of the letters in "angered" is:
+
+\[
+\boxed{2520}
+\]
+Answer: 2520
+\end{lstlisting}
+\end{minipage}

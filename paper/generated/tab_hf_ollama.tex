@@ -1,0 +1,9 @@
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+Weights & Runtime & Acc.\ \% & Trunc.\ \% & Tokens & vs.\ fp16 \\
+\midrule
+fp16 merged & HF, T4 & 58.0 & 29.5 & 667 & reference \\
+Q4\_K\_M & Ollama, M4 & 65.5 & 25.0 & 662 & +30 / $-$15, 0.036 \\
+Q8\_0 & Ollama, M4 & 56.0 & 30.5 & 679 & +7 / $-$11, 0.481 \\
+\bottomrule
+\end{tabular}

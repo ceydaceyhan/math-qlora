@@ -1,8 +1,11 @@
-# Eğitim makinesinde (laboratuvar ya da Colab) gereken paketler. torch, CUDA sürümüyle önceden kurulu olmalı.
-transformers
-datasets
-accelerate
-peft
-bitsandbytes
-trl
+# Training environment (Google Colab, Tesla T4, CUDA 13.0), used for every run in logs/train/.
+# transformers and trl were recorded in run_info.json at training time (22 December 2026). The other
+# versions were read with pip freeze from the same Colab image on 28 December 2026.
+torch==2.14.1
+transformers==5.24.1
+trl==1.20.0
+peft==0.22.0
+bitsandbytes==0.51.0
+accelerate==1.16.0
+datasets==5.0.1
 matplotlib

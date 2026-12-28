@@ -1,0 +1,130 @@
+PROBLEM
+ Let \( x \) and \( y \) be two positive integers such that \( xy + x + y = 2020 \). Find the greatest possible value for \( xy \). 
+
+DOGRU CEVAP 1932 
+
+MODELIN COZUMU
+ We are given the equation:
+
+$$
+xy + x + y = 2020
+$$
+
+We want to **maximize** $ xy $, given that $ x $ and $ y $ are **positive integers**.
+
+---
+
+### Step 1: Add 1 to both sides to factor
+
+Notice that:
+
+$$
+xy + x + y = (x+1)(y+1) - 1
+$$
+
+Let’s verify:
+
+$$
+(x+1)(y+1) = xy + x + y + 1
+\Rightarrow (x+1)(y+1) - 1 = xy + x + y
+$$
+
+Yes! So:
+
+$$
+xy + x + y = (x+1)(y+1) - 1 = 2020
+$$
+
+Thus:
+
+$$
+(x+1)(y+1) = 2021
+$$
+
+---
+
+### Step 2: Let $ a = x+1 $, $ b = y+1 $
+
+Then $ a, b \geq 2 $ (since $ x, y \geq 1 $), and:
+
+$$
+ab = 2021
+$$
+
+We want to **maximize** $ xy $
+
+But $ x = a - 1 $, $ y = b - 1 $, so:
+
+$$
+xy = (a-1)(b-1) = ab - a - b + 1
+$$
+
+Since $ ab = 2021 $, this becomes:
+
+$$
+xy = 2021 - a - b + 1 = 2022 - (a + b)
+$$
+
+So to **maximize** $ xy $, we need to **minimize** $ a + b $, given that $ ab = 2021 $ and $ a, b \geq 2 $.
+
+---
+
+### Step 3: Find factor pairs of 2021
+
+We need to factor 2021.
+
+Check if 2021 is prime or composite.
+
+Try small primes:
+
+- 2021 ÷ 43 = ?  
+  $ 43 \times 47 = 2021 $?  
+  $ 43 \times 47 = (45 - 2)(45 + 2) = 45^2 - 4 = 2025 -  4 = 2021 $
+
+Yes! So:
+
+$$
+2021 = 43 \times 47
+$$
+
+Are there any other factor pairs?
+
+Since 2021 = 43 × 47, and both are primes, the positive factor pairs of 2021 are:
+
+- (1, 2021)
+- (43, 47)
+- (47, 43)
+- (2021, 1)
+
+But $ a = x+1 \geq 2 $, so $ a \geq 2 $, $ b \geq 2 $
+
+So we exclude (1, 2021) and (2021, 1)
+
+Valid pairs:  
+- (43, 47)  
+- (47, 43)
+
+These are symmetric.
+
+Now compute $ a + b $ for each:
+
+- $ 43 + 47 = 90 $
+- $ 47 + 43 = 90 $
+
+Same sum.
+
+So $ a + b = 90 $ in both cases.
+
+Thus, $ xy = 2022 - (a + b) = 2022 - 90 = 1932 $
+
+---
+
+### Step 4: Is this the maximum?
+
+We said $ xy = 2022 - (a + b) $, so to maximize $ xy $, we need to **minimize** $ a + b $
+
+We have only two valid factor pairs with $ a, b \geq 2 $, and both give $ a + b = 90 $
+
+So the minimal $ a + b $ is 90.
+
+Thus, maximum $ xy = 2022 - 90 = 193

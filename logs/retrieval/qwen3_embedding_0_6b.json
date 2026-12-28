@@ -1,0 +1,24 @@
+{
+ "embedding_model": "qwen3-embedding:0.6b",
+ "k": 3,
+ "bank_size": 1198,
+ "queries": 60,
+ "results": [
+  {
+   "method": "vector",
+   "recall_at_k": 0.95,
+   "mrr": 0.9034920634920635
+  },
+  {
+   "method": "bm25",
+   "recall_at_k": 0.6333333333333333,
+   "mrr": 0.5996494708994707
+  },
+  {
+   "method": "hybrid",
+   "recall_at_k": 0.7333333333333333,
+   "mrr": 0.7148837110601816
+  }
+ ],
+ "finished": "2026-12-28T11:58"
+}

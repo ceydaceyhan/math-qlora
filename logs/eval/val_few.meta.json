@@ -1,0 +1,15 @@
+{
+ "model": "qwen3:4b-instruct-2507-q4_K_M",
+ "cond": "few",
+ "split": "val",
+ "max_tokens": 900,
+ "limit": null,
+ "k": null,
+ "retrieval": null,
+ "emb": null,
+ "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+ "name": "val_few",
+ "n": 150,
+ "finished": "2026-12-09T01:19",
+ "minutes": 68.0
+}

@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "QLoRA Fine-Tuning versus Few-Shot Prompting and Retrieval for Mathematical Problem Solving with Qwen3-4B"
+authors:
+  - family-names: Ceyhan
+    given-names: Ceyda
+    affiliation: "Sivas University of Science and Technology"
+version: 1.0.0
+date-released: 2026-12-29
+license: MIT
+repository-code: "https://github.com/ceydaceyhan/math-qlora"
+keywords:
+  - QLoRA
+  - retrieval-augmented generation
+  - mathematical reasoning
+  - Qwen3

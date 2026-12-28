@@ -1,0 +1,12 @@
+\begin{tabular}{@{}llcc@{}}
+\toprule
+Embedding & Ranking & Recall@3 & MRR \\
+\midrule
+bge-m3 & Dense & 0.767 & 0.718 \\
+bge-m3 & BM25 & 0.633 & 0.600 \\
+bge-m3 & Hybrid (RRF) & 0.683 & 0.669 \\
+qwen3-embedding:0.6b & Dense & 0.950 & 0.903 \\
+qwen3-embedding:0.6b & BM25 & 0.633 & 0.600 \\
+qwen3-embedding:0.6b & Hybrid (RRF) & 0.733 & 0.715 \\
+\bottomrule
+\end{tabular}

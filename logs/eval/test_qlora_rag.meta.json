@@ -1,0 +1,15 @@
+{
+ "model": "mathci",
+ "cond": "rag",
+ "split": "test",
+ "max_tokens": 900,
+ "limit": null,
+ "k": 3,
+ "retrieval": "vector",
+ "emb": "qwen3-embedding:0.6b",
+ "digest": "430eaabfb5a91816293edddcb30633bf151d98ecf3af2126b537b08f16c08424",
+ "name": "test_qlora_rag",
+ "n": 200,
+ "finished": "2026-12-27T23:19",
+ "minutes": 118.4
+}

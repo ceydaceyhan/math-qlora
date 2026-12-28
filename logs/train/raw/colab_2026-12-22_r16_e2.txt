@@ -1,0 +1,287 @@
+Kart: Tesla T4 | hassasiyet: fp16
+/usr/local/lib/python3.13/dist-packages/transformers/training_args.py:1541: FutureWarning: `gradient_checkpointing` is deprecated and will be removed in v6. Use `activation_checkpointing` instead.
+  warnings.warn(f"`{old}` is deprecated and will be removed in v6. Use `{new}` instead.", FutureWarning)
+transformers 5.24.1, trl 1.20.0
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+config.json: 100% 727/727 [00:00<00:00, 3.17MB/s]
+tokenizer_config.json: 100% 9.38k/9.38k [00:00<00:00, 29.1MB/s]
+vocab.json: 100% 2.78M/2.78M [00:00<00:00, 46.0MB/s]
+merges.txt: 100% 1.67M/1.67M [00:00<00:00, 119MB/s]
+
+tokenizer.json: downloading bytes:  23% 2.68M/11.4M [00:00<00:01, 6.30MB/s]
+tokenizer.json: downloading bytes: 100% 3.40M/3.40M [00:00<00:00, 7.21MB/s,  336kB/s  ]
+tokenizer.json: reconstructing file: 100% 11.4M/11.4M [00:00<00:00, 24.2MB/s, 1.13MB/s  ]
+model.safetensors.index.json: 100% 32.8k/32.8k [00:00<00:00, 61.6MB/s]
+Downloading bytes:           |  0.00B            
+Reconstructing (incomplete total...): |          |  0.00B /  0.00B            
+
+Fetching 3 files:   0% 0/3 [00:00<?, ?it/s]
+Reconstructing (incomplete total...):   0% 0.00/3.96G [00:00<?, ?B/s]         
+Reconstructing (incomplete total...):   0% 0.00/7.95G [00:00<?, ?B/s]
+Downloading bytes:   3% 227M/8.04G [00:01<00:42, 184MB/s,  212MB/s  ]
+Downloading bytes:   4% 305M/8.04G [00:01<00:41, 186MB/s,  187MB/s  ]
+Downloading bytes:   5% 408M/8.04G [00:02<00:30, 247MB/s,  219MB/s  ]
+Downloading bytes:   6% 451M/8.04G [00:02<00:32, 234MB/s,  247MB/s  ]
+Downloading bytes:   6% 497M/8.04G [00:02<00:32, 231MB/s,  234MB/s  ]
+Downloading bytes:   8% 639M/8.04G [00:03<00:28, 258MB/s,  299MB/s  ]
+Downloading bytes:   9% 755M/8.04G [00:03<00:23, 314MB/s,  298MB/s  ]
+
+Downloading bytes:  10% 795M/8.04G [00:03<00:25, 283MB/s,  314MB/s  ]
+Downloading bytes:  13% 1.04G/8.04G [00:04<00:19, 351MB/s,  347MB/s  ]
+Downloading bytes:  16% 1.31G/8.04G [00:05<00:20, 323MB/s,  344MB/s  ]
+Downloading bytes:  17% 1.35G/8.04G [00:05<00:28, 236MB/s,  323MB/s  ]
+Downloading bytes:  18% 1.42G/8.04G [00:05<00:24, 269MB/s,  257MB/s  ]
+Downloading bytes:  20% 1.60G/8.04G [00:06<00:30, 214MB/s,  235MB/s  ]
+Downloading bytes:  21% 1.66G/8.04G [00:06<00:31, 202MB/s,  195MB/s  ]
+Downloading bytes:  23% 1.85G/8.04G [00:07<00:27, 225MB/s,  224MB/s  ]
+Downloading bytes:  28% 2.24G/8.04G [00:08<00:23, 247MB/s,  389MB/s  ]
+Reconstructing (incomplete total...):  22% 1.78G/8.04G [00:08<00:34, 184MB/s,  256MB/s  ]
+Downloading bytes:  31% 2.46G/8.04G [00:09<00:26, 213MB/s,  234MB/s  ]
+Downloading bytes:  33% 2.67G/8.04G [00:10<00:14, 359MB/s,  319MB/s  ]
+Downloading bytes:  36% 2.86G/8.04G [00:12<00:32, 161MB/s,  123MB/s  ]
+Downloading bytes:  38% 3.04G/8.04G [00:16<00:49, 101MB/s, 75.6MB/s  ] 
+Downloading bytes:  39% 3.10G/8.04G [00:24<04:40, 17.6MB/s, 13.9MB/s  ]
+Downloading bytes:  39% 3.13G/8.04G [00:25<03:47, 21.6MB/s, 17.6MB/s  ]
+Downloading bytes:  40% 3.23G/8.04G [00:26<01:18, 60.9MB/s, 55.5MB/s  ]
+Downloading bytes:  45% 3.64G/8.04G [00:28<00:25, 175MB/s,  256MB/s  ]
+Downloading bytes:  46% 3.69G/8.04G [00:28<00:21, 203MB/s,  191MB/s  ]
+Downloading bytes:  47% 3.81G/8.04G [00:29<00:29, 146MB/s,  170MB/s  ]
+Reconstructing (incomplete total...):  48% 3.85G/8.04G [00:29<00:30, 137MB/s,  133MB/s  ]
+Downloading bytes:  49% 3.97G/8.04G [00:30<00:21, 193MB/s,  223MB/s  ]
+Downloading bytes:  52% 4.18G/8.04G [00:31<00:15, 243MB/s,  228MB/s  ]
+Downloading bytes:  52% 4.21G/8.04G [00:31<00:27, 139MB/s,  243MB/s  ]
+Downloading bytes:  54% 4.35G/8.04G [00:32<00:22, 162MB/s,  194MB/s  ]
+Downloading bytes:  58% 4.68G/8.04G [00:33<00:09, 358MB/s,  355MB/s  ]
+Reconstructing (incomplete total...):  55% 4.39G/8.04G [00:35<00:36, 99.1MB/s,  125MB/s  ]
+Downloading bytes:  62% 4.99G/8.04G [00:36<00:18, 168MB/s,  189MB/s  ]
+Downloading bytes:  62% 5.01G/8.04G [00:38<01:23, 36.4MB/s,  168MB/s  ]
+Downloading bytes:  65% 5.25G/8.04G [00:39<00:12, 225MB/s,  204MB/s  ]
+Downloading bytes:  66% 5.29G/8.04G [00:40<00:09, 290MB/s,  290MB/s  ]
+Downloading bytes:  74% 5.95G/8.04G [00:42<00:07, 277MB/s,  399MB/s  ]
+Downloading bytes:  77% 6.18G/8.04G [00:42<00:06, 279MB/s,  299MB/s  ]
+Reconstructing (incomplete total...):  74% 5.93G/8.04G [00:44<00:22, 92.7MB/s,  153MB/s  ]
+Downloading bytes:  79% 6.35G/8.04G [00:45<00:14, 115MB/s, 98.7MB/s  ] 
+Downloading bytes:  81% 6.48G/8.04G [00:58<00:54, 28.8MB/s, 23.0MB/s  ]
+Downloading bytes:  82% 6.56G/8.04G [00:59<00:22, 64.5MB/s, 56.3MB/s  ]
+Downloading bytes:  83% 6.68G/8.04G [00:59<00:08, 155MB/s,  134MB/s  ]
+
+Downloading bytes:  87% 6.97G/8.04G [01:01<00:09, 112MB/s,  124MB/s  ]
+Downloading bytes:  87% 7.01G/8.04G [01:01<00:09, 113MB/s,  112MB/s  ]
+Reconstructing (incomplete total...):  97% 7.78G/8.04G [01:02<00:02, 132MB/s,  121MB/s  ]
+Reconstructing (incomplete total...): 100% 8.04G/8.04G [01:03<00:00, 156MB/s,  132MB/s  ]
+
+Fetching 3 files: 100% 3/3 [01:03<00:00, 21.26s/it]
+Download complete: 100% 7.01G/7.01G [01:03<00:00, 113MB/s,  113MB/s  ]
+Download complete: 100% 7.01G/7.01G [01:03<00:00, 110MB/s,  113MB/s  ]
+Reconstruction complete: 100% 8.04G/8.04G [01:03<00:00, 126MB/s,  156MB/s  ]
+Loading weights: 100% 398/398 [00:28<00:00, 14.10it/s]
+generation_config.json: 100% 238/238 [00:00<00:00, 1.15MB/s]
+Generating train split: 1200 examples [00:00, 48543.78 examples/s]
+Generating validation split: 150 examples [00:00, 28862.54 examples/s]
+Map: 100% 1200/1200 [00:02<00:00, 559.73 examples/s]
+Map: 100% 150/150 [00:00<00:00, 434.58 examples/s]
+train: 1200 örnek, ortalama 775 belirteç, en uzun 1521, 1024 üstü 173 (atılıyor)
+validation: 150 örnek, ortalama 759 belirteç, en uzun 1351, 1024 üstü 18 (atılıyor)
+Filter: 100% 1200/1200 [00:00<00:00, 21246.04 examples/s]
+Filter: 100% 150/150 [00:00<00:00, 14322.20 examples/s]
+Tokenizing train dataset: 100% 1027/1027 [00:02<00:00, 400.08 examples/s]
+Building labels for train dataset: 100% 1027/1027 [00:01<00:00, 963.90 examples/s]
+Truncating train dataset: 100% 1027/1027 [00:00<00:00, 1278.14 examples/s]
+Dropping fully masked examples from train dataset: 100% 1027/1027 [00:00<00:00, 1649.67 examples/s]
+Tokenizing eval dataset: 100% 132/132 [00:00<00:00, 409.74 examples/s]
+Building labels for eval dataset: 100% 132/132 [00:00<00:00, 954.31 examples/s]
+Truncating eval dataset: 100% 132/132 [00:00<00:00, 1195.38 examples/s]
+Dropping fully masked examples from eval dataset: 100% 132/132 [00:00<00:00, 1681.77 examples/s]
+{'loss': '0.563', 'grad_norm': '0.8585', 'learning_rate': '0.0002', 'entropy': '0.1847', 'mean_token_accuracy': '0.8765', 'num_tokens': '5.658e+04', 'epoch': '0.07782'}
+{'loss': '0.2203', 'grad_norm': '0.1678', 'learning_rate': '0.0001992', 'entropy': '0.2351', 'mean_token_accuracy': '0.9259', 'num_tokens': '1.147e+05', 'epoch': '0.1556'}
+{'loss': '0.2057', 'grad_norm': '0.1141', 'learning_rate': '0.0001969', 'entropy': '0.2145', 'mean_token_accuracy': '0.9308', 'num_tokens': '1.743e+05', 'epoch': '0.2335'}
+{'loss': '0.1933', 'grad_norm': '0.1127', 'learning_rate': '0.0001931', 'entropy': '0.1828', 'mean_token_accuracy': '0.9328', 'num_tokens': '2.293e+05', 'epoch': '0.3113'}
+ 15% 20/130 [10:34<56:44, 30.95s/it]
+  0% 0/17 [00:00<?, ?it/s]
+ 12% 2/17 [00:05<00:41,  2.77s/it]
+ 18% 3/17 [00:10<00:51,  3.65s/it]
+ 24% 4/17 [00:15<00:52,  4.01s/it]
+ 29% 5/17 [00:20<00:54,  4.50s/it]
+ 35% 6/17 [00:25<00:50,  4.63s/it]
+ 41% 7/17 [00:29<00:46,  4.62s/it]
+ 47% 8/17 [00:35<00:43,  4.86s/it]
+ 53% 9/17 [00:40<00:39,  4.93s/it]
+ 59% 10/17 [00:45<00:35,  5.11s/it]
+ 65% 11/17 [00:51<00:30,  5.11s/it]
+ 71% 12/17 [00:55<00:25,  5.05s/it]
+ 76% 13/17 [01:01<00:20,  5.16s/it]
+ 82% 14/17 [01:06<00:15,  5.27s/it]
+ 88% 15/17 [01:12<00:10,  5.36s/it]
+ 94% 16/17 [01:17<00:05,  5.38s/it]
+                                    
+{'eval_loss': '0.1774', 'eval_runtime': '85.99', 'eval_samples_per_second': '1.535', 'eval_steps_per_second': '0.198', 'eval_entropy': '0.1688', 'eval_mean_token_accuracy': '0.9391', 'eval_num_tokens': '2.293e+05', 'epoch': '0.3113'}
+ 15% 20/130 [12:00<56:44, 30.95s/it]
+100% 17/17 [01:20<00:00,  4.55s/it]
+{'loss': '0.1866', 'grad_norm': '0.1755', 'learning_rate': '0.0001878', 'entropy': '0.1834', 'mean_token_accuracy': '0.9371', 'num_tokens': '2.876e+05', 'epoch': '0.3891'}
+{'loss': '0.1786', 'grad_norm': '0.1055', 'learning_rate': '0.0001812', 'entropy': '0.1805', 'mean_token_accuracy': '0.9386', 'num_tokens': '3.458e+05', 'epoch': '0.4669'}
+{'loss': '0.1837', 'grad_norm': '0.1234', 'learning_rate': '0.0001733', 'entropy': '0.1857', 'mean_token_accuracy': '0.933', 'num_tokens': '4.002e+05', 'epoch': '0.5447'}
+{'loss': '0.1868', 'grad_norm': '0.1047', 'learning_rate': '0.0001643', 'entropy': '0.1869', 'mean_token_accuracy': '0.9349', 'num_tokens': '4.597e+05', 'epoch': '0.6226'}
+ 31% 40/130 [22:35<48:04, 32.05s/it]
+  0% 0/17 [00:00<?, ?it/s]
+ 12% 2/17 [00:05<00:41,  2.77s/it]
+ 18% 3/17 [00:10<00:51,  3.66s/it]
+ 24% 4/17 [00:15<00:52,  4.03s/it]
+ 29% 5/17 [00:20<00:54,  4.52s/it]
+ 35% 6/17 [00:25<00:50,  4.64s/it]
+ 41% 7/17 [00:30<00:46,  4.63s/it]
+ 47% 8/17 [00:35<00:43,  4.86s/it]
+ 53% 9/17 [00:40<00:39,  4.94s/it]
+ 59% 10/17 [00:46<00:35,  5.12s/it]
+ 65% 11/17 [00:51<00:30,  5.12s/it]
+ 71% 12/17 [00:56<00:25,  5.06s/it]
+ 76% 13/17 [01:01<00:20,  5.17s/it]
+ 82% 14/17 [01:06<00:15,  5.27s/it]
+ 88% 15/17 [01:12<00:10,  5.36s/it]
+ 94% 16/17 [01:17<00:05,  5.38s/it]
+                                    
+{'eval_loss': '0.1678', 'eval_runtime': '86.1', 'eval_samples_per_second': '1.533', 'eval_steps_per_second': '0.197', 'eval_entropy': '0.1683', 'eval_mean_token_accuracy': '0.942', 'eval_num_tokens': '4.597e+05', 'epoch': '0.6226'}
+ 31% 40/130 [24:01<48:04, 32.05s/it]
+100% 17/17 [01:20<00:00,  4.55s/it]
+{'loss': '0.1697', 'grad_norm': '0.1008', 'learning_rate': '0.0001543', 'entropy': '0.1717', 'mean_token_accuracy': '0.9396', 'num_tokens': '5.159e+05', 'epoch': '0.7004'}
+{'loss': '0.1697', 'grad_norm': '0.09363', 'learning_rate': '0.0001434', 'entropy': '0.1653', 'mean_token_accuracy': '0.9403', 'num_tokens': '5.731e+05', 'epoch': '0.7782'}
+{'loss': '0.1684', 'grad_norm': '0.112', 'learning_rate': '0.0001318', 'entropy': '0.1708', 'mean_token_accuracy': '0.9385', 'num_tokens': '6.282e+05', 'epoch': '0.856'}
+{'loss': '0.1874', 'grad_norm': '0.1014', 'learning_rate': '0.0001198', 'entropy': '0.1856', 'mean_token_accuracy': '0.9345', 'num_tokens': '6.851e+05', 'epoch': '0.9339'}
+ 46% 60/130 [34:28<37:00, 31.72s/it]
+  0% 0/17 [00:00<?, ?it/s]
+ 12% 2/17 [00:05<00:41,  2.77s/it]
+ 18% 3/17 [00:10<00:51,  3.67s/it]
+ 24% 4/17 [00:15<00:52,  4.04s/it]
+ 29% 5/17 [00:20<00:54,  4.53s/it]
+ 35% 6/17 [00:25<00:51,  4.64s/it]
+ 41% 7/17 [00:30<00:46,  4.63s/it]
+ 47% 8/17 [00:35<00:43,  4.86s/it]
+ 53% 9/17 [00:40<00:39,  4.93s/it]
+ 59% 10/17 [00:45<00:35,  5.09s/it]
+ 65% 11/17 [00:51<00:30,  5.09s/it]
+ 71% 12/17 [00:55<00:25,  5.03s/it]
+ 76% 13/17 [01:01<00:20,  5.13s/it]
+ 82% 14/17 [01:06<00:15,  5.23s/it]
+ 88% 15/17 [01:12<00:10,  5.32s/it]
+ 94% 16/17 [01:17<00:05,  5.34s/it]
+                                    
+{'eval_loss': '0.165', 'eval_runtime': '85.83', 'eval_samples_per_second': '1.538', 'eval_steps_per_second': '0.198', 'eval_entropy': '0.1701', 'eval_mean_token_accuracy': '0.9423', 'eval_num_tokens': '6.851e+05', 'epoch': '0.9339'}
+ 46% 60/130 [35:54<37:00, 31.72s/it]
+100% 17/17 [01:20<00:00,  4.52s/it]
+{'loss': '0.1598', 'grad_norm': '0.1614', 'learning_rate': '0.0001075', 'entropy': '0.1708', 'mean_token_accuracy': '0.9403', 'num_tokens': '7.344e+05', 'epoch': '1'}
+{'loss': '0.1503', 'grad_norm': '0.09997', 'learning_rate': '9.502e-05', 'entropy': '0.162', 'mean_token_accuracy': '0.9458', 'num_tokens': '7.901e+05', 'epoch': '1.078'}
+{'loss': '0.1444', 'grad_norm': '0.1049', 'learning_rate': '8.264e-05', 'entropy': '0.1484', 'mean_token_accuracy': '0.9476', 'num_tokens': '8.487e+05', 'epoch': '1.156'}
+{'loss': '0.1348', 'grad_norm': '0.1004', 'learning_rate': '7.052e-05', 'entropy': '0.1324', 'mean_token_accuracy': '0.9514', 'num_tokens': '9.053e+05', 'epoch': '1.233'}
+ 62% 80/130 [46:01<26:22, 31.65s/it]
+  0% 0/17 [00:00<?, ?it/s]
+ 12% 2/17 [00:05<00:41,  2.77s/it]
+ 18% 3/17 [00:10<00:51,  3.66s/it]
+ 24% 4/17 [00:15<00:52,  4.02s/it]
+ 29% 5/17 [00:20<00:54,  4.52s/it]
+ 35% 6/17 [00:25<00:51,  4.64s/it]
+ 41% 7/17 [00:30<00:46,  4.63s/it]
+ 47% 8/17 [00:35<00:43,  4.87s/it]
+ 53% 9/17 [00:40<00:39,  4.94s/it]
+ 59% 10/17 [00:46<00:35,  5.12s/it]
+ 65% 11/17 [00:51<00:30,  5.12s/it]
+ 71% 12/17 [00:56<00:25,  5.07s/it]
+ 76% 13/17 [01:01<00:20,  5.18s/it]
+ 82% 14/17 [01:07<00:15,  5.28s/it]
+ 88% 15/17 [01:12<00:10,  5.37s/it]
+ 94% 16/17 [01:18<00:05,  5.39s/it]
+                                    
+{'eval_loss': '0.1639', 'eval_runtime': '86.21', 'eval_samples_per_second': '1.531', 'eval_steps_per_second': '0.197', 'eval_entropy': '0.1457', 'eval_mean_token_accuracy': '0.9433', 'eval_num_tokens': '9.053e+05', 'epoch': '1.233'}
+ 62% 80/130 [47:27<26:22, 31.65s/it]
+100% 17/17 [01:20<00:00,  4.56s/it]
+{'loss': '0.1394', 'grad_norm': '0.1324', 'learning_rate': '5.887e-05', 'entropy': '0.1319', 'mean_token_accuracy': '0.9495', 'num_tokens': '9.639e+05', 'epoch': '1.311'}
+{'loss': '0.1613', 'grad_norm': '0.6873', 'learning_rate': '4.786e-05', 'entropy': '0.1639', 'mean_token_accuracy': '0.9418', 'num_tokens': '1.021e+06', 'epoch': '1.389'}
+{'loss': '0.1599', 'grad_norm': '0.1427', 'learning_rate': '3.765e-05', 'entropy': '0.163', 'mean_token_accuracy': '0.9434', 'num_tokens': '1.078e+06', 'epoch': '1.467'}
+{'loss': '0.1411', 'grad_norm': '0.1417', 'learning_rate': '2.841e-05', 'entropy': '0.1467', 'mean_token_accuracy': '0.9494', 'num_tokens': '1.138e+06', 'epoch': '1.545'}
+ 77% 100/130 [58:15<16:31, 33.03s/it]
+  0% 0/17 [00:00<?, ?it/s]
+ 12% 2/17 [00:05<00:41,  2.77s/it]
+ 18% 3/17 [00:10<00:51,  3.66s/it]
+ 24% 4/17 [00:15<00:52,  4.02s/it]
+ 29% 5/17 [00:20<00:54,  4.51s/it]
+ 35% 6/17 [00:25<00:50,  4.63s/it]
+ 41% 7/17 [00:29<00:46,  4.62s/it]
+ 47% 8/17 [00:35<00:43,  4.86s/it]
+ 53% 9/17 [00:40<00:39,  4.93s/it]
+ 59% 10/17 [00:45<00:35,  5.11s/it]
+ 65% 11/17 [00:51<00:30,  5.12s/it]
+ 71% 12/17 [00:56<00:25,  5.06s/it]
+ 76% 13/17 [01:01<00:20,  5.17s/it]
+ 82% 14/17 [01:06<00:15,  5.27s/it]
+ 88% 15/17 [01:12<00:10,  5.36s/it]
+ 94% 16/17 [01:17<00:05,  5.37s/it]
+                                     
+{'eval_loss': '0.1624', 'eval_runtime': '86.05', 'eval_samples_per_second': '1.534', 'eval_steps_per_second': '0.198', 'eval_entropy': '0.1521', 'eval_mean_token_accuracy': '0.9437', 'eval_num_tokens': '1.138e+06', 'epoch': '1.545'}
+ 77% 100/130 [59:41<16:31, 33.03s/it]
+100% 17/17 [01:20<00:00,  4.55s/it]
+{'loss': '0.1456', 'grad_norm': '0.1173', 'learning_rate': '2.029e-05', 'entropy': '0.1584', 'mean_token_accuracy': '0.9463', 'num_tokens': '1.194e+06', 'epoch': '1.623'}
+{'loss': '0.163', 'grad_norm': '0.1196', 'learning_rate': '1.34e-05', 'entropy': '0.1623', 'mean_token_accuracy': '0.9411', 'num_tokens': '1.25e+06', 'epoch': '1.7'}
+{'loss': '0.1683', 'grad_norm': '0.1562', 'learning_rate': '7.852e-06', 'entropy': '0.1673', 'mean_token_accuracy': '0.9404', 'num_tokens': '1.308e+06', 'epoch': '1.778'}
+{'loss': '0.1747', 'grad_norm': '0.133', 'learning_rate': '3.738e-06', 'entropy': '0.172', 'mean_token_accuracy': '0.9381', 'num_tokens': '1.363e+06', 'epoch': '1.856'}
+ 92% 120/130 [1:10:09<05:18, 31.84s/it]
+  0% 0/17 [00:00<?, ?it/s]
+ 12% 2/17 [00:05<00:41,  2.78s/it]
+ 18% 3/17 [00:10<00:51,  3.66s/it]
+ 24% 4/17 [00:15<00:52,  4.02s/it]
+ 29% 5/17 [00:20<00:54,  4.52s/it]
+ 35% 6/17 [00:25<00:50,  4.63s/it]
+ 41% 7/17 [00:29<00:46,  4.62s/it]
+ 47% 8/17 [00:35<00:43,  4.86s/it]
+ 53% 9/17 [00:40<00:39,  4.93s/it]
+ 59% 10/17 [00:45<00:35,  5.11s/it]
+ 65% 11/17 [00:51<00:30,  5.12s/it]
+ 71% 12/17 [00:56<00:25,  5.06s/it]
+ 76% 13/17 [01:01<00:20,  5.17s/it]
+ 82% 14/17 [01:06<00:15,  5.27s/it]
+ 88% 15/17 [01:12<00:10,  5.36s/it]
+ 94% 16/17 [01:17<00:05,  5.38s/it]
+                                       
+{'eval_loss': '0.1621', 'eval_runtime': '86.11', 'eval_samples_per_second': '1.533', 'eval_steps_per_second': '0.197', 'eval_entropy': '0.1483', 'eval_mean_token_accuracy': '0.9442', 'eval_num_tokens': '1.363e+06', 'epoch': '1.856'}
+ 92% 120/130 [1:11:35<05:18, 31.84s/it]
+100% 17/17 [01:20<00:00,  4.55s/it]
+{'loss': '0.1633', 'grad_norm': '0.1193', 'learning_rate': '1.117e-06', 'entropy': '0.1599', 'mean_token_accuracy': '0.9424', 'num_tokens': '1.422e+06', 'epoch': '1.934'}
+{'loss': '0.1474', 'grad_norm': '0.2511', 'learning_rate': '3.108e-08', 'entropy': '0.1459', 'mean_token_accuracy': '0.9485', 'num_tokens': '1.469e+06', 'epoch': '2'}
+100% 130/130 [1:16:30<00:00, 25.11s/it]
+  0% 0/17 [00:00<?, ?it/s]
+ 12% 2/17 [00:05<00:41,  2.76s/it]
+ 18% 3/17 [00:10<00:51,  3.64s/it]
+ 24% 4/17 [00:15<00:52,  4.00s/it]
+ 29% 5/17 [00:20<00:53,  4.50s/it]
+ 35% 6/17 [00:25<00:50,  4.62s/it]
+ 41% 7/17 [00:29<00:46,  4.61s/it]
+ 47% 8/17 [00:35<00:43,  4.85s/it]
+ 53% 9/17 [00:40<00:39,  4.93s/it]
+ 59% 10/17 [00:45<00:35,  5.10s/it]
+ 65% 11/17 [00:50<00:30,  5.11s/it]
+ 71% 12/17 [00:55<00:25,  5.05s/it]
+ 76% 13/17 [01:01<00:20,  5.17s/it]
+ 82% 14/17 [01:06<00:15,  5.27s/it]
+ 88% 15/17 [01:12<00:10,  5.36s/it]
+ 94% 16/17 [01:17<00:05,  5.38s/it]
+                                       
+{'eval_loss': '0.162', 'eval_runtime': '85.99', 'eval_samples_per_second': '1.535', 'eval_steps_per_second': '0.198', 'eval_entropy': '0.1486', 'eval_mean_token_accuracy': '0.9441', 'eval_num_tokens': '1.469e+06', 'epoch': '2'}
+100% 130/130 [1:17:56<00:00, 25.11s/it]
+100% 17/17 [01:20<00:00,  4.55s/it]
+{'train_runtime': '4676', 'train_samples_per_second': '0.439', 'train_steps_per_second': '0.028', 'train_loss': '0.1833', 'epoch': '2'}
+100% 130/130 [1:17:56<00:00, 35.97s/it]
+{
+  "model": "Qwen/Qwen3-4B-Instruct-2507",
+  "rank": 16,
+  "alpha": 32,
+  "epochs": 2.0,
+  "seed": 42,
+  "lr": 0.0002,
+  "max_len": 1024,
+  "gpu": "Tesla T4",
+  "train_examples": 1027,
+  "val_examples": 132,
+  "transformers": "5.24.1",
+  "trl": "1.20.0",
+  "precision": "fp16",
+  "peak_vram_gb": 3.91,
+  "train_seconds": 4676,
+  "final_eval_loss": 0.16204898059368134
+}

@@ -93,7 +93,7 @@ def load_meta(name):
 
 
 def result_files():
-    """outputs/ içindeki ölçüm dosyaları, çalıştırılma sırasıyla. Yarım kalanlar ve unutma testi hariç."""
+    """logs/eval/ içindeki ölçüm dosyaları, çalıştırılma sırasıyla. Yarım kalanlar ve unutma testi hariç."""
     found = []
     if not c.OUT_DIR.exists():
         return found
@@ -107,7 +107,7 @@ def result_files():
 
 
 def rebuild_summary():
-    """outputs/summary.csv dosyasını outputs/ içindeki bütün ölçümlerden baştan üretir."""
+    """logs/eval/summary.csv dosyasını logs/eval/ içindeki bütün ölçümlerden baştan üretir."""
 
     def fmt(x, scale=100):
         return "" if x is None else f"{scale * x:.1f}"

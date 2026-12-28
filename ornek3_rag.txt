@@ -1,0 +1,104 @@
+PROBLEM
+ A bridge is to be built in the shape of a parabolic arch with a span of 100 feet. The height of the arch, a distance of 40 feet from the center, is 10 feet. Find the height of the arch at its center. 
+
+DOGRU CEVAP \frac{250}{9} 
+
+GETIRILEN ORNEKLER 
+
+- A footbridge is in the shape of an arc of a circle. The bridge is 7 ft tall and 28 ft wide. What is the radius of the circle that contains the bridge? Round your answer to the nearest tenth.
+  COZUM To find the radius \( r \) of the circle that contains the footbridge, we use the relationship between the sagitta \( s \), chord length \( l \), and the radius \( r \). The sagitta is the height from the midpoint of the chord to the top of the arc. Given that the sagitta \( s = 7 \) feet and the ch ... 
+
+- What is the distance from the origin to the graph of $y=\sqrt{6x-x^{2}-9}$?
+  COZUM To find the distance from the origin to the graph of \( y = \sqrt{6x - x^2 - 9} \), we start by analyzing the expression under the square root. The expression inside the square root must be non-negative for \( y \) to be real. Therefore, we need to solve:
+
+\[ 6x - x^2 - 9 \geq 0 \]
+
+Rearrange the te ... 
+
+- What is the absolute maximum/minimum of the function $20p - 2p^2$?
+  COZUM To find the absolute maximum and minimum of the function \( f(p) = 20p - 2p^2 \), we start by noting that this is a quadratic function of the form \( f(p) = -2p^2 + 20p \). The coefficient of \( p^2 \) is negative, indicating that the parabola opens downward. Therefore, the function has an absolute  ... 
+
+MODELIN COZUMU
+ We are given a parabolic arch with:
+
+- Span = 100 feet (so the width from one end to the other is 100 feet),
+- At a distance of 40 feet from the center, the height is 10 feet.
+
+We are to find the height of the arch at its center.
+
+---
+
+### Step 1: Set up a coordinate system
+
+Place the parabola symmetric about the y-axis.
+
+- The center of the bridge is at the origin (0, 0), but since the arch is above the base, we place the vertex (highest point) at the center.
+- However, the height at 40 feet from center is 10 feet, so the arch is **below** the vertex if we place the vertex at the top.
+
+But actually, the arch is **above** the base, so we model it as a downward-opening parabola.
+
+Let the equation of the parabola be:
+
+$$
+y = -ax^2 + h
+$$
+
+where:
+- $ y $ is the height of the arch at a horizontal distance $ x $ from the center,
+- $ h $ is the height at the center (what we want to find),
+- $ a $ is a positive constant (since the parabola opens downward).
+
+We know that at $ x = 40 $, $ y = 10 $.
+
+So plug in $ x = 40 $, $ y = 10 $:
+
+$$
+10 = -a(40)^2 + h
+$$
+$$
+10 = -1600a + h
+$$
+
+We want to solve for $ h $, but we have two unknowns. However, we also know that the **span** is 100 feet, so the arch extends from $ x = -50 $ to $ x = 50 $.
+
+At $ x = \pm 50 $, the height $ y = 0 $ (since the arch touches the ground at the ends).
+
+So plug in $ x = 50 $, $ y = 0 $:
+
+$$
+0 = -a(50)^2 + h
+$$
+$$
+0 = -2500a + h
+$$
+$$
+h = 2500a
+$$
+
+Now substitute $ h = 2500a $ into the earlier equation:
+
+$$
+10 = -1600a + 2500a
+$$
+$$
+10 = 900a
+$$
+$$
+a = \frac{10}{900} = \frac{1}{90}
+$$
+
+Now plug back to find $ h $:
+
+$$
+h = 2500a = 2500 \cdot \frac{1}{90} = \frac{2500}{90} = \frac{250}{9} \approx 27.777\ldots
+$$
+
+Round to the nearest tenth:
+
+$$
+h \approx 27.8
+$$
+
+---
+
+Answer: 27.8

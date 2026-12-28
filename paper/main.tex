@@ -1,0 +1,288 @@
+\documentclass[conference]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{url}
+\usepackage{listings}
+\usepackage[hidelinks]{hyperref}
+
+% Every number below comes from generated/numbers.tex, written by src/generate_figures.py from logs/.
+\input{generated/numbers.tex}
+\input{meta.tex}
+
+\begin{document}
+
+\title{QLoRA Fine-Tuning versus Few-Shot Prompting and Retrieval for Mathematical Problem Solving with Qwen3-4B under a Fixed Token Budget}
+
+\author{\IEEEauthorblockN{Ceyda Ceyhan}
+\IEEEauthorblockA{Department of Computer Engineering, Sivas University of Science and Technology\\
+Student no.\ 250110006\AuthorEmail\\
+Code and logs at \url{\RepoURL}}}
+
+\maketitle
+
+\begin{abstract}
+Small language models often know how to solve a competition-style math problem but run out of tokens before they write the answer. We compare ways of adapting Qwen3-4B-Instruct-2507 to such problems under a fixed budget of 900 generated tokens. The conditions are zero-shot prompting, three-example prompting, retrieval of three similar solved problems, and QLoRA fine-tuning on \TrainExamples{} short solutions from OpenMathReasoning-mini. Every condition runs in Ollama on a 16 GB laptop and is scored with SymPy on a \TestN-problem test set built with a template-based split. Prompting and retrieval move accuracy from \AccZero\% to at most \AccRag\% (\PRag). The QLoRA model reaches \AccQlora\% (95\% CI \CIloQlora--\CIhiQlora), a gain of \GainQlora{} points with \OnlyQloraB{} problems gained and \OnlyQloraA{} lost (\PQlora). Most of this gain comes from finishing on time. Truncated answers fall from \TruncZero\% to \TruncQlora\%, and the base model had been cut off on \GainedWereTrunc{} of the \OnlyQloraB{} gained problems. With 2,048 tokens the base model reaches \AccTwok\%, not significantly above the QLoRA model at 900 tokens (\PQloraVsTwok), and the QLoRA model writes \TokSaving\% fewer tokens on average. Retrieval adds nothing on top of fine-tuning. The price of shorter solutions is a higher share of confident wrong answers. The deployed 4-bit build also scores above both the 8-bit build and the merged fp16 model in transformers (\AccQeight\% and \AccHf\%), so quantization cost no accuracy. Training used at most \PeakVram{} GB of GPU memory.
+\end{abstract}
+
+\begin{IEEEkeywords}
+QLoRA, parameter-efficient fine-tuning, retrieval-augmented generation, few-shot prompting, mathematical reasoning, small language models
+\end{IEEEkeywords}
+
+\section{Introduction}
+
+A model with four billion parameters runs on a laptop, which makes it attractive for local tutoring tools. On competition mathematics its weak point is often not missing knowledge. In a first run on 20 validation problems, the base model solved all 10 problems it finished, and the other 10 had been cut off by the token budget in the middle of the reasoning. The gap is one of behaviour. The model writes long, exploratory solutions and the budget runs out before the final line.
+
+The goal of the project was written as one measurable sentence before any training. \emph{A QLoRA fine-tuned Qwen3-4B model with retrieval improves final-answer accuracy on our \TestN-problem test set by at least 8 percentage points over the zero-shot base model at the same 900-token budget, running in Ollama.} The observed gain is \GainQloraRag{} points.
+
+The choice between fine-tuning and retrieval follows from where the gap lies. Retrieval adds knowledge to the prompt and fine-tuning changes how the model writes. Since the gap looked like a format and length problem, QLoRA was the main method. Retrieval and few-shot prompting were kept as separate conditions so that the knowledge explanation and the cheaper prompting route were tested rather than assumed away.
+
+The report makes four contributions. First, a comparison of seven conditions on the same held-out test set with paired significance tests. Second, evidence that the QLoRA gain is mostly a length effect, measured through truncation rates and a 2,048-token run of the base model. Third, an error analysis of all \ErrTotal{} test problems the QLoRA model gets wrong. Fourth, measurements of the deployed model, covering the Hugging Face against Ollama gap, the Q4 against Q8 gap and an out-of-domain forgetting test.
+
+\section{Related Work}
+
+LoRA freezes the pretrained weights and learns a low-rank update for selected weight matrices, so only a small fraction of the parameters is trained~\cite{hu2022lora}. It belongs to the family of parameter-efficient methods that started with adapter layers~\cite{houlsby2019adapters}. QLoRA keeps the frozen base model in 4-bit NormalFloat (NF4), quantizes the quantization constants a second time and pages the optimizer states, which brings fine-tuning of billion-parameter models onto a single consumer GPU~\cite{dettmers2023qlora}.
+
+Prompt-based adaptation needs no training. Few-shot prompting places solved examples in the context~\cite{brown2020fewshot}, and chain-of-thought prompting asks the model to write intermediate steps~\cite{wei2022cot}. Our system prompt already asks for short steps, so the few-shot condition tests whether examples add anything beyond that instruction. Retrieval-augmented generation fetches relevant documents and conditions the answer on them~\cite{lewis2020rag}. For mathematics the natural documents are solved problems similar to the query, found with sparse ranking such as BM25~\cite{robertson2009bm25} or dense embeddings such as BGE-M3~\cite{chen2024bgem3} and Qwen3 Embedding~\cite{zhang2025qwen3emb}.
+
+Ovadia et al.~\cite{ovadia2023finetuning} compared fine-tuning and retrieval for injecting factual knowledge and found retrieval stronger for facts. Our setting is the opposite case, where the model has the knowledge but lacks a habit. Snell et al.~\cite{snell2024testtime} show that test-time compute can matter as much as model size, which is why we also give the base model a larger budget. Biderman et al.~\cite{biderman2024lora} find that LoRA forgets less than full fine-tuning but still forgets, which motivates our out-of-domain test. The training data comes from OpenMathReasoning, a large set of model-written solutions to forum problems released with the AIMO-2 winning entry~\cite{moshkov2025aimo2}.
+
+\section{Models and Data Preparation}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{generated/fig_pipeline.pdf}
+\caption{Pipeline. The data is split by template key before any cleaning, the adapter is trained on a T4 and deployed through llama.cpp to Ollama, and all five conditions are graded by the same SymPy checker on the same test set.}
+\label{fig:pipeline}
+\end{figure*}
+
+Figure~\ref{fig:pipeline} gives an overview of the pipeline.
+
+\subsection{Base model}
+The base model is Qwen3-4B-Instruct-2507~\cite{qwen2025card,yang2025qwen3}. Its Hugging Face model card lists 4.0 billion parameters (3.6 billion without embeddings), 36 layers, grouped-query attention with 32 query and 8 key-value heads, a native context length of 262,144 tokens and the Apache 2.0 license. This release supports only the non-thinking mode, so it answers without a separate reasoning block. Our training targets contain no thinking traces either, which keeps training and inference in the same mode. For inference we use the official Ollama build \texttt{qwen3:4b-instruct-2507-q4\_K\_M}.
+
+\subsection{Dataset, license and filtering}
+All problems come from \nolinkurl{unsloth/OpenMathReasoning-mini}~\cite{unsloth2025omrmini}, a 19,252-row subset of \nolinkurl{nvidia/OpenMathReasoning}~\cite{nvidia2025omr}. Both are released under CC BY 4.0, and our copy was downloaded on 2 December 2026. The problems were collected from the Art of Problem Solving forums and the MATH training set, and the solutions were written by large reasoning models~\cite{moshkov2025aimo2}. We kept only the final solution text and dropped the thinking traces. The checker needs a final answer that SymPy can parse, so only the 11,239 rows whose answer converts to a number or closed-form expression were kept, and of those only the 10,978 whose answer agrees with the end of the written solution.
+
+\subsection{Splits and leakage control}
+The split was made before any cleaning, and the test split was not looked at again until the final runs. Forum problems often come in families that differ only in their numbers, so a random split would put near-copies on both sides. Every problem was therefore reduced to a template key by replacing each number with \#, and all problems sharing a key went to the same split. Table~\ref{tab:splits} lists the splits. The retrieval bank keeps solved problems of at most 1,500 characters whose key appears in no other split. A cleaning step after the split removed leftover generation phrases such as ``Here is the clean version of the final correct solution'' from the training targets. Because OpenMathReasoning may be part of Qwen3's pretraining data, we also built 50 fresh problems from templates we wrote ourselves, with answers computed by code.
+
+\begin{table}[t]
+\centering
+\caption{Data splits, counted from the files in \texttt{data/}.}
+\label{tab:splits}
+\footnotesize
+\input{generated/tab_splits.tex}
+\end{table}
+
+Training examples were formatted with the tokenizer's own chat template through \texttt{apply\_chat\_template}. Examples longer than 1,024 tokens after formatting were dropped, which left \TrainExamples{} training and \ValExamples{} validation examples for the loss. These solutions would not fit the 900-token answer budget anyway. Evaluation uses every validation and test problem.
+
+Before training we read 50 random training examples. None had an answer that disagreed with its solution and none contained a thinking trace. Three contained the generation phrases mentioned above, which led to the cleaning step, and ten reached the right answer with thin reasoning.
+
+\section{Methodology and Resource Management}
+
+\subsection{Prompting conditions}
+All conditions share one system prompt, ``Solve the problem in short steps. End with one line: 'Answer: \textless result\textgreater'.''. In the zero-shot condition the user turn is the problem alone. The few-shot condition adds the three shortest training solutions as earlier user and assistant turns.
+
+\subsection{Retrieval}
+Each bank entry is one problem with its full solution, short enough to be a single chunk, so no further chunking is needed. The retriever embeds the bank once, ranks entries by cosine similarity to the query and prepends the top three to the problem, followed by ``Now solve this problem.''. Before any answer was generated we compared two embedding models (BGE-M3 and \texttt{qwen3-embedding:0.6b}) and three ranking methods (dense, BM25 and reciprocal-rank fusion of the two) on a separate benchmark (Section~\ref{sec:retrieval}). Dense ranking with \texttt{qwen3-embedding:0.6b} was chosen.
+
+\subsection{QLoRA fine-tuning}
+The adapter was trained with TRL's \texttt{SFTTrainer} and PEFT on transformers \Transformers{} and TRL \Trl{}. Each example is a prompt (system prompt and problem) and a completion (the cleaned solution ending in an Answer line), and the loss is computed on completion tokens only. LoRA is applied to all seven linear projections of every block, which gives 33,030,144 trainable parameters, 0.82\% of the model. Table~\ref{tab:hparams} lists the settings. Three runs varied the rank and the number of epochs, and the run with the lowest validation loss was kept.
+
+\begin{table}[t]
+\centering
+\caption{QLoRA settings shared by all runs.}
+\label{tab:hparams}
+\footnotesize
+\begin{tabular}{@{}ll@{}}
+\toprule
+Setting & Value \\
+\midrule
+Base weights & NF4, double quantization, fp16 compute \\
+LoRA & $r \in \{8, 16\}$, $\alpha = 2r$, dropout 0.05, all linear layers \\
+Optimizer & paged AdamW 8-bit, lr $2\times10^{-4}$, cosine, 3\% warm-up \\
+Batch & micro-batch 2, accumulation 8 (effective 16) \\
+Sequence length & 1,024 tokens, gradient checkpointing \\
+Epochs and seed & 1 or 2 epochs, seed 42 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Fitting the 12 GB budget}
+Training ran on a free Google Colab T4 with 16 GB, which has no bf16 support, hence fp16 compute. The peak allocated GPU memory was \PeakVram{} GB, well below the 12 GB of the lab GPUs, so the same configuration runs there unchanged. The 4-bit base weights, gradient checkpointing and the paged 8-bit optimizer keep memory low. A run of two epochs took \TrainMinBest{} minutes. All inference ran on a MacBook Air M4 with 16 GB of unified memory, where the Q4\_K\_M model takes about 2.5 GB and leaves room for an 8,192-token context and the embedding model.
+
+\subsection{Deployment in Ollama}
+Following the course guide, the adapter was merged into the bf16 base model on the CPU rather than into 4-bit weights. The merged model was converted to a 16-bit GGUF file with llama.cpp's \texttt{convert\_hf\_to\_gguf.py} and quantized with \texttt{llama-quantize} to Q4\_K\_M, the format of the base model's Ollama build, and to Q8\_0. The Modelfile was derived from the base model's own Ollama Modelfile, so the chat template and stop tokens are exactly those of Qwen3. Only the \texttt{FROM} line changed, and temperature 0, an 8,192-token context and the system prompt were added. The 8-bit build uses the same file with a different \texttt{FROM} line. We used Ollama \OllamaVersion.
+
+\begin{lstlisting}[basicstyle=\scriptsize\ttfamily,breaklines=true,columns=fullflexible,frame=single,framesep=2pt]
+FROM ./mathci-Q4_K_M.gguf
+TEMPLATE """..."""  # unchanged from qwen3:4b-instruct-2507-q4_K_M
+PARAMETER stop <|im_start|>
+PARAMETER stop <|im_end|>
+PARAMETER temperature 0
+PARAMETER num_ctx 8192
+SYSTEM """Solve the problem in short steps. End with one line: 'Answer: <result>'."""
+\end{lstlisting}
+
+\section{Evaluation Protocol}
+
+Every Ollama run used temperature 0, seed 0, an 8,192-token context and a budget of 900 generated tokens. The budget is the same for all conditions, so no condition can win by writing more. One extra run gives the base model 2,048 tokens to measure what the budget costs. Hyperparameters and the retrieval setup were chosen on the validation split, and each condition was run once on the test split.
+
+The checker reads the last Answer line, falling back to a boxed expression or a final sentence when the line is missing. SymPy then decides whether the answer and the reference are symbolically equal~\cite{meurer2017sympy}, so 1/2, 0.5 and \verb|\frac{1}{2}| count as the same answer. When the reference is a decimal rounded to three or more places, the model's answer is rounded to the same number of places first.
+
+We report accuracy with a 95\% bootstrap confidence interval from 1,000 resamples~\cite{efron1979}, the truncation rate (outputs that hit the budget, plus outputs Ollama stopped because the model kept repeating itself) and the mean number of generated tokens. A finished output with a wrong answer is called a confident wrong answer. It is the closest analogue of hallucination in this task, because the model states a false final result. Two conditions are compared on the same problems with McNemar's exact test~\cite{mcnemar1947,dietterich1998}. With 200 problems and about 50 discordant pairs, a gap of roughly 8 points is needed before chance becomes an unlikely explanation.
+
+General ability is measured with \GenN{} out-of-domain multiple-choice questions answered with a single letter. Every table, figure and number in this paper is regenerated from the raw logs in the repository by \texttt{src/generate\_figures.py}.
+
+\section{Results}
+
+\subsection{Main comparison}
+Table~\ref{tab:ablation} is the ablation on the \TestN{} test problems. Few-shot prompting and retrieval do not change accuracy significantly (\PFew{} and \PRag). Fine-tuning does. The QLoRA model solves \OkQlora{} problems against \OkZero{} for the zero-shot base model, gaining \OnlyQloraB{} and losing \OnlyQloraA{} (\PQlora). With retrieval added the QLoRA model scores \AccQloraRag\%, which meets the project goal of an 8-point gain by a wide margin (+\GainQloraRag{} points) but is not better than QLoRA alone (\OnlyQloraVsQloraRagB{} gained, \OnlyQloraVsQloraRagA{} lost, \PQloraVsQloraRag).
+
+\begin{table*}[t]
+\centering
+\caption{Ablation on the \TestN-problem test set. Accuracy with 95\% bootstrap CI, share of truncated outputs, mean generated tokens, and the paired comparison with the zero-shot base model (problems gained / lost, exact McNemar $p$). All runs use a 900-token budget except the 2,048-token row.}
+\label{tab:ablation}
+\footnotesize
+\input{generated/tab_ablation.tex}
+\end{table*}
+
+Figure~\ref{fig:outcomes} splits every condition into correct, finished but wrong, and truncated answers. The base model leaves more than half of the problems unfinished under every prompt. The QLoRA model moves most of that mass to the correct column.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{generated/fig_outcomes.pdf}
+\caption{Outcome of each test problem per condition. Fine-tuning turns truncated answers into correct ones and adds some finished but wrong ones.}
+\label{fig:outcomes}
+\end{figure}
+
+\subsection{The gain is mostly a length effect}
+Of the \OnlyQloraB{} problems the QLoRA model gains, the base model had been truncated on \GainedWereTrunc. Giving the base model 2,048 tokens instead of 900 raises its accuracy from \AccZero\% to \AccTwok\% with \OnlyTwokB{} problems gained and none lost, so the budget alone costs the base model \BudgetCost{} points. The QLoRA model at 900 tokens comes within reach of that number. Its accuracy is not significantly different from the base model at 2,048 tokens (\OnlyQloraVsTwokA{} against \OnlyQloraVsTwokB{} problems, \PQloraVsTwok), while it writes \TokQlora{} tokens on average against \TokTwok. Figure~\ref{fig:tokens} shows the whole length distribution, and Fig.~\ref{fig:example} a typical case. Asked ``\ExampleProblem'', the base model recounts the letters of the word several times, loses track and is cut off. With 2,048 tokens it reaches the answer after \ExampleTwokTokens{} tokens. The QLoRA model applies the formula for permutations with repetition and is done in about a quarter of that.
+
+\begin{figure*}[t]
+\centering
+\input{generated/example.tex}
+\caption{The same test problem answered by the base model and the QLoRA model at the 900-token budget (reference answer \ExampleGold). Raw outputs from the logs, with non-ASCII arrows and dashes shown as ASCII.}
+\label{fig:example}
+\end{figure*}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{generated/fig_tokens.pdf}
+\caption{Cumulative distribution of generated tokens on the test set. The base model's outputs at the 900-token budget are the same text cut at 900.}
+\label{fig:tokens}
+\end{figure}
+
+The shorter solutions are not free. The QLoRA model finishes \FinQlora{} answers and \FinWrongQlora{} of them are wrong, a precision of \FinPrecQlora\%. The base model with 2,048 tokens finishes \FinTwok{} answers with \FinWrongTwok{} wrong (\FinPrecTwok\%). The fine-tuned model has learned to commit to an answer sooner, and sometimes it commits too soon. Section~\ref{sec:errors} looks at these cases.
+
+Table~\ref{tab:sources} breaks accuracy down by problem source. In percentage points the largest change is on olympiad problems. There the QLoRA model solves \OlyQlora{} of \OlyN{} against \OlyZero{} for the base model at 900 tokens, and it even beats the base model at 2,048 tokens (\OlyTwok).
+
+\begin{table}[t]
+\centering
+\caption{Problems solved by source on the test set.}
+\label{tab:sources}
+\footnotesize
+\input{generated/tab_sources.tex}
+\end{table}
+
+\subsection{Hugging Face model against the Ollama builds}
+\label{sec:hf}
+Table~\ref{tab:hf} compares the merged model in Hugging Face transformers with the two Ollama builds on the same test problems. The transformers run used a T4 in fp16, the same prompt, greedy decoding and batches of 16. It scores \AccHf\%. The Q8\_0 build cannot be told apart from it (\OnlyHfVsQeightB{} problems gained, \OnlyHfVsQeightA{} lost, \PHfVsQeight). The Q4\_K\_M build scores higher than the fp16 model (\OnlyHfVsQloraB{} gained, \OnlyHfVsQloraA{} lost, \PHfVsQlora) and higher than the Q8\_0 build (\OnlyQloraVsQeightA{} against \OnlyQloraVsQeightB, \PQloraVsQeight). Quantizing to 4 bits therefore cost no accuracy here. If anything the 4-bit build is the outlier, and mostly because it is truncated less often (\TruncQlora\% against \TruncHf\% and \TruncQeight\%). Of the \OnlyQloraVsQeightA{} problems only Q4\_K\_M solves, the Q8\_0 build was truncated on \QfourOnlyQeightTrunc.
+
+We can offer two explanations but test neither. The adapter was trained on top of NF4 weights, so a 4-bit model may be closer to the condition it learned in than a near-lossless one. Running the NF4 base model with the unmerged adapter would check this directly. Alternatively, small numerical differences change the path of a long greedy decode, and one greedy run per model cannot separate that from a systematic effect. The batched fp16 decoding on a different GPU adds its own small numerical differences. For the main result the choice of build matters little. Even the lowest of the three QLoRA scores, \AccQeight\%, is \GainQeight{} points above the zero-shot base model.
+
+\begin{table}[t]
+\centering
+\caption{The same QLoRA model in Hugging Face transformers and in Ollama, on the same \TestN{} test problems.}
+\label{tab:hf}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\input{generated/tab_hf_ollama.tex}
+\end{table}
+
+\subsection{Retrieval quality}
+\label{sec:retrieval}
+Retrieval was measured on its own with \RetQueries{} queries, each a reworded version of one bank problem, by Recall@3 and mean reciprocal rank (Table~\ref{tab:retrieval}). Dense ranking with \texttt{qwen3-embedding:0.6b} found the source problem in the top three for \RetRecall{} of the queries. This benchmark measures how well the retriever finds a paraphrase. Because of the template split, test problems have no paraphrase in the bank, so what retrieval returns at test time are problems on the same topic. That explains why good retrieval scores did not turn into accuracy. The extra context also costs budget. Of the \OnlyRagA{} test problems the base model lost when retrieval was added, \RagLostTrunc{} were truncated under retrieval. With the QLoRA model, retrieval raised the number of finished wrong answers from \FinWrongQlora{} to \FinWrongQloraRag, a sign that topical neighbours sometimes pull a confident model toward the wrong method. On the validation split we had seen the same pattern, including one case where the model copied a rounding instruction from a retrieved example.
+
+\begin{table}[t]
+\centering
+\caption{Retrieval benchmark on the solved-problem bank ($k=3$).}
+\label{tab:retrieval}
+\footnotesize
+\input{generated/tab_retrieval.tex}
+\end{table}
+
+\subsection{Training runs}
+Figure~\ref{fig:loss} shows training and validation loss for the three runs and Table~\ref{tab:runs} their final values. Validation loss falls in every run and flattens in the second epoch without rising again, so there is no sign of memorization. Rank 16 with two epochs reached the lowest validation loss, \BestValLoss, and was selected. An earlier run with the same settings and seed reached 0.1619, so the training is reproducible to the fourth decimal.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{generated/fig_loss.pdf}
+\caption{Training loss (left) and validation loss (right) of the three QLoRA runs. The validation set has \ValExamples{} examples.}
+\label{fig:loss}
+\end{figure*}
+
+\begin{table}[t]
+\centering
+\caption{Fine-tuning runs. Final losses, training time on a T4 and peak GPU memory.}
+\label{tab:runs}
+\footnotesize
+\input{generated/tab_runs.tex}
+\end{table}
+
+\subsection{Forgetting, validation split and fresh problems}
+On the \GenN{} out-of-domain questions the base model answers \GenBase{} correctly and the QLoRA model \GenQlora. All \GenLost{} changes are losses, but with \GenN{} questions the drop is not significant (\PGen). We read it as a small sign of forgetting worth watching rather than as a measured effect.
+
+Table~\ref{tab:valfresh} lists the runs on the validation split and on the fresh problems. On the validation split the QLoRA model scores \ValQlora\% against \ValZero\% for the zero-shot base model (\OnlyValQloraB{} gained, \OnlyValQloraA{} lost, \PValQlora), the same picture as on the test set. One validation answer was stopped by Ollama because the model kept repeating itself, and it counts as truncated.
+
+The fresh problems turned out to be easy for both models. The base model solves \FreshZero\% and the QLoRA model \FreshQlora\% (\PFreshQlora), and almost nothing is truncated. Both models can therefore solve problems they cannot have seen in training, and fine-tuning did not hurt on problems from another source. Because the fresh set is easier than the test set, it cannot show whether part of the test score comes from memorized forum problems. On these short problems the QLoRA model wrote longer answers than the base model (\FreshQloraTok{} against \FreshZeroTok{} tokens on average). It seems to have learned the typical length of its training solutions rather than a rule to be brief.
+
+\begin{table}[t]
+\centering
+\caption{Validation split and the 50 fresh problems built from our own templates.}
+\label{tab:valfresh}
+\footnotesize
+\input{generated/tab_valfresh.tex}
+\end{table}
+
+\section{Error Analysis}
+\label{sec:errors}
+We read all \ErrTotal{} test problems the QLoRA model gets wrong and gave each one category (Table~\ref{tab:errors}). The annotations are stored with the logs. \ErrTrunc{} answers were truncated and \ErrFinished{} finished with a wrong answer.
+
+\begin{table}[t]
+\centering
+\caption{Categories of the \ErrTotal{} wrong QLoRA answers on the test set, with the number the base model solves when given 2,048 tokens.}
+\label{tab:errors}
+\footnotesize
+\input{generated/tab_errors.tex}
+\end{table}
+
+Among the truncated answers, \ErrEnum{} were still enumerating cases or trying values one by one when the budget ran out, \ErrDeriv{} were in the middle of a long derivation and \ErrFinal{} had reached the last step. Only \ErrLoop{} was a degenerate repetition loop. The base model at 900 tokens was also truncated on \ErrTruncCutZero{} of these problems, so they are the long problems of the test set. With 2,048 tokens the base model solves \ErrTruncSolvedTwok{} of them, so a larger budget would help the QLoRA model as well.
+
+The finished wrong answers fall into five groups. In \ErrSetup{} cases the model misread the problem or set it up wrongly. One answer took the hypotenuse of a right triangle as the sum of two radii, and another counted 15 possible teams instead of the matches between them. Another \ErrSlip{} answers had the right approach and a calculation slip, such as taking $\lfloor 2003/91 \rfloor$ as 21 although $91\cdot22=2002$. In \ErrClaim{} answers the model stated a result it never derived, for example ``By systematically listing and counting the elements, we find that the 100th smallest element is'' 448, with no list anywhere in the answer. One answer recalled a wrong closed form for $\sum H_n^2/n^2$ and then invented a check that confirmed it. The remaining \ErrRef{} cases are disputable. In one the model gives 0.254, the exact binomial probability, while the reference 0.253 uses the Poisson approximation. In the other the value equals the reference but is not written as the mixed number the problem asked for.
+
+The base model with 2,048 tokens solves \ErrFinSolvedTwok{} of the \ErrFinished{} finished wrong answers. These are problems the base model can solve when it takes its time, so the fine-tuned model's errors on them come from committing to an answer too early rather than from missing knowledge. That is the main failure mode fine-tuning introduced.
+
+\section{Discussion, Limitations and Harms}
+
+The results answer the guide's question of whether fine-tuning was needed. A good prompt did not deliver the gain. Three solved examples, in the prompt or retrieved, leave the model's habit of writing long solutions unchanged, and only fine-tuning changed it. The same effect can be bought with more tokens, so the practical value of fine-tuning here is efficiency. The QLoRA model reaches the accuracy of the base model at 2,048 tokens with \TokSaving\% fewer generated tokens, and on a laptop the waiting time grows with every token.
+
+Several limitations apply. Each condition was run once with greedy decoding, and the three training runs share one seed, so the confidence intervals reflect test-set sampling only. The test set has 200 problems, enough for the large effects here but not for differences of a few points. The training targets were written by other models, and ten of 50 inspected examples had thin reasoning, which may teach the model to skip steps. The 60 retrieval queries were drafted with the help of an AI assistant (see the statement below), and queries written that way may favour an embedding model trained on similar text. The forgetting test has only 40 questions. The checker can misjudge answers in unusual forms, as two disputable cases in the error analysis show. Finally, the 4-bit build scored higher than both the 8-bit build and the fp16 model, and Section~\ref{sec:hf} can only offer hypotheses for this. Repeated runs with sampling, and a run of the NF4 base with the adapter, would be needed to settle it.
+
+The main harm is false confidence. The fine-tuned model ends every solution with a clean Answer line, also when it is wrong, and \FinWrongQlora{} of its \FinQlora{} finished answers are wrong. A student who uses it as a tutor or answer key could accept a wrong result because it looks certain. The model should be presented as a practice aid with visible reasoning, not as a source of verified answers, and it should not be used for graded work.
+
+\section{Conclusion}
+For a 4-billion-parameter model on competition mathematics under a fixed 900-token budget, QLoRA fine-tuning on about a thousand short solutions raised test accuracy from \AccZero\% to \AccQlora\%, while three-example prompting and retrieval changed little. The gain comes mostly from teaching the model to finish within the budget. It matches the base model given more than twice the tokens, at the cost of more confident wrong answers. Training fits in under 4 GB of GPU memory and the model runs in Ollama on a laptop. A next step is to reward checking as well as brevity, for instance by training on solutions that verify their result, and to repeat the evaluation with several seeds.
+
+\section*{Reproducibility}
+The repository at \url{\RepoURL} contains all code, the data splits, the Modelfile, pinned requirements for the Mac and the training machine, and the raw logs. \texttt{logs/eval/} holds one JSON line per test problem with the raw model output and its grade for every run, \texttt{logs/train/} the loss history and settings of every fine-tuning run, \texttt{logs/retrieval/} the retrieval benchmark and \texttt{logs/error\_analysis/} the error categories. \texttt{python src/generate\_figures.py} regenerates every table, figure and number in this paper from these logs. Training used seed 42 and evaluation temperature 0 with seed 0. The SHA-256 of the Q4\_K\_M GGUF file begins with \ShaQfour. The adapter, the GGUF files and the logs are archived on Zenodo\ZenodoDOI.
+
+\section*{Use of AI Tools}
+An AI assistant (Claude) was used to help write and debug the code, to draft the 60 retrieval queries and to help edit this report. The author checked the code, ran every experiment and is responsible for the content.
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+
+\end{document}

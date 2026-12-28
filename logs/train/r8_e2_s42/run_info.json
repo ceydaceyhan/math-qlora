@@ -1,0 +1,19 @@
+{
+  "model": "Qwen/Qwen3-4B-Instruct-2507",
+  "rank": 8,
+  "alpha": 16,
+  "epochs": 2.0,
+  "seed": 42,
+  "lr": 0.0002,
+  "max_len": 1024,
+  "gpu": "Tesla T4",
+  "train_examples": 1027,
+  "val_examples": 132,
+  "transformers": "5.24.1",
+  "trl": "1.20.0",
+  "precision": "fp16",
+  "peak_vram_gb": 3.77,
+  "train_seconds": 4663,
+  "final_eval_loss": 0.16357207298278809,
+  "source": "parsed from colab_2026-12-22_r8_e2_and_r16_e1.txt"
+}

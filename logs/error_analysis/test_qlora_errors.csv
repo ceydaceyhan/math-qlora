@@ -1,0 +1,70 @@
+id,outcome,category,note
+omr-03077,finished,Misread problem or wrong setup,took the hypotenuse as the sum of two radii instead of using the Pythagorean relation of the diameters
+omr-03758,finished,Misread problem or wrong setup,wrote N + M = 76 and ignored that a team meets 3 division rivals and 4 other teams
+omr-11662,finished,Misread problem or wrong setup,counted the 15 possible teams instead of the matches between disjoint teams
+omr-11111,finished,Misread problem or wrong setup,chose seats for the women without enforcing the no-two-adjacent condition
+omr-01261,finished,Misread problem or wrong setup,replaced [n sin x]/n by floor(sin x)
+omr-10513,finished,Misread problem or wrong setup,treated 10^27/3 as a string of 27 threes and dropped the +2/3 carry
+omr-06698,finished,Calculation slip,expanded x - 1 < (x - 1)^2 to x^2 - 3x > 0 instead of (x - 1)(x - 2) > 0
+omr-07047,finished,Calculation slip,took floor(2003/91) as 21 although 91 x 22 = 2002
+omr-12599,finished,Calculation slip,evaluated 0.2 x 835/166 as 0.9994 instead of 1.006 and stopped one step early
+omr-07419,finished,Calculation slip,checked 2 + 4 > 4 as false and missed the triangle (2 4 4)
+omr-11420,finished,Calculation slip,completed the square to 5/4 instead of 1/4 and then answered 2 after deriving a maximum of 9
+omr-00079,finished,Unsupported claim or skipped step,stated that testing small values gives 1089 without showing any test
+omr-00097,finished,Unsupported claim or skipped step,claimed systematic listing gives 448 without listing anything
+omr-05811,finished,Unsupported claim or skipped step,wrote that further simplification shows the limit is 4 without doing it
+omr-16693,finished,Unsupported claim or skipped step,gave a parity argument that contradicts its own answer of one click
+omr-09165,finished,Unsupported claim or skipped step,turned an upper bound on the increments into an equality and concluded L = 2
+omr-01332,finished,Unsupported claim or skipped step,claimed a single favourable placement of eight knights on a 2x2 block
+omr-11532,finished,Wrong recalled result,quoted the sum of H_n^2/n^2 as 2 zeta(4) and invented a check that confirms it
+omr-09018,finished,Reference or format issue,answered 0.254 which is the exact binomial value while the reference 0.253 uses the Poisson approximation
+omr-12030,finished,Reference or format issue,value equals the reference but 1 + 2012^2/2013 is not the mixed number the problem asked for
+omr-07345,truncated,Truncated during case enumeration or trial values,testing candidate roots one by one
+omr-03377,truncated,Truncated during case enumeration or trial values,testing divisors of 1771 then restarting
+omr-02955,truncated,Truncated during case enumeration or trial values,checking a = 1 2 3 ... for integer solutions
+omr-05986,truncated,Truncated during case enumeration or trial values,summing cases a = 0 1 2 3
+omr-02796,truncated,Truncated during case enumeration or trial values,counting powers k^m case by case
+omr-07997,truncated,Truncated during case enumeration or trial values,testing N = 18 19 20 21
+omr-08278,truncated,Truncated during case enumeration or trial values,computing f(n) for successive n
+omr-02326,truncated,Truncated during case enumeration or trial values,testing primes p with large powers
+omr-05489,truncated,Truncated during case enumeration or trial values,trying numeric values of the variables
+omr-08735,truncated,Truncated during case enumeration or trial values,testing candidate integer roots
+omr-04108,truncated,Truncated during case enumeration or trial values,checking x = 1 2 3
+omr-03736,truncated,Truncated during case enumeration or trial values,trying n values
+omr-03078,truncated,Truncated during case enumeration or trial values,cases on c
+omr-18690,truncated,Truncated during case enumeration or trial values,testing c = 1 ... 9
+omr-07549,truncated,Truncated during case enumeration or trial values,listing divisors k
+omr-17761,truncated,Truncated during case enumeration or trial values,testing x = 1 ... 8
+omr-07732,truncated,Truncated during case enumeration or trial values,cases a = 0 ... 5
+omr-03069,truncated,Truncated during case enumeration or trial values,residue cases mod 4
+omr-07235,truncated,Truncated during case enumeration or trial values,testing digit pairs a b
+omr-05444,truncated,Truncated during case enumeration or trial values,evaluating small x
+omr-02917,truncated,Truncated during case enumeration or trial values,computing sequence terms one by one
+omr-03923,truncated,Truncated during case enumeration or trial values,factoring repunits one by one
+omr-06018,truncated,Truncated at the final step,cut right after the final sum
+omr-03161,truncated,Truncated at the final step,cut while evaluating f(100)
+omr-15556,truncated,Truncated at the final step,found m = 201 and was cut before the answer
+omr-13872,truncated,Truncated at the final step,cut while stating the value of n
+omr-10635,truncated,Truncated at the final step,cut while adding the two integrals
+omr-18098,truncated,Truncated at the final step,cut after computing the extreme value
+omr-06796,truncated,Truncated at the final step,cut while solving ln L = 3
+omr-11495,truncated,Truncated at the final step,cut while computing r = p + q + 1
+omr-10162,truncated,Truncated at the final step,cut while finishing the inclusion-exclusion count
+omr-18100,truncated,Truncated at the final step,cut while taking the limit
+omr-00096,truncated,Truncated at the final step,cut while taking the limit
+omr-15900,truncated,Truncated at the final step,cut during a final consistency check
+omr-06863,truncated,Truncated during a long derivation,boundary analysis of f(x)
+omr-03752,truncated,Truncated during a long derivation,restarted with a new approach after a non-integer result
+omr-03132,truncated,Truncated during a long derivation,long inclusion-exclusion expression
+omr-00970,truncated,Truncated during a long derivation,ratio inequality analysis
+omr-06045,truncated,Truncated during a long derivation,integral substitution
+omr-11408,truncated,Truncated during a long derivation,logarithm equation algebra
+omr-03324,truncated,Truncated during a long derivation,algebraic simplification
+omr-07536,truncated,Truncated during a long derivation,Stirling approximation
+omr-16606,truncated,Truncated during a long derivation,area ratio simplification
+omr-07318,truncated,Truncated during a long derivation,series expansion
+omr-16090,truncated,Truncated during a long derivation,distance minimization
+omr-05220,truncated,Truncated during a long derivation,modular exponentiation by hand
+omr-12024,truncated,Truncated during a long derivation,solving a system of equations
+omr-07800,truncated,Truncated during a long derivation,series expansion
+omr-06802,truncated,Truncated in a repetition loop,listed numbers of the form 4p without end

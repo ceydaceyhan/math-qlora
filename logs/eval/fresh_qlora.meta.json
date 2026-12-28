@@ -1,0 +1,15 @@
+{
+ "model": "mathci",
+ "cond": "zero",
+ "split": "fresh",
+ "max_tokens": 900,
+ "limit": null,
+ "k": null,
+ "retrieval": null,
+ "emb": null,
+ "digest": "430eaabfb5a91816293edddcb30633bf151d98ecf3af2126b537b08f16c08424",
+ "name": "fresh_qlora",
+ "n": 50,
+ "finished": "2026-12-28T11:37",
+ "minutes": 23.1
+}

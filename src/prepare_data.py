@@ -17,6 +17,19 @@ import common as c
 from inspect_data import load_rows
 
 
+# Çözüm üretilirken modelin yazdığı, matematiğe katkısı olmayan cümleler. Eğitim örneğinden silinir.
+_META_OPEN = re.compile(r"[ \t]*Here(?: is|'s) (?:the|a|our) [^.:\n]{0,60}?solution[^.:\n]{0,40}[.:]", re.I)
+_META_CLOSE = re.compile(r"(?:^[ \t]*|(?<=[.!?])[ \t]+)This (?:\w+ ){0,3}solution "
+                         r"(?:provides|presents|covers|shows|ensures|gives|outlines)[^\n]*", re.I | re.M)
+
+
+def clean_solution(sol):
+    """ "Here is the clean version of the final correct solution:" gibi cümleleri siler.
+    Süzme ve bölme bittikten sonra uygulanır, bu yüzden hangi problemin hangi bölmeye düştüğünü değiştirmez."""
+    out = _META_CLOSE.sub("", _META_OPEN.sub("", sol))
+    return re.sub(r"\n{3,}", "\n\n", out).strip()
+
+
 def template_key(problem):
     """Yalnızca sayıları farklı olan problemler aynı anahtarı alır. Aynı anahtar tek bölmede kalır."""
     text = re.sub(r"\d+", "#", problem.lower())
@@ -40,7 +53,7 @@ def main():
     rows = load_rows(a.local)
     stage = collections.OrderedDict()
     stage["ham satır"] = len(rows)
-    kept = []
+    kept, raw_len = [], {}
     counts = collections.Counter()
     for i, r in enumerate(rows):
         sol = c.split_solution(r["generated_solution"])
@@ -60,12 +73,16 @@ def main():
             continue
         counts["uzunluk"] += 1
         answer = c.clean_answer(r["expected_answer"])
+        clean = clean_solution(sol)
+        counts["temizlenen"] += clean != sol
+        raw_len[f"omr-{i:05d}"] = len(f"{sol}\nAnswer: {answer}")  # banka ve örnek seçimi temizlik öncesi uzunluğa bakar
         kept.append({"id": f"omr-{i:05d}", "source": r["problem_source"], "problem": r["problem"].strip(),
-                     "solution": f"{sol}\nAnswer: {answer}", "answer": answer})
+                     "solution": f"{clean}\nAnswer: {answer}", "answer": answer})
     stage["düşünme izi ayrılabilen"] = counts["iz"]
     stage["yanıtı sayı olan"] = counts["sayi"]
     stage["çözümü yanıtla tutarlı"] = counts["tutarli"]
     stage["uzunluk sınırına uyan"] = counts["uzunluk"]
+    print(f"Üretimden kalma bir cümlesi silinen çözüm: {counts['temizlenen']}")
 
     groups = collections.defaultdict(list)
     for r in kept:
@@ -89,7 +106,7 @@ def main():
         parts[name] = uniq[pos:pos + n]
         pos += n
     # Banka: kalan problemlerden çözümü kısa olanlar. Eğitimde ve testte hiç kullanılmaz.
-    rest = [r for r in uniq[pos:] if len(r["solution"]) <= a.max_bank_solution]
+    rest = [r for r in uniq[pos:] if raw_len[r["id"]] <= a.max_bank_solution]
     parts["bank"] = rest[:a.bank]
 
     keys = {name: {template_key(r["problem"]) for r in items} for name, items in parts.items()}
@@ -109,7 +126,7 @@ def main():
     c.write_jsonl(c.DATA_DIR / "questions_test.jsonl", parts["test"])
     c.write_jsonl(c.DATA_DIR / "questions_train.jsonl", parts["train"])
     c.write_jsonl(c.DATA_DIR / "bank.jsonl", parts["bank"])
-    shots = sorted(parts["train"], key=lambda r: len(r["solution"]))[:3]
+    shots = sorted(parts["train"], key=lambda r: raw_len[r["id"]])[:3]  # temizlik öncesi uzunluk, seçim değişmesin
     c.write_jsonl(c.DATA_DIR / "few_shot.jsonl", shots)
 
     print()

@@ -93,6 +93,15 @@ if __name__ == "__main__":
     if not queries:
         raise SystemExit("retrieval/queries.jsonl içinde doldurulmuş sorgu yok. Önce make_retrieval_set.py çalıştır.")
     print(f"{'yöntem':8s} {'Recall@k':>9s} {'MRR':>6s}")
+    results = []
     for mode in ("vector", "bm25", "hybrid"):
         r, m = evaluate(idx, queries, a.k, mode)
         print(f"{mode:8s} {r:9.3f} {m:6.3f}")
+        results.append({"method": mode, "recall_at_k": r, "mrr": m})
+    # Rapordaki getirme tablosu bu dosyadan üretilir (src/generate_figures.py).
+    log = {"embedding_model": a.emb, "k": a.k, "bank_size": len(idx.items), "queries": len(queries),
+           "results": results, "finished": __import__("datetime").datetime.now().isoformat(timespec="minutes")}
+    out = c.LOG_DIR / "retrieval" / (re.sub(r"[^a-zA-Z0-9]", "_", a.emb) + ".json")
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(__import__("json").dumps(log, indent=1), encoding="utf-8")
+    print(f"sonuç {out.relative_to(c.ROOT)} dosyasına yazıldı")

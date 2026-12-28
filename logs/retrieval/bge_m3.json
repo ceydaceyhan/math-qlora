@@ -1,0 +1,24 @@
+{
+ "embedding_model": "bge-m3",
+ "k": 3,
+ "bank_size": 1198,
+ "queries": 60,
+ "results": [
+  {
+   "method": "vector",
+   "recall_at_k": 0.7666666666666667,
+   "mrr": 0.7176470588235294
+  },
+  {
+   "method": "bm25",
+   "recall_at_k": 0.6333333333333333,
+   "mrr": 0.5996494708994707
+  },
+  {
+   "method": "hybrid",
+   "recall_at_k": 0.6833333333333333,
+   "mrr": 0.6694093687283343
+  }
+ ],
+ "finished": "2026-12-28T11:58"
+}

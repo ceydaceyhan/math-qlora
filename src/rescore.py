@@ -1,9 +1,9 @@
 """Eski ölçüm çıktılarını güncel yanıt ayıklayıcıyla yeniden puanlar. Modeli yeniden çalıştırmaz.
 
-  python src/rescore.py            # outputs/ içindeki bütün ölçümler
+  python src/rescore.py            # logs/eval/ içindeki bütün ölçümler
   python src/rescore.py ilk_20     # yalnızca biri
 
-Yanıt ayıklayıcı ya da denetleyici değiştiğinde bunu çalıştır. outputs/summary.csv de baştan yazılır.
+Yanıt ayıklayıcı ya da denetleyici değiştiğinde bunu çalıştır. logs/eval/summary.csv de baştan yazılır.
 """
 import csv
 import json
@@ -53,7 +53,7 @@ def main():
         scoring.print_report(path.stem, rows, scoring.load_meta(path.stem))
         print()
     scoring.rebuild_summary()
-    print("outputs/summary.csv yeniden yazıldı.")
+    print("logs/eval/summary.csv yeniden yazıldı.")
 
 
 if __name__ == "__main__":

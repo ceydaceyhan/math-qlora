@@ -9,9 +9,9 @@
   python src/eval.py --model gold --cond zero --split fresh --name deneme     (Ollama gerekmez)
 
 Ölçüt son yanıt doğruluğudur. Model yanıtı SymPy ile doğru yanıtla karşılaştırılır.
-Her yanıt geldikçe outputs/<ad>.partial.jsonl dosyasına yazılır. Ölçüm yarıda kesilirse
+Her yanıt geldikçe logs/eval/<ad>.partial.jsonl dosyasına yazılır. Ölçüm yarıda kesilirse
 (Ctrl+C, bilgisayar uyudu, Ollama kapandı) aynı komutu tekrar çalıştır, kaldığı yerden devam eder.
-Bitince outputs/<ad>.jsonl, outputs/<ad>.meta.json ve outputs/summary.csv yazılır.
+Bitince logs/eval/<ad>.jsonl, logs/eval/<ad>.meta.json ve logs/eval/summary.csv yazılır.
 Aynı ayarlarla tamamlanmış bir ölçüm tekrar çalıştırılırsa atlanır. Ollama'daki model yeniden
 oluşturulduysa (özeti değiştiyse) atlanmaz. Yine de yeniden ölçmek için --fresh ekle.
 """
@@ -116,16 +116,28 @@ def main():
                 if a.model == "gold":
                     raw, tokens, reason, eval_ms, prompt_ms = f"Answer: {q['answer']}", 0, "stop", 0, 0
                 else:
-                    res = ollama.chat(model=a.model, messages=messages, options=options)
-                    raw = res["message"]["content"]
-                    tokens = res.get("eval_count") or 0
-                    reason = res.get("done_reason")
-                    eval_ms = (res.get("eval_duration") or 0) / 1e6
-                    prompt_ms = (res.get("prompt_eval_duration") or 0) / 1e6
+                    try:
+                        res = ollama.chat(model=a.model, messages=messages, options=options)
+                    except ollama.ResponseError as e:
+                        # Ollama aynı belirteçleri art arda üreten, yani döngüye giren bir yanıtı
+                        # "token repeat limit" hatasıyla durdurur. Bu modelin kendi hatasıdır.
+                        # Yanıt verilmemiş sayılır, kesilenlere eklenir ve looped alanında işaretlenir.
+                        if "repeat limit" not in str(e):
+                            raise
+                        res = None
+                    if res is None:
+                        raw, tokens, reason, eval_ms, prompt_ms = "", 0, "repeat_limit", 0, 0
+                    else:
+                        raw = res["message"]["content"]
+                        tokens = res.get("eval_count") or 0
+                        reason = res.get("done_reason")
+                        eval_ms = (res.get("eval_duration") or 0) / 1e6
+                        prompt_ms = (res.get("prompt_eval_duration") or 0) / 1e6
                 row = {"id": q["id"], "source": q["source"], "problem": q["problem"], "gold": q["answer"],
                        "raw": raw, "tokens": tokens, "done_reason": reason,
-                       # "length" = belirteç bütçesi doldu, yanıt yarıda kesildi
-                       "truncated": (reason == "length") if reason else None,
+                       # "length" = belirteç bütçesi doldu, "repeat_limit" = Ollama döngüyü durdurdu
+                       "truncated": (reason in ("length", "repeat_limit")) if reason else None,
+                       "looped": reason == "repeat_limit",
                        "eval_ms": round(eval_ms), "prompt_ms": round(prompt_ms),
                        "seconds": round(time.time() - t0, 2), "retrieved": retrieved}
                 scoring.grade(row)
@@ -146,13 +158,16 @@ def main():
 
     rows = [done[q["id"]] for q in questions]
     c.write_jsonl(final, rows)
-    meta = dict(settings, name=a.name, n=len(rows),
+    meta = dict(settings, name=a.name, n=len(rows), options=options,
                 finished=datetime.datetime.now().isoformat(timespec="minutes"),
                 minutes=round(sum(r["seconds"] for r in rows) / 60, 1))
     (c.OUT_DIR / f"{a.name}.meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=1), encoding="utf-8")
     partial.unlink()
     partial_meta.unlink()
     scoring.print_report(a.name, rows, meta)
+    n_loop = sum(bool(r.get("looped")) for r in rows)
+    if n_loop:
+        print(f"  {n_loop} yanıt döngüye girdiği için Ollama tarafından durduruldu, kesilenlere sayıldı")
     scoring.rebuild_summary()
 
 

@@ -10,7 +10,8 @@ from sympy.parsing.sympy_parser import (convert_xor, implicit_multiplication_app
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "data"
-OUT_DIR = ROOT / "outputs"
+LOG_DIR = ROOT / "logs"
+OUT_DIR = LOG_DIR / "eval"  # her ölçümün ham çıktıları (jsonl), ayarları (meta.json) ve summary.csv
 DATASET = "unsloth/OpenMathReasoning-mini"
 
 # Eğitimde, Ollama'daki Modelfile'da ve değerlendirmede AYNI sistem cümlesi kullanılır.
@@ -223,6 +224,12 @@ def normalize_prediction(s):
     # "relative minimum at x = 1", "f(1) = 3" -> son eşittirin sağı. İki değer veriliyorsa ("x = 1 or x = 2") dokunma.
     if "=" in s and not re.search(r"\b(or|and)\b|,|;", s):
         s = s.rsplit("=", 1)[1].strip()
+    elif s.count("=") == 1 and not re.search(r"\b(or|and)\b|;", s):
+        # "relative minimum at x = 1, no relative maxima" -> 1. Virgülden sonrası sayı içermiyorsa açıklamadır.
+        # "x = 1, 2" ya da "x = 1, y = 2" gibi iki değer veren yanıtlara dokunulmaz.
+        value, _, rest = s.split("=", 1)[1].partition(",")
+        if rest and not re.search(r"\d", rest):
+            s = value.strip()
     m = re.match(r"^(.*?)\s*\(([A-Za-z ]+)\)$", s)  # "14 (cm)"
     if m and m.group(1) and not set(m.group(2).lower().split()) & _MATH_WORDS:
         s = m.group(1)
@@ -270,6 +277,12 @@ def equivalent(pred, gold, lenient=False):
     try:
         diff = abs(complex(sympy.N(p - g, 30)))
         scale = max(1.0, abs(complex(sympy.N(g, 30))))
-        return diff <= 1e-6 * scale
+        tol = 1e-6 * scale
+        # Doğru yanıt yuvarlanmış bir ondalıksa ("0.0003" gibi tablodan okunmuş olasılıklar),
+        # modelin yanıtı aynı basamağa yuvarlandığında tutuyorsa doğru sayılır. Yalnızca model yanıtı için.
+        m = re.fullmatch(r"\s*-?\d*\.(\d{3,})\s*", gold or "") if lenient else None
+        if m:
+            tol = max(tol, 0.5 * 10 ** -len(m.group(1)))
+        return diff <= tol
     except Exception:
         return False

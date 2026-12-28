@@ -1,0 +1,15 @@
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Run & $n$ & Acc.\ \% [95\% CI] & Trunc.\ \% \\
+\midrule
+Validation, base zero-shot & 150 & 44.0 [36.7, 52.0] & 55.3 \\
+Validation, base few-shot & 150 & 46.7 [38.7, 54.7] & 52.0 \\
+Validation, base retrieval & 150 & 42.0 [34.7, 50.0] & 56.7 \\
+Validation, base 2{,}048 (first 50) & 50 & 80.0 [68.0, 90.0] & 20.0 \\
+\midrule
+Validation, QLoRA & 150 & 60.7 [52.7, 68.7] & 23.3 \\
+\midrule
+Fresh, base zero-shot & 50 & 92.0 [84.0, 98.0] & 2.0 \\
+Fresh, QLoRA & 50 & 94.0 [86.0, 100.0] & 0.0 \\
+\bottomrule
+\end{tabular}

@@ -1,0 +1,135 @@
+PROBLEM
+ Find the value of the parameter $a$ for which the system of equations
+$$ax + 2y = 1$$
+$$2x + ay = 1$$
+does not have solutions. 
+
+DOGRU CEVAP -2 
+
+MODELIN COZUMU
+ We are given a system of two linear equations:
+
+$$
+\begin{cases}
+ax + 2y = 1 \\
+2x + ay = 1
+\end{cases}
+$$
+
+We are to find the value of the parameter $ a $ for which this system **does not have solutions**.
+
+---
+
+### Step 1: When does a system of two linear equations have no solution?
+
+A system of two linear equations in two variables has **no solution** if the two lines are **parallel** but **not coincident**.
+
+For two equations:
+
+$$
+\begin{cases}
+a_1x + b_1y = c_1 \\
+a_2x + b_2y = c_2
+\end{cases}
+$$
+
+The system has **no solution** if the ratios of the coefficients are equal for $x$ and $y$, but **not** for the constant term:
+
+$$
+\frac{a_1}{a_2} = \frac{b_1}{b_2} \ne \frac{c_1}{c_2}
+$$
+
+---
+
+### Step 2: Apply to our system
+
+Equation 1: $ ax + 2y = 1 $
+
+Equation 2: $ 2x + ay = 1 $
+
+So:
+
+- $ a_1 = a $, $ b_1 = 2 $, $ c_1 = 1 $
+- $ a_2 = 2 $, $ b_2 = a $, $ c_2 = 1 $
+
+We want:
+
+$$
+\frac{a}{2} = \frac{2}{a} \quad \text{but} \quad \frac{a}{2} \ne \frac{1}{1}
+$$
+
+Wait — actually, we need to check when the **first two ratios** are equal (indicating parallel lines), and the **third ratio** is different (indicating not coincident).
+
+So:
+
+- $ \frac{a}{2} = \frac{2}{a} $ → this gives the condition for parallelism.
+- Then we check whether $ \frac{a}{2} = \frac{1}{1} $ — if yes, then the equations are coincident (infinite solutions), not no solution.
+
+So, we proceed.
+
+---
+
+### Step 3: Solve $ \frac{a}{2} = \frac{2}{a} $
+
+Multiply both sides by $ 2a $ (assuming $ a \ne 0 $):
+
+$$
+a \cdot a = 2 \cdot 2 \Rightarrow a^2 = 4 \Rightarrow a = \pm 2
+$$
+
+So, when $ a = 2 $ or $ a = -2 $, the equations are **parallel**.
+
+Now we must check whether they are **coincident** (same line) or **parallel and distinct**.
+
+---
+
+### Case 1: $ a = 2 $
+
+Equations become:
+
+1. $ 2x + 2y = 1 $
+2. $ 2x + 2y = 1 $
+
+Same equation → **infinite solutions** → **not** no solution.
+
+So, **not** the answer.
+
+---
+
+### Case 2: $ a = -2 $
+
+Equations become:
+
+1. $ -2x + 2y = 1 $
+2. $ 2x - 2y = 1 $
+
+Let’s write them clearly:
+
+- Equation 1: $ -2x + 2y = 1 $
+- Equation 2: $ 2x - 2y = 1 $
+
+Add them:
+
+$$
+(-2x + 2x) + (2y - 2y) = 1 + 1 \Rightarrow 0 = 2
+$$
+
+Contradiction → **no solution**.
+
+So, when $ a = -2 $, the system has **no solution**.
+
+---
+
+### Final Check: Are there any other values?
+
+We found that only when $ a = \pm 2 $ do the ratios of coefficients match.
+
+For $ a = 2 $: coincident → infinite solutions.
+
+For $ a = -2 $: parallel and distinct → no solution.
+
+Thus, only $ a = -2 $ gives **no solution**.
+
+---
+
+Answer: -

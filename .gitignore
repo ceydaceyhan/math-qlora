@@ -1,7 +1,15 @@
 .venv/
 __pycache__/
+.DS_Store
 index/
 merged/
+runs/
 llama.cpp/
 *.gguf
-runs/*/adapter/
+Modelfile.orig
+logs/eval/*.partial.*
+paper/*.aux
+paper/*.log
+paper/*.bbl
+paper/*.blg
+paper/*.out

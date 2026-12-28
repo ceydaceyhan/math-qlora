@@ -1,4 +1,5 @@
-# Mac'te gereken paketler. Ortam çalışınca "pip freeze > requirements.txt" ile sürümleri sabitle.
+# Packages for the Mac (evaluation, retrieval, merging, figures). The exact versions used for every
+# reported run are pinned in requirements.txt (pip freeze of this environment).
 ollama
 chromadb
 rank_bm25
@@ -8,3 +9,5 @@ torch
 transformers
 peft
 huggingface_hub
+matplotlib
+sentencepiece

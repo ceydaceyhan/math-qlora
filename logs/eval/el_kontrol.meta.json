@@ -1,0 +1,15 @@
+{
+ "model": "mathci",
+ "cond": "zero",
+ "split": "train",
+ "max_tokens": 900,
+ "limit": 5,
+ "k": null,
+ "retrieval": null,
+ "emb": null,
+ "digest": "430eaabfb5a91816293edddcb30633bf151d98ecf3af2126b537b08f16c08424",
+ "name": "el_kontrol",
+ "n": 5,
+ "finished": "2026-12-25T11:37",
+ "minutes": 1.8
+}
